@@ -68,7 +68,15 @@ rep('<section class="scn dk" aria-label="Story, part 3"', '<section class="scn d
 rep('<section class="scn" aria-label="Story, part 5"', '<section class="scn" aria-label="Story, part 3"')
 rep('>03 — The work</span>', '>02 — The work</span>')
 rep('>05 — The record</span>', '>03 — The record</span>')
-rep('contain 40.0% contain 48.0%;">Ours</span>', 'contain 40.0% contain 48.0%;">Mine</span>')
+import re as _re
+_l1 = _re.search(r'(<p class="serif" style="margin:0;font-size:clamp\(48px,6.4vw,104px\);line-height:.95">)(.*?)(</p>)', s)
+assert _l1 and '>Most</span>' in _l1.group(2)
+_words = ['I', 'don’t', 'design', 'frames.']
+_spans = ' '.join(f'<span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain {2 + 8 * i:.1f}% contain {10 + 8 * i:.1f}%;">{w}</span>' for i, w in enumerate(_words))
+s = s[:_l1.start(2)] + _spans + s[_l1.end(2):]
+rep('contain 40.0% contain 48.0%;">Ours</span>', 'contain 40.0% contain 48.0%;">I</span>')
+rep('contain 46.0% contain 54.0%;">keeps</span>', 'contain 46.0% contain 54.0%;">design</span>')
+rep('contain 52% contain 60%;">going.</span>', 'contain 52% contain 60%;">systems.</span>')
 rep('contain 65.3% contain 73.3%;">we</span>', 'contain 65.3% contain 73.3%;">I</span>')
 
 # ---- Order: story -> work, archive, lab, clients -> reel, services -> marquee -> contact -----
