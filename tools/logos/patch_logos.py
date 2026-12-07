@@ -30,7 +30,8 @@ def patch_main(p):
     open(p,'w').write(s)
 def patch_studio(p):
     s = open(p).read()
-    i = s.index('>CBS Sports</span>'); a = s.rfind('<div class="reveal" style="display:flex;flex-wrap:wrap;gap:22px 44px;align-items:baseline">', 0, i)
+    i = s.index('>CBS Sports</span>', s.index('Seen on')); a = s.rfind('<div class="reveal" style="display:flex;flex-wrap:wrap;gap:22px 44px;align-items:baseline">', 0, i)
+    assert 0 < a < i and s.index('Seen on') < a, 'client list not found'
     b = s.index('</div>', i)
     items = []
     for n in ORDER:

@@ -273,7 +273,7 @@ figure .pin{border-radius:0}
 <a href="/work" class="btn mono" style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;padding:0 16px;border-radius:0;background:#111111;color:#ffffff">Full work index <span class="arr">→</span></a>
 </div>
 <div class="wkgrid" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 24px">
-<sc-for list="{{ clients }}" as="c" hint-placeholder-count="9">
+<sc-for list="{{ clients }}" as="c" hint-placeholder-count="10">
 <a href="{{ c.url }}" data-cursor="{{ c.cta }}" class="tile wk reveal" style="grid-column:span {{ c.span }};min-width:0;display:flex;flex-direction:column;gap:16px;opacity:{{ c.op }};filter:{{ c.fl }};transition:opacity .45s,filter .45s">
 <div class="duo" style="height:{{ c.h }}px"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" style="object-position:{{ c.pos }}">
 <span class="mono" style="position:absolute;top:16px;left:16px;z-index:2;padding:6px 10px;background:#1f1f1f;color:#ffffff;font-size:12px;letter-spacing:.06em">{{ c.n }} / {{ c.tag }}</span></div>
@@ -318,7 +318,7 @@ figure .pin{border-radius:0}
 <span class="mono" style="align-self:flex-start;background:#f0efec;padding:8px 14px;font-size:14px">* The lab · 2025–2026</span>
 <h2 class="serif" style="margin:0;font-size:clamp(52px,6.5vw,96px);line-height:.9;letter-spacing:-0.03em">Pieces that run<br><span class="it" style="color:#8e8c81">in the browser.</span></h2>
 </div>
-<p style="margin:0;max-width:400px;font-size:18px;line-height:1.5">Eleven shaders, toys and tools, built by talking to a machine. This is where the studio's visual language gets worked out first.</p>
+<p style="margin:0;max-width:400px;font-size:18px;line-height:1.5">Thirteen shaders, toys, tools and worlds, built by talking to a machine. This is where the studio's visual language gets worked out first.</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
 <a href="/work/yuanfen" data-cursor="View case" class="lift reveal" style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
@@ -335,10 +335,21 @@ figure .pin{border-radius:0}
 </a>
 </div>
 
+<a href="https://claude.ai/artifact/Xwc1iaGViMWk423hrGAHJB" target="_blank" rel="noopener" data-cursor="Open" class="lift reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:24px">
+<div class="g" style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch">
+<div style="position:relative;overflow:hidden;aspect-ratio:1344/752;background:#111"><img src="/assets/9740797d925dbed80d631bd50107a234.jpg" alt="The sealed island, painted world board" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+<span class="mono" style="position:absolute;top:20px;left:20px;padding:6px 10px;background:#1f1f1f;color:#ffffff;font-size:12px;letter-spacing:.06em">13 / WORLD BOARD · 2025–2026</span></div>
+<div style="position:relative;overflow:hidden;background:#111"><img src="/assets/7b4880fbdb1f41ba5ab59e9533b93aed.jpg" alt="A divine beast in ink, rising from the sea" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="position:relative;overflow:hidden;background:#111"><img src="/assets/8a4d1dbcdbcfbadb3422c74c40e6947d.jpg" alt="A divine beast in ink and ice" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #111111;padding-top:18px"><h3 class="serif" style="margin:0;font-size:52px;line-height:1">Ask Me in <span class="it" style="color:#8e8c81">Ten Years</span></h3><span class="mono" style="font-size:13px">70 world boards · 41 chapter plates · a playable island</span></div>
+<p style="margin:0;font-size:17px;line-height:1.55;max-width:760px">Book Two of my Amity Trilogy, a literary fantasy: a sealed island, five divine beasts and a Stonekeeper learning to stop reading ahead. I built the world alongside the manuscript, with the beasts drawn in ink and the civilizations in paint.</p>
+</a>
+
 <div class="reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:40px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px"><h3 class="serif" style="margin:0;font-size:48px;line-height:1">Index, <span class="it">every piece</span></h3><span class="mono" style="font-size:13px">11 comps · hover to preview · click to open</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px"><h3 class="serif" style="margin:0;font-size:48px;line-height:1">Index, <span class="it">every piece</span></h3><span class="mono" style="font-size:13px">13 comps · hover to preview · click to open</span></div>
 <div role="list" style="border-top:2px solid #111111">
-<sc-for list="{{ lab }}" as="p" hint-placeholder-count="11">
+<sc-for list="{{ lab }}" as="p" hint-placeholder-count="13">
 <a role="listitem" href="{{ p.url }}" target="_blank" rel="noopener" data-cursor="Open" data-preview="{{ p.img }}" class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:18px 16px;border-bottom:1px solid #c4c4c0">
 <span class="mono" style="width:28px;font-size:13px">{{ p.n }}</span>
 <img src="{{ p.img }}" alt="" loading="lazy" style="width:72px;height:45px;object-fit:cover;display:block;flex-shrink:0">
@@ -360,15 +371,15 @@ figure .pin{border-radius:0}
 </div>
 <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
 <span class="mono" style="font-size:13px">Clients &amp; collaborators</span>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));border-top:1px solid #111111;border-left:1px solid #111111">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border-top:1px solid #111111;border-left:1px solid #111111">
 <sc-for list="{{ clientWall }}" as="w" hint-placeholder-count="24">
-<span class="cw" style="display:flex;align-items:center;justify-content:center;min-height:104px;padding:0 16px;border-right:1px solid #111111;border-bottom:1px solid #111111"><sc-if value="{{ w.logo }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.name }}" title="{{ w.name }}" loading="lazy" style="display:block;height:{{ w.h }};width:auto;max-width:100%"></sc-if><sc-if value="{{ w.text }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">{{ w.name }}</span></sc-if></span>
+<span class="cw" style="display:flex;align-items:center;justify-content:center;min-height:104px;padding:0 22px;border-right:1px solid #111111;border-bottom:1px solid #111111"><sc-if value="{{ w.logo }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.name }}" title="{{ w.name }}" loading="lazy" style="display:block;height:{{ w.h }};width:auto;max-width:100%"></sc-if><sc-if value="{{ w.text }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">{{ w.name }}</span></sc-if></span>
 </sc-for>
 </div>
 </div>
 <span class="mono reveal" style="font-size:13px;margin-top:24px">Roles</span>
 <div role="list" style="border-top:2px solid #111111">
-<sc-for list="{{ record }}" as="r" hint-placeholder-count="5">
+<sc-for list="{{ record }}" as="r" hint-placeholder-count="7">
 <div role="listitem" class="row reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:center;gap:8px 24px;padding:26px 16px;border-bottom:1px solid #c4c4c0">
 <span class="serif" style="font-size:40px;line-height:1">{{ r.org }}</span><span style="font-size:17px">{{ r.role }}</span><span class="mono" style="font-size:14px">{{ r.note }}</span><span class="rx" aria-hidden="true" style="justify-self:end;font-size:24px">↗</span>
 </div>
@@ -522,8 +533,9 @@ class Component extends DCLogic {
       ['04', 'Ship', 'A broadcast package your team can run, or a deployed URL with handoff notes.'],
     ].map(([num, name, body]) => ({ n: num, name, body }));
     const record = [
+      ['Yahoo Finance', 'Senior Designer', 'On-air graphics · Monocolor charts · GTA VI kit'],
       ['CBS Sports', 'Designer, Animator, Lead Designer', 'Sports Emmy 2016 · Super Bowl 50 · 100M+ viewers'],
-      ['Public.com', 'Senior Brand & Motion Designer', 'Agentic Brokerage AI keynote film'],
+      ['Public.com', 'Senior Brand & Motion Designer', 'Ad system · AI launches · keynote film'],
       ['Fubo TV', 'Art Director, Animator', 'Fubo Sports Network broadcast package'],
       ['PBS Space Time', 'Original Designer, Animator', 'Show identity · 700K+ subscribers'],
       ['Parsons', 'Faculty · BFA Communication Design', 'Motion graphics & AI-assisted production'],
@@ -531,17 +543,18 @@ class Component extends DCLogic {
     ].map(([org, role, note]) => ({ org, role, note }));
     const B = '/assets/';
     const clients = [
-      { n: '01', tag: 'EMMY · BROADCAST', title: 'CBS Sports', stat: 'Sports Emmy · 100M+ viewers', span: 7, h: 460, img: B + '55345fc537341cca2774a9983edc0a56.webp', pos: 'center 40%', cta: 'View case', url: '/work/cbs', alt: 'CBS Sports broadcast transition, animated', role: 'Designer, Animator, Lead Designer', desc: 'From the Super Bowl 50 broadcast redesign to NCAA studio graphics, Final Four team intros, NFL transitions and seasonal title design.' },
-      { n: '02', tag: 'AI KEYNOTE', title: 'Public.com', stat: 'AI Keynote · 2024', span: 5, h: 460, img: B + '2fa0e3b93450d60aa3f99d2fec65d895.jpg', pos: 'center', cta: 'View case', url: '/work/public', alt: 'The Agentic Brokerage keynote title frame', role: 'Designer, Editor', desc: 'A motion language for AI, where clarity becomes conviction: the Agentic Brokerage keynote film.' },
-      { n: '03', tag: 'PERFORMANCE', title: 'Cash App', stat: '98 assets · under 3 weeks', span: 3, h: 540, img: B + '282dda3cb8be20465654b4ed778853f6.webp', pos: 'center top', cta: 'View case', url: '/work/cash', alt: 'Cash App vertical ad, animated', role: 'Lead Animator, Systems Designer', desc: 'A scalable performance system across formats, product lines and messaging variants.' },
-      { n: '04', tag: 'BROADCAST', title: 'Fubo TV', stat: 'Full channel identity', span: 5, h: 540, img: B + 'bcaf43d523cd27c3a29baf83ecfed49f.jpg', pos: 'center', cta: 'View case', url: '/work/fubo', alt: 'Fubo Sports Network slate with concentric rings', role: 'Art Director, Animator, Designer', desc: 'The complete Fubo Sports Network package: lower thirds, score bugs, transitions, show opens and logo animations.' },
-      { n: '05', tag: 'CAMPAIGN', title: 'CareerBuilder', stat: 'Kinetic type social', span: 4, h: 540, img: B + 'e326a34123bffd70684de5592a98b4e0.webp', pos: 'center', cta: 'View case', url: '/work/careerbuilder', alt: 'CareerBuilder kinetic type animation', role: 'Designer, Animator', desc: 'A typography-driven campaign about the pain points of job hunting, built to stop the scroll.' },
-      { n: '06', tag: 'MUSEUM', title: 'MS Max', stat: '10′×40′ media wall · 4K', span: 12, h: 400, img: B + '201bb90036659809261f6bac89806c2a.webp', pos: 'center', cta: 'View case', url: '/work/max', alt: 'Media wall motion portrait of Morgan Freeman, animated', role: 'Lead Animator, Designer, Compositor', desc: 'Motion portraits of cultural icons for a permanent 10′×40′ media wall at the Mississippi Arts + Entertainment Experience.' },
-      { n: '07', tag: 'EMPLOYER BRAND', title: 'Intuit', stat: '16 assets · ~5 weeks', span: 4, h: 300, img: B + 'ae166945ff06c85d769c29046f02d402.jpg', pos: 'center', cta: 'View case', url: '/work/intuit', alt: 'Intuit employer brand frame with holographic UI', role: 'Lead Designer, Animator, Compositor', desc: 'Four hero videos shot remotely, wrapped in a sci-fi visual language.' },
-      { n: '08', tag: 'SCIENCE', title: 'PBS Space Time', stat: '700K+ subscribers', span: 4, h: 300, img: B + '32fbecde4905719fca06698d843b0c2e.jpg', pos: 'center', cta: 'View case', url: '/work/pbs', alt: 'PBS Space Time title card', role: 'Original Designer, Animator', desc: 'The show\'s original visual identity and episode animation, produced at Kornhaber Brown.' },
-      { n: '09', tag: 'AI PLATFORM', title: 'Verneek', stat: 'Identity + motion', span: 4, h: 300, img: B + '9a6249c1ade3b22f13e93bfe72ce9b83.jpg', pos: 'center', cta: 'View case', url: '/work/verneek', alt: 'Verneek glowing orb identity', role: 'Designer, Motion Designer', desc: 'Brand identity and motion for an AI-powered education platform.' },
+      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, img: B + '8e6c2381bb06dba88924764a463f2068.jpg', pos: 'center', cta: 'View case', url: '/work/yf', alt: 'Yahoo Finance on-air three-ticker intraday chart', role: 'Senior Designer', desc: 'On-air market graphics and slates, Monocolor editorial charts that build in reading order, a GTA VI explainer kit and a system for vertical video.' },
+      { n: '02', tag: 'EMMY · BROADCAST', title: 'CBS Sports', stat: 'Sports Emmy · 100M+ viewers', span: 7, h: 460, img: B + '55345fc537341cca2774a9983edc0a56.webp', pos: 'center 40%', cta: 'View case', url: '/work/cbs', alt: 'CBS Sports broadcast transition, animated', role: 'Designer, Animator, Lead Designer', desc: 'From the Super Bowl 50 broadcast redesign to NCAA studio graphics, Final Four team intros, NFL transitions and seasonal title design.' },
+      { n: '03', tag: 'MOTION & BRAND', title: 'Public.com', stat: 'Ad system · AI launches', span: 5, h: 460, img: B + '2fa0e3b93450d60aa3f99d2fec65d895.jpg', pos: 'center', cta: 'View case', url: '/work/public', alt: 'The Agentic Brokerage keynote title frame', role: 'Senior Brand & Motion Designer', desc: 'Motion built into the brand, then its AI launches: ad templates, a growth channel and the Agentic Brokerage keynote film.' },
+      { n: '04', tag: 'PERFORMANCE', title: 'Cash App', stat: '98 assets · under 3 weeks', span: 3, h: 540, img: B + '282dda3cb8be20465654b4ed778853f6.webp', pos: 'center top', cta: 'View case', url: '/work/cash', alt: 'Cash App vertical ad, animated', role: 'Lead Animator, Systems Designer', desc: 'A scalable performance system across formats, product lines and messaging variants.' },
+      { n: '05', tag: 'BROADCAST', title: 'Fubo TV', stat: 'Full channel identity', span: 5, h: 540, img: B + 'bcaf43d523cd27c3a29baf83ecfed49f.jpg', pos: 'center', cta: 'View case', url: '/work/fubo', alt: 'Fubo Sports Network slate with concentric rings', role: 'Art Director, Animator, Designer', desc: 'The complete Fubo Sports Network package: lower thirds, score bugs, transitions, show opens and logo animations.' },
+      { n: '06', tag: 'CAMPAIGN', title: 'CareerBuilder', stat: 'Kinetic type social', span: 4, h: 540, img: B + 'e326a34123bffd70684de5592a98b4e0.webp', pos: 'center', cta: 'View case', url: '/work/careerbuilder', alt: 'CareerBuilder kinetic type animation', role: 'Designer, Animator', desc: 'A typography-driven campaign about the pain points of job hunting, built to stop the scroll.' },
+      { n: '07', tag: 'MUSEUM', title: 'MS Max', stat: '10′×40′ media wall · 4K', span: 12, h: 400, img: B + '201bb90036659809261f6bac89806c2a.webp', pos: 'center', cta: 'View case', url: '/work/max', alt: 'Media wall motion portrait of Morgan Freeman, animated', role: 'Lead Animator, Designer, Compositor', desc: 'Motion portraits of cultural icons for a permanent 10′×40′ media wall at the Mississippi Arts + Entertainment Experience.' },
+      { n: '08', tag: 'EMPLOYER BRAND', title: 'Intuit', stat: '16 assets · ~5 weeks', span: 4, h: 300, img: B + 'ae166945ff06c85d769c29046f02d402.jpg', pos: 'center', cta: 'View case', url: '/work/intuit', alt: 'Intuit employer brand frame with holographic UI', role: 'Lead Designer, Animator, Compositor', desc: 'Four hero videos shot remotely, wrapped in a sci-fi visual language.' },
+      { n: '09', tag: 'SCIENCE', title: 'PBS Space Time', stat: '700K+ subscribers', span: 4, h: 300, img: B + '32fbecde4905719fca06698d843b0c2e.jpg', pos: 'center', cta: 'View case', url: '/work/pbs', alt: 'PBS Space Time title card', role: 'Original Designer, Animator', desc: 'The show\'s original visual identity and episode animation, produced at Kornhaber Brown.' },
+      { n: '10', tag: 'AI PLATFORM', title: 'Verneek', stat: 'Identity + motion', span: 4, h: 300, img: B + '9a6249c1ade3b22f13e93bfe72ce9b83.jpg', pos: 'center', cta: 'View case', url: '/work/verneek', alt: 'Verneek glowing orb identity', role: 'Designer, Motion Designer', desc: 'Brand identity and motion for an AI-powered education platform.' },
     ];
-    const CAT = { '/work/cbs': 'broadcast', '/work/fubo': 'broadcast', '/work/pbs': 'broadcast', '/work/public': 'brand', '/work/intuit': 'brand', '/work/verneek': 'brand', '/work/cash': 'campaign', '/work/careerbuilder': 'campaign', '/work/max': 'installation' };
+    const CAT = { '/work/yf': 'broadcast', '/work/cbs': 'broadcast', '/work/fubo': 'broadcast', '/work/pbs': 'broadcast', '/work/public': 'brand', '/work/intuit': 'brand', '/work/verneek': 'brand', '/work/cash': 'campaign', '/work/careerbuilder': 'campaign', '/work/max': 'installation' };
     const wk = s.wk;
     clients.forEach((c) => { const hit = wk === 'all' || CAT[c.url] === wk; c.op = hit ? '1' : '.18'; c.fl = hit ? 'none' : 'grayscale(1)'; });
     const wkTabs = [['all', 'All'], ['broadcast', 'Broadcast'], ['brand', 'Brand & film'], ['campaign', 'Campaign'], ['installation', 'Installation']].map(([id, label]) => ({
@@ -560,6 +573,8 @@ class Component extends DCLogic {
       ['09', 'Resonance', 'A personal operating system drawn as an ikigai particle field.', 'React · Three.js · Tone.js', '2026', 'https://mikey-resonance.vercel.app', 'af9d9b28f481cafb4146af2b72e8eb4d.jpg'],
       ['10', 'Grain', 'Twenty grainy animated gradient shaders, with a live editor and embeds.', 'WebGL · shaders', '2026', 'https://claude.ai/artifact/UrYB2RSTeqkczYEA4LGYu2', 'a32fd8d7f4d6a4bc8b057cdb944d5d17.jpg'],
       ['11', 'Untitled (I–VIII)', 'A universe that learns how you move, then a black hole takes it apart.', 'Three.js · GLSL · Tone.js', '2026', 'https://void-beryl-rho.vercel.app', '5b9ab4450d0c32f66c5e2b4612691ca4.jpg'],
+      ['12', 'Space Type Generator', 'Any line of type wrapped around twelve 3D forms, from cylinder to vortex, with bloom, glitch and grain passes.', 'Canvas · 3D type · post FX', '2026', 'https://claude.ai/public/artifacts/2a4f0a90-1497-4161-8b1f-12673e67f126', '7834a95dd846593a1c0ce0759ff1722a.jpg'],
+      ['13', 'Ask Me in Ten Years, the world', 'My novel built out as a world: painted boards, five beasts in ink and a playable island.', 'World board · WebGL game', '2026', 'https://claude.ai/artifact/Xwc1iaGViMWk423hrGAHJB', '9740797d925dbed80d631bd50107a234.jpg'],
     ].map(([n, title, desc, stack, year, url, id]) => ({ n, title, desc, stack, year, url, img: B + id }));
     const loops0 = [
       ['NFL team transition · Packers', '6034b90a32a56b65d8e135f62b935b62.webp', 'nfl-team-transitions'],
