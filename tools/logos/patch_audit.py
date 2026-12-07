@@ -111,6 +111,9 @@ rep('<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200p
     '<div class="cwall" style="display:grid;border-top:1px solid #111111;border-left:1px solid #111111">')
 rep('figure .pin{border-radius:0}\n', 'figure .pin{border-radius:0}\n.cwall{grid-template-columns:repeat(6,minmax(0,1fr))}.cwall .cw:nth-last-child(-n+2){grid-column:span 3}\n@media (max-width:1100px){.cwall{grid-template-columns:repeat(4,minmax(0,1fr))}.cwall .cw:nth-last-child(-n+2){grid-column:span 2}}\n@media (max-width:640px){.cwall{grid-template-columns:repeat(2,minmax(0,1fr))}.cwall .cw:nth-last-child(-n+2){grid-column:auto}}\n')
 
+# ---- Live reel: twin orbit text under the flow field
+rep('<dc-import name="Halftone" scene="flow" height="600px" hint-size="100%,600px">', '<dc-import name="Halftone" scene="flow" orbit="twin" height="600px" hint-size="100%,600px">')
+
 # ---- Ask console: hand the question to ask-mikey ----------------------------------------------
 rep('<a href="https://ask-mikey.vercel.app" target="_blank" rel="noopener" class="under" style="color:#9a9a96">Continue in the Ask Mikey chat ↗</a>',
     '<a href="{{ askUrl }}" target="_blank" rel="noopener" class="under" style="color:#9a9a96">Morbius answers in the Ask Mikey chat ↗</a>')
