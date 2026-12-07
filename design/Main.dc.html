@@ -48,6 +48,27 @@ header#top .it{color:#a3a3a0}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .grain{display:none!important}
 figure .pin{border-radius:0}
+
+html,body{overflow-x:clip}
+.mnav{display:none;position:relative}
+.mnav>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid #111111;font-size:15px;font-weight:500}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav>summary .bars{display:inline-flex;flex-direction:column;gap:4px}.mnav>summary .bars i{display:block;width:16px;height:2px;background:#ffffff;transition:transform .25s,opacity .25s}
+.mnav[open]>summary .bars i:first-child{transform:translateY(3px) rotate(45deg)}.mnav[open]>summary .bars i:last-child{transform:translateY(-3px) rotate(-45deg)}
+.mnav .panel{position:fixed;left:12px;right:12px;top:84px;background:#111111;color:#ffffff;padding:8px;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mnav .panel a{padding:16px 18px;font-size:22px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.12)}
+.mnav .panel a.cta{margin-top:8px;border:0;background:#ffffff;color:#1f1f1f;display:flex;justify-content:space-between}
+@media (max-width:980px){nav .nl,nav .clk,nav .ctab{display:none!important}.mnav{display:block}}
+@media (max-width:700px){
+.p3{height:auto!important}
+.p3 .stg{position:relative!important;height:auto!important;display:block!important;overflow:visible!important}
+.p3 .stg>div{position:relative!important;inset:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;padding:150px 16px 64px;border-radius:0!important}
+.p3 figure{position:static!important;width:auto!important;transform:none!important;animation:none!important}
+.p3 figure img{height:auto!important;aspect-ratio:4/3}
+.p3 p.serif{position:static!important;grid-column:1/-1;padding:0!important;pointer-events:auto}
+.p3 p.serif:first-of-type{order:-1}
+.p3 .sc{animation:none!important}
+}
 </style>
 </helmet>
 <div ref="{{ setRoot }}" class="{{ rootCls }}" onPointerMove="{{ onMove }}" onPointerOver="{{ onOver }}" style="font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#111111;background:#ffffff;min-width:0;position:relative">
@@ -63,12 +84,13 @@ figure .pin{border-radius:0}
 <div style="position:sticky;top:0;z-index:80;height:0">
 <nav aria-label="Primary" class="rise" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;color:#ffffff">
 <a href="#top" aria-label="Jenseits, back to top" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#111111;border:1px solid #111111"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a>
-<div style="display:flex;flex-wrap:wrap;gap:2px;padding:4px;background:#111111;border:1px solid #111111;font-size:15px;font-weight:500">
-<a href="#top" style="padding:12px 18px;background:#ffffff;color:#1f1f1f">Home</a><a href="#work" style="padding:12px 18px">Work</a><a href="Studio.dc.html" style="padding:12px 18px">Studio</a><a href="#lab" style="padding:12px 18px">Lab</a><a href="#services" style="padding:12px 18px">Services</a><a href="#record" style="padding:12px 18px">Record</a><a href="#contact" style="padding:12px 18px">Contact</a>
+<div class="nl" style="display:flex;flex-wrap:wrap;gap:2px;padding:4px;background:#111111;border:1px solid #111111;font-size:15px;font-weight:500">
+<a href="#top" style="padding:12px 18px;background:#ffffff;color:#1f1f1f">Home</a><a href="#work" style="padding:12px 18px">Work</a><a href="Studio.dc.html" style="padding:12px 18px">Studio</a><a href="#lab" style="padding:12px 18px">Lab</a><a href="#services" style="padding:12px 18px">Services</a><a href="#contact" style="padding:12px 18px">Contact</a>
 </div>
 <div style="display:flex;align-items:stretch;gap:8px">
-<span class="mono" style="display:flex;align-items:center;gap:8px;padding:0 14px;height:52px;box-sizing:border-box;background:#111111;border:1px solid #111111;font-size:13px"><span class="rec" style="width:7px;height:7px;border-radius:50%;background:#e23a2e"></span>BKLYN <dc-import name="Ticker" mode="clock" hint-size="64px,18px"></dc-import></span>
-<a href="#contact" class="btn" style="display:flex;align-items:stretch;background:#ffffff;color:#1f1f1f;font-size:15px;font-weight:500"><span style="display:flex;align-items:center;padding:0 18px">Start a project</span><span style="display:flex;align-items:center;padding:0 16px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
+<span class="mono clk" style="display:flex;align-items:center;gap:8px;padding:0 14px;height:52px;box-sizing:border-box;background:#111111;border:1px solid #111111;font-size:13px"><span class="rec" style="width:7px;height:7px;border-radius:50%;background:#e23a2e"></span>BKLYN <dc-import name="Ticker" mode="clock" hint-size="64px,18px"></dc-import></span>
+<a href="#contact" class="btn ctab" style="display:flex;align-items:stretch;background:#ffffff;color:#1f1f1f;font-size:15px;font-weight:500"><span style="display:flex;align-items:center;padding:0 18px">Get in touch</span><span style="display:flex;align-items:center;padding:0 16px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
+<details class="mnav"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</summary><div class="panel"><a href="#top" onClick="{{ closeMenu }}">Home</a><a href="#work" onClick="{{ closeMenu }}">Work</a><a href="Studio.dc.html" onClick="{{ closeMenu }}">Studio</a><a href="#lab" onClick="{{ closeMenu }}">Lab</a><a href="#services" onClick="{{ closeMenu }}">Services</a><a href="#contact" class="cta" onClick="{{ closeMenu }}"><span>Get in touch</span><span style="color:#e23a2e">→</span></a></div></details>
 </div>
 </nav>
 </div>
@@ -98,7 +120,7 @@ figure .pin{border-radius:0}
 <div style="display:flex;align-items:stretch;border-top:1px solid #d9d8d3;border-bottom:1px solid #d9d8d3;background:#ffffff">
 <span class="mono" style="flex-shrink:0;display:flex;align-items:center;padding:0 28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff;background:#111111">Seen on &amp; made at</span>
 <div style="flex-grow:1;overflow:hidden;padding:24px 0;min-width:0"><div class="marq" style="animation-duration:70s;display:flex;align-items:center;width:max-content;gap:72px;padding-left:72px;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#111111;white-space:nowrap">
-<img src="/_blob/14442a02216f9f37a25538fa7af3bb19" alt="CBS Sports" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img src="/_blob/857548a3a7ff2208c856793ed5546b3c" alt="Google" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/a7902c47456a5a7576bc236623a176ea" alt="Hulu" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/6cffd563d8ab7df7658957d7131968cf" alt="Marvel Entertainment" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/66852f31aa817ee7d2417638b619a716" alt="T-Mobile" loading="lazy" style="display:block;flex-shrink:0;height:22px;width:auto"><img src="/_blob/3b07c515788885c4a940c7bd5652c3eb" alt="Cash App" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img src="/_blob/4dc9ac5a30248b307b931b0f256d06ee" alt="Intuit" loading="lazy" style="display:block;flex-shrink:0;height:23px;width:auto"><img src="/_blob/8546d5ccb978b525eb820b90490563e5" alt="Public.com" loading="lazy" style="display:block;flex-shrink:0;height:26px;width:auto"><img src="/_blob/511a857aa4c1a8f0f9e4fe85a721482f" alt="Fubo TV" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img src="/_blob/baa94531bbce6493cb1f07e1afdfec50" alt="PBS" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img src="/_blob/5deccb161ecc6c32d10ce626d7c73ffa" alt="New York Jets" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img src="/_blob/ed8cd9e1fd023f97c034532a2632148e" alt="The Belmont Stakes" loading="lazy" style="display:block;flex-shrink:0;height:30px;width:auto"><img src="/_blob/edb28036b534e5c47b16fdd4d6c43458" alt="Tishman Speyer" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img src="/_blob/a360d322035510603c33d1a3be695532" alt="SC Johnson" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/2b271f36da52e8ac21167a6ae4322599" alt="UnitedHealthcare" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img src="/_blob/64bdf233d82ce02b7093f7188a2d2507" alt="Trulia" loading="lazy" style="display:block;flex-shrink:0;height:25px;width:auto"><img src="/_blob/a31bf62f1099f9b86f2902c434fedc6d" alt="WGN" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img src="/_blob/d8176a2642a5b0c1a727357f8c49b4ec" alt="CareerBuilder" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img src="/_blob/284d070cb18e953989b9262cdd419990" alt="Verneek" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><span style="flex-shrink:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Kinky Boots</span><img src="/_blob/ec0ba398f9aac83e8b3c50d59ca93a1d" alt="Beech-Nut" loading="lazy" style="display:block;flex-shrink:0;height:20px;width:auto"><img src="/_blob/7f9ab4af29b7d90c5370f5066fc1656a" alt="SEI" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img src="/_blob/8bee2bf5fc4f59e35c6352d0af3798f3" alt="Infor" loading="lazy" style="display:block;flex-shrink:0;height:33px;width:auto"><img src="/_blob/ba337809de94f954dbbca4ec3550e164" alt="The MAX, Mississippi" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/14442a02216f9f37a25538fa7af3bb19" alt="" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img aria-hidden="true" src="/_blob/857548a3a7ff2208c856793ed5546b3c" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/a7902c47456a5a7576bc236623a176ea" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/6cffd563d8ab7df7658957d7131968cf" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/66852f31aa817ee7d2417638b619a716" alt="" loading="lazy" style="display:block;flex-shrink:0;height:22px;width:auto"><img aria-hidden="true" src="/_blob/3b07c515788885c4a940c7bd5652c3eb" alt="" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img aria-hidden="true" src="/_blob/4dc9ac5a30248b307b931b0f256d06ee" alt="" loading="lazy" style="display:block;flex-shrink:0;height:23px;width:auto"><img aria-hidden="true" src="/_blob/8546d5ccb978b525eb820b90490563e5" alt="" loading="lazy" style="display:block;flex-shrink:0;height:26px;width:auto"><img aria-hidden="true" src="/_blob/511a857aa4c1a8f0f9e4fe85a721482f" alt="" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img aria-hidden="true" src="/_blob/baa94531bbce6493cb1f07e1afdfec50" alt="" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img aria-hidden="true" src="/_blob/5deccb161ecc6c32d10ce626d7c73ffa" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/ed8cd9e1fd023f97c034532a2632148e" alt="" loading="lazy" style="display:block;flex-shrink:0;height:30px;width:auto"><img aria-hidden="true" src="/_blob/edb28036b534e5c47b16fdd4d6c43458" alt="" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img aria-hidden="true" src="/_blob/a360d322035510603c33d1a3be695532" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/2b271f36da52e8ac21167a6ae4322599" alt="" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img aria-hidden="true" src="/_blob/64bdf233d82ce02b7093f7188a2d2507" alt="" loading="lazy" style="display:block;flex-shrink:0;height:25px;width:auto"><img aria-hidden="true" src="/_blob/a31bf62f1099f9b86f2902c434fedc6d" alt="" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img aria-hidden="true" src="/_blob/d8176a2642a5b0c1a727357f8c49b4ec" alt="" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img aria-hidden="true" src="/_blob/284d070cb18e953989b9262cdd419990" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><span aria-hidden="true" style="flex-shrink:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Kinky Boots</span><img aria-hidden="true" src="/_blob/ec0ba398f9aac83e8b3c50d59ca93a1d" alt="" loading="lazy" style="display:block;flex-shrink:0;height:20px;width:auto"><img aria-hidden="true" src="/_blob/7f9ab4af29b7d90c5370f5066fc1656a" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/8bee2bf5fc4f59e35c6352d0af3798f3" alt="" loading="lazy" style="display:block;flex-shrink:0;height:33px;width:auto"><img aria-hidden="true" src="/_blob/ba337809de94f954dbbca4ec3550e164" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto">
+<img src="/_blob/14442a02216f9f37a25538fa7af3bb19" alt="CBS Sports" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img src="/_blob/857548a3a7ff2208c856793ed5546b3c" alt="Google" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/a7902c47456a5a7576bc236623a176ea" alt="Hulu" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/6cffd563d8ab7df7658957d7131968cf" alt="Marvel Entertainment" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/66852f31aa817ee7d2417638b619a716" alt="T-Mobile" loading="lazy" style="display:block;flex-shrink:0;height:22px;width:auto"><img src="/_blob/3b07c515788885c4a940c7bd5652c3eb" alt="Cash App" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img src="/_blob/4dc9ac5a30248b307b931b0f256d06ee" alt="Intuit" loading="lazy" style="display:block;flex-shrink:0;height:23px;width:auto"><img src="/_blob/8546d5ccb978b525eb820b90490563e5" alt="Public.com" loading="lazy" style="display:block;flex-shrink:0;height:26px;width:auto"><img src="/_blob/511a857aa4c1a8f0f9e4fe85a721482f" alt="Fubo TV" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img src="/_blob/baa94531bbce6493cb1f07e1afdfec50" alt="PBS" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img src="/_blob/5deccb161ecc6c32d10ce626d7c73ffa" alt="New York Jets" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img src="/_blob/ed8cd9e1fd023f97c034532a2632148e" alt="The Belmont Stakes" loading="lazy" style="display:block;flex-shrink:0;height:30px;width:auto"><img src="/_blob/edb28036b534e5c47b16fdd4d6c43458" alt="Tishman Speyer" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img src="/_blob/a360d322035510603c33d1a3be695532" alt="SC Johnson" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/2b271f36da52e8ac21167a6ae4322599" alt="UnitedHealthcare" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img src="/_blob/64bdf233d82ce02b7093f7188a2d2507" alt="Trulia" loading="lazy" style="display:block;flex-shrink:0;height:25px;width:auto"><img src="/_blob/a31bf62f1099f9b86f2902c434fedc6d" alt="WGN" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img src="/_blob/d8176a2642a5b0c1a727357f8c49b4ec" alt="CareerBuilder" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img src="/_blob/284d070cb18e953989b9262cdd419990" alt="Verneek" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img src="/_blob/a367013f2a1eedebedba5b9b551014a1" alt="Kinky Boots" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img src="/_blob/ec0ba398f9aac83e8b3c50d59ca93a1d" alt="Beech-Nut" loading="lazy" style="display:block;flex-shrink:0;height:20px;width:auto"><img src="/_blob/7f9ab4af29b7d90c5370f5066fc1656a" alt="SEI" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img src="/_blob/8bee2bf5fc4f59e35c6352d0af3798f3" alt="Infor" loading="lazy" style="display:block;flex-shrink:0;height:33px;width:auto"><img src="/_blob/ba337809de94f954dbbca4ec3550e164" alt="The MAX, Mississippi" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/14442a02216f9f37a25538fa7af3bb19" alt="" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img aria-hidden="true" src="/_blob/857548a3a7ff2208c856793ed5546b3c" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/a7902c47456a5a7576bc236623a176ea" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/6cffd563d8ab7df7658957d7131968cf" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/66852f31aa817ee7d2417638b619a716" alt="" loading="lazy" style="display:block;flex-shrink:0;height:22px;width:auto"><img aria-hidden="true" src="/_blob/3b07c515788885c4a940c7bd5652c3eb" alt="" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img aria-hidden="true" src="/_blob/4dc9ac5a30248b307b931b0f256d06ee" alt="" loading="lazy" style="display:block;flex-shrink:0;height:23px;width:auto"><img aria-hidden="true" src="/_blob/8546d5ccb978b525eb820b90490563e5" alt="" loading="lazy" style="display:block;flex-shrink:0;height:26px;width:auto"><img aria-hidden="true" src="/_blob/511a857aa4c1a8f0f9e4fe85a721482f" alt="" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img aria-hidden="true" src="/_blob/baa94531bbce6493cb1f07e1afdfec50" alt="" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img aria-hidden="true" src="/_blob/5deccb161ecc6c32d10ce626d7c73ffa" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/ed8cd9e1fd023f97c034532a2632148e" alt="" loading="lazy" style="display:block;flex-shrink:0;height:30px;width:auto"><img aria-hidden="true" src="/_blob/edb28036b534e5c47b16fdd4d6c43458" alt="" loading="lazy" style="display:block;flex-shrink:0;height:24px;width:auto"><img aria-hidden="true" src="/_blob/a360d322035510603c33d1a3be695532" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/2b271f36da52e8ac21167a6ae4322599" alt="" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img aria-hidden="true" src="/_blob/64bdf233d82ce02b7093f7188a2d2507" alt="" loading="lazy" style="display:block;flex-shrink:0;height:25px;width:auto"><img aria-hidden="true" src="/_blob/a31bf62f1099f9b86f2902c434fedc6d" alt="" loading="lazy" style="display:block;flex-shrink:0;height:27px;width:auto"><img aria-hidden="true" src="/_blob/d8176a2642a5b0c1a727357f8c49b4ec" alt="" loading="lazy" style="display:block;flex-shrink:0;height:16px;width:auto"><img aria-hidden="true" src="/_blob/284d070cb18e953989b9262cdd419990" alt="" loading="lazy" style="display:block;flex-shrink:0;height:28px;width:auto"><img aria-hidden="true" src="/_blob/a367013f2a1eedebedba5b9b551014a1" alt="" loading="lazy" style="display:block;flex-shrink:0;height:31px;width:auto"><img aria-hidden="true" src="/_blob/ec0ba398f9aac83e8b3c50d59ca93a1d" alt="" loading="lazy" style="display:block;flex-shrink:0;height:20px;width:auto"><img aria-hidden="true" src="/_blob/7f9ab4af29b7d90c5370f5066fc1656a" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto"><img aria-hidden="true" src="/_blob/8bee2bf5fc4f59e35c6352d0af3798f3" alt="" loading="lazy" style="display:block;flex-shrink:0;height:33px;width:auto"><img aria-hidden="true" src="/_blob/ba337809de94f954dbbca4ec3550e164" alt="" loading="lazy" style="display:block;flex-shrink:0;height:34px;width:auto">
 </div></div>
 <a href="#proof" class="mono" style="flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-left:1px solid #d9d8d3">Scroll <span style="position:relative;width:1px;height:28px;background:#d9d8d3;overflow:hidden"><span class="cue" style="position:absolute;inset:0;background:#e23a2e"></span></span></a>
 </div>
@@ -108,34 +130,15 @@ figure .pin{border-radius:0}
 <section class="scn" aria-label="Story, part 1" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s1"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">01 — The idea</span>
 <div style="max-width:1100px;padding:0 32px;text-align:center">
 <p class="serif" style="margin:0;font-size:clamp(48px,6.4vw,104px);line-height:.95"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 2.0% contain 10.0%;">Most</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 6.6% contain 14.6%;">motion</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 11.1% contain 19.1%;">work</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 15.7% contain 23.7%;">stops</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 20.3% contain 28.3%;">at</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 24.9% contain 32.9%;">the</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 29.4% contain 37.4%;">export.</span></p>
-<p class="serif" style="position:relative;margin:28px 0 0;font-size:clamp(48px,6.4vw,104px);line-height:.95"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 40.0% contain 48.0%;">Ours</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 46.0% contain 54.0%;">keeps</span> <span style="position:relative;display:inline-block"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 52% contain 60%;">going.</span>
+<p class="serif" style="position:relative;margin:28px 0 0;font-size:clamp(48px,6.4vw,104px);line-height:.95"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 40.0% contain 48.0%;">Mine</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 46.0% contain 54.0%;">keeps</span> <span style="position:relative;display:inline-block"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 52% contain 60%;">going.</span>
 <svg aria-hidden="true" viewBox="0 0 300 40" preserveAspectRatio="none" style="position:absolute;left:-4%;bottom:-.22em;width:108%;height:.42em;overflow:visible"><path class="sc" pathLength="1" d="M4 26 C 60 8, 120 34, 180 18 S 270 10, 296 22" fill="none" stroke="#e23a2e" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:1;--a:draw;--tl:--s1;--r:contain 60% contain 78%;"/></svg></span></p>
 </div></div></section>
-<section class="scn" aria-label="Story, part 2" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s2"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">02 — The range</span>
-<p class="serif" style="margin:0;max-width:1180px;padding:0 32px;text-align:center;font-size:clamp(40px,5vw,80px);line-height:1.18;font-weight:500">
-<span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 2.0% contain 10.0%;">Broadcast</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 5.5% contain 13.5%;">packages,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 8.9% contain 16.9%;">social</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 12.4% contain 20.4%;">systems,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 15.8% contain 23.8%;">brand</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 19.3% contain 27.3%;">films</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 22.7% contain 30.7%;">and</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 26.2% contain 34.2%;">a</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 29.6% contain 37.6%;">forty-foot</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 33.1% contain 41.1%;">wall,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 36.5% contain 44.5%;">across</span>
-<span class="sc" style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:0 6px;padding:5px 16px 5px 5px;border:1.5px solid #111111;border-radius:999px;background:#fff;--a:pop;--tl:--s2;--r:contain 42% contain 49%;"><img src="/_blob/55345fc537341cca2774a9983edc0a56" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block"><span class="mono" style="font-size:15px;letter-spacing:.02em">CBS</span></span><span class="sc" style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:0 6px;padding:5px 16px 5px 5px;border:1.5px solid #111111;border-radius:999px;background:#fff;--a:pop;--tl:--s2;--r:contain 47% contain 54%;"><img src="/_blob/541af8ba9eecf7b003233510a8fd0d03" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block"><span class="mono" style="font-size:15px;letter-spacing:.02em">Fubo</span></span><span class="sc" style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:0 6px;padding:5px 16px 5px 5px;border:1.5px solid #111111;border-radius:999px;background:#fff;--a:pop;--tl:--s2;--r:contain 52% contain 59%;"><img src="/_blob/efa6145fac715eb0bd71526d3ab85981" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block"><span class="mono" style="font-size:15px;letter-spacing:.02em">Cash App</span></span><span class="sc" style="display:inline-flex;align-items:center;gap:10px;vertical-align:middle;margin:0 6px;padding:5px 16px 5px 5px;border:1.5px solid #111111;border-radius:999px;background:#fff;--a:pop;--tl:--s2;--r:contain 57% contain 64%;"><img src="/_blob/201bb90036659809261f6bac89806c2a" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block"><span class="mono" style="font-size:15px;letter-spacing:.02em">The MAX</span></span>
-<span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 64.0% contain 72.0%;">and</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 67.3% contain 75.3%;">a</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 70.7% contain 78.7%;">ton</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 74.0% contain 82.0%;">of</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 77.3% contain 85.3%;">other</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s2;--r:contain 80.7% contain 88.7%;">screens.</span></p></div></section>
-<section class="scn dk" aria-label="Story, part 3" style="position:relative;height:1700px;background:#000000;color:#ffffff;view-timeline-name:--s3"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:24px;border-radius:16px;background:#000000;overflow:hidden">
+<section class="scn dk p3" aria-label="Story, part 2" style="position:relative;height:1700px;background:#000000;color:#ffffff;view-timeline-name:--s3"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:24px;border-radius:16px;background:#000000;overflow:hidden">
 <figure class="sc" style="position:absolute;left:3%;top:27%;margin:0;width:290px;transform:rotate(-7deg);--a:flyl;--tl:--s3;--r:contain 2% contain 22%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/55345fc537341cca2774a9983edc0a56" alt="CBS Sports work" style="width:100%;height:163px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">CBS Sports</figcaption></figure><figure class="sc" style="position:absolute;left:24%;top:38%;margin:0;width:250px;transform:rotate(-4deg);--a:flyl;--tl:--s3;--r:contain 6% contain 26%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/16c14d189ce74bee52ac724a63c68955" alt="Intuit work" style="width:100%;height:141px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Intuit</figcaption></figure><figure class="sc" style="position:absolute;left:41%;top:25%;margin:0;width:300px;transform:rotate(5deg);--a:flyr;--tl:--s3;--r:contain 10% contain 30%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/2fa0e3b93450d60aa3f99d2fec65d895" alt="Public.com work" style="width:100%;height:169px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Public.com</figcaption></figure><figure class="sc" style="position:absolute;left:64%;top:26%;margin:0;width:160px;transform:rotate(8deg);--a:flyr;--tl:--s3;--r:contain 14% contain 34%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/5a612713720d79e6750c3a19058fa698" alt="Verneek work" style="width:100%;height:160px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Verneek</figcaption></figure><figure class="sc" style="position:absolute;left:81%;top:27%;margin:0;width:140px;transform:rotate(-5deg);--a:flyb;--tl:--s3;--r:contain 18% contain 38%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/0ee4ac4fa8f8730c8e4f184edf87d409" alt="Cash App work" style="width:100%;height:249px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Cash App</figcaption></figure><figure class="sc" style="position:absolute;left:6%;top:55%;margin:0;width:270px;transform:rotate(5deg);--a:flyl;--tl:--s3;--r:contain 22% contain 42%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/bcaf43d523cd27c3a29baf83ecfed49f" alt="Fubo work" style="width:100%;height:152px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Fubo</figcaption></figure><figure class="sc" style="position:absolute;left:31%;top:58%;margin:0;width:250px;transform:rotate(4deg);--a:flyb;--tl:--s3;--r:contain 26% contain 46%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/32fbecde4905719fca06698d843b0c2e" alt="PBS Space Time work" style="width:100%;height:130px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">PBS Space Time</figcaption></figure><figure class="sc" style="position:absolute;left:53%;top:56%;margin:0;width:360px;transform:rotate(-3deg);--a:flyr;--tl:--s3;--r:contain 30% contain 50%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/201bb90036659809261f6bac89806c2a" alt="The MAX work" style="width:100%;height:135px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">The MAX</figcaption></figure>
 <p class="serif" style="position:absolute;top:7%;left:0;right:0;margin:0 auto;max-width:900px;padding:0 24px;text-align:center;font-size:clamp(30px,3.4vw,54px);line-height:1;pointer-events:none"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 2.0% contain 10.0%;">A</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 4.5% contain 12.5%;">decade</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 7.1% contain 15.1%;">of</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 9.6% contain 17.6%;">work,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 12.2% contain 20.2%;">scattered</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 14.7% contain 22.7%;">across</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 17.3% contain 25.3%;">reels,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 19.8% contain 27.8%;">drives</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 22.4% contain 30.4%;">and</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 24.9% contain 32.9%;">old</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 27.5% contain 35.5%;">links.</span></p>
-<p class="serif" style="position:absolute;bottom:6%;left:0;right:0;margin:0 auto;max-width:900px;padding:0 24px;text-align:center;font-size:clamp(36px,4.4vw,72px);line-height:.95;pointer-events:none"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 62.0% contain 70.0%;">So</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 65.3% contain 73.3%;">we</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 68.7% contain 76.7%;">built</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 72.0% contain 80.0%;">it</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 75.3% contain 83.3%;">one</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 78.7% contain 86.7%;">frame.</span></p>
-</div><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a96">03 — The work</span></div></section>
-<section class="scn" aria-label="Story, part 4" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s4"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">04 — The system</span>
-<div style="max-width:1280px;width:100%;padding:0 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px">
-<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:28px">
-<p class="serif" style="margin:0;font-size:clamp(48px,6vw,96px);line-height:.9"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s4;--r:contain 2.0% contain 10.0%;">One</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s4;--r:contain 6.8% contain 14.8%;">brief.</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s4;--r:contain 11.6% contain 19.6%;">One</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s4;--r:contain 16.4% contain 24.4%;">motion</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s4;--r:contain 21.2% contain 29.2%;">system.</span></p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><span class="sc mono" style="display:inline-block;padding:12px 22px;border:1.5px solid #111111;border-radius:999px;background:#fff;font-size:16px;transform:rotate(-3deg);--a:pop;--tl:--s4;--r:contain 62% contain 70%;">Design the frame</span><span class="sc mono" style="display:inline-block;padding:12px 22px;border:1.5px solid #111111;border-radius:999px;background:#fff;font-size:16px;transform:rotate(2deg);--a:pop;--tl:--s4;--r:contain 70% contain 78%;">Build the system</span><span class="sc mono" style="display:inline-block;padding:12px 22px;border:1.5px solid #111111;border-radius:999px;background:#fff;font-size:16px;transform:rotate(-1deg);--a:pop;--tl:--s4;--r:contain 78% contain 86%;">Ship the code</span></div>
-</div>
-<div style="position:relative;flex:0 1 480px">
-<div style="background:#fff;border:1px solid #d9d8d3;border-radius:0;padding:26px 28px;box-shadow:0 30px 60px rgba(0,0,0,.08)">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:18px;font-weight:600">Brief · performance system</span><span class="mono" style="font-size:12px;color:#66655f">JNS-042</span></div>
-<div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #eeede9"><span class="mono" style="width:110px;font-size:13px;color:#66655f">Client</span><span class="sc" style="font-size:16px;font-weight:500;--a:type;--tl:--s4;--r:contain 6% contain 12%;">Cash App</span></div><div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #eeede9"><span class="mono" style="width:110px;font-size:13px;color:#66655f">Formats</span><span class="sc" style="font-size:16px;font-weight:500;--a:type;--tl:--s4;--r:contain 12% contain 18%;">16×9 · 9×16</span></div><div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #eeede9"><span class="mono" style="width:110px;font-size:13px;color:#66655f">Variants</span><span class="sc" style="font-size:16px;font-weight:500;--a:type;--tl:--s4;--r:contain 18% contain 24%;">96 combinations</span></div><div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #eeede9"><span class="mono" style="width:110px;font-size:13px;color:#66655f">Delivered</span><span class="sc" style="font-size:16px;font-weight:500;--a:type;--tl:--s4;--r:contain 24% contain 30%;">98 assets</span></div><div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #eeede9"><span class="mono" style="width:110px;font-size:13px;color:#66655f">Timeline</span><span class="sc" style="font-size:16px;font-weight:500;--a:type;--tl:--s4;--r:contain 30% contain 36%;">Under 3 weeks</span></div>
-<div style="display:flex;justify-content:flex-end;margin-top:18px"><span class="sc" style="display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:0;background:#111111;color:#ffffff;font-size:15px;font-weight:600;--a:press;--tl:--s4;--r:contain 50% contain 58%;">Generate system <span style="color:#e23a2e">→</span></span></div>
-</div>
-<div style="position:absolute;right:120px;bottom:30px;width:34px;height:34px"><svg class="sc" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="position:absolute;left:0;top:0;--a:cursor;--tl:--s4;--r:contain 36% contain 52%;"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 14 L18 14 Z" fill="#111111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-</div></div></div></section>
-<section class="scn" aria-label="Story, part 5" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s5"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">05 — The record</span>
+<p class="serif" style="position:absolute;bottom:6%;left:0;right:0;margin:0 auto;max-width:900px;padding:0 24px;text-align:center;font-size:clamp(36px,4.4vw,72px);line-height:.95;pointer-events:none"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 62.0% contain 70.0%;">So</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 65.3% contain 73.3%;">I</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 68.7% contain 76.7%;">built</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 72.0% contain 80.0%;">it</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 75.3% contain 83.3%;">one</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 78.7% contain 86.7%;">frame.</span></p>
+</div><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a96">02 — The work</span></div></section>
+<section class="scn" aria-label="Story, part 3" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s5"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">03 — The record</span>
 <div style="max-width:1280px;width:100%;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
 <p class="serif" style="margin:0;font-size:clamp(44px,5vw,80px);line-height:.92"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 2.0% contain 10.0%;">Numbers</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 5.3% contain 13.3%;">that</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 8.7% contain 16.7%;">held</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 12.0% contain 20.0%;">up</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 15.3% contain 23.3%;">on</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 18.7% contain 26.7%;">air.</span></p>
 <div class="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px">
@@ -144,103 +147,6 @@ figure .pin{border-radius:0}
 <div style="display:flex;flex-direction:column;gap:12px;padding:28px 24px 28px 0;border-top:2px solid #111111;min-width:0"><span class="serif" style="font-size:clamp(44px,4.6vw,76px);line-height:.85"><span class="cnt sc" style="--n:700;--a:count;--tl:--s5;--r:contain 36% contain 66%;"></span>K+</span><span class="mono" style="font-size:13px;color:#66655f">PBS Space Time</span><span style="font-size:15px;line-height:1.45">Subscribers to the series, PBS Digital Studios</span></div>
 <div style="display:flex;flex-direction:column;gap:12px;padding:28px 24px 28px 0;border-top:2px solid #111111;min-width:0"><span class="serif" style="font-size:clamp(44px,4.6vw,76px);line-height:.85">Emmy</span><span class="mono" style="font-size:13px;color:#66655f">CBS Sports</span><span style="font-size:15px;line-height:1.45">Sports Emmy 2016, Best Technical Team · Super Bowl 50</span></div>
 </div></div></div></section>
-<main style="max-width:1280px;margin:0 auto;padding:0 32px">
-<section style="height:120px" aria-hidden="true"></section>
-<!-- REEL MONITOR -->
-<section id="reel" style="display:flex;flex-direction:column;gap:32px;padding-bottom:120px">
-<div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
-<div style="display:flex;flex-direction:column;gap:18px"><span class="mono" style="align-self:flex-start;background:#f0efec;padding:8px 14px;font-size:14px">* Live reel</span>
-<h2 class="serif" style="margin:0;font-size:clamp(48px,6vw,88px);line-height:.92;letter-spacing:-0.03em">Everything here that<br>moves is <span class="it">drawn live.</span></h2></div>
-<p style="margin:0;max-width:400px;font-size:18px;line-height:1.5">No video files. The halftone on this page is rendered in real time by your browser and answers your cursor. That's the studio's whole pitch, in one frame.</p>
-</div>
-<div class="reveal" data-cursor="Live" style="position:relative;overflow:hidden;border-radius:0;background:#000000;color:#ffffff">
-<dc-import name="Halftone" scene="flow" height="600px" hint-size="100%,600px"></dc-import>
-<div aria-hidden="true" style="position:absolute;inset:7% 6%;border:1px dashed rgba(255,255,255,.35);pointer-events:none"></div>
-<span aria-hidden="true" style="position:absolute;top:24px;left:24px;width:28px;height:28px;border-top:2px solid #ffffff;border-left:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;top:24px;right:24px;width:28px;height:28px;border-top:2px solid #ffffff;border-right:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;bottom:24px;left:24px;width:28px;height:28px;border-bottom:2px solid #ffffff;border-left:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;bottom:24px;right:24px;width:28px;height:28px;border-bottom:2px solid #ffffff;border-right:2px solid #ffffff"></span>
-<div class="mono" style="position:absolute;top:34px;left:64px;right:64px;display:flex;justify-content:space-between;gap:16px;font-size:13px;letter-spacing:.06em;pointer-events:none">
-<span style="display:flex;align-items:center;gap:10px"><span class="rec" style="width:9px;height:9px;border-radius:50%;background:#e23a2e"></span>REC · A001 · LIVE RENDER</span>
-<span style="display:flex;gap:10px">TC <dc-import name="Ticker" mode="timecode" hint-size="96px,18px"></dc-import></span>
-</div>
-<div class="mono" style="position:absolute;bottom:34px;left:64px;right:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;letter-spacing:.06em;color:#9a9a96;pointer-events:none">
-<span>HALFTONE ENGINE · 2D CANVAS · 24 FPS TC</span><span>MOVE YOUR CURSOR ACROSS THE FRAME</span>
-</div>
-</div>
-</section>
-
-<!-- STUDIO CONSOLE / SERVICES -->
-<section id="services" aria-label="Services" class="reveal dk" style="border-radius:0;background:#111111;color:#ffffff;padding:20px">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<div class="mono" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px">
-<span style="display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:#ffffff"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 21 Q9 19 16 16"/><path d="M16 16 L27 5"/><path d="M16 16 Q24 18 29 25"/><path d="M16 16 L12 3"/><circle cx="27" cy="5" r="1.9" fill="#111111" stroke="none"/><circle cx="29" cy="25" r="1.5" fill="#111111" stroke="none"/><circle class="rec" cx="16" cy="16" r="3.4" fill="#e23a2e" stroke="none"/></svg></span>
-<span style="padding:10px 16px;font-weight:500">Studio console</span><span style="padding:10px 0;color:#9a9a96">/ services</span>
-</div>
-<form onSubmit="{{ ask }}" class="mono" style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#111111;padding:6px 6px 6px 16px;min-width:340px;font-size:15px">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Ask about Mikey's work" aria-label="Ask about Mikey's work" style="border:0;background:transparent;font:inherit;color:#111111;flex-grow:1;outline:none;min-width:0;height:36px">
-<button type="submit" aria-label="Ask" style="border:0;background:#111111;color:#ffffff;font:inherit;padding:0 14px;height:36px;cursor:pointer">↵</button>
-</form>
-</div>
-<sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}">
-<div class="mono rise" style="margin:20px 20px 0;padding:18px 20px;background:#1f1f1f;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:15px">
-<span>&gt; {{ asked }}</span>
-<a href="https://ask-mikey.vercel.app" target="_blank" rel="noopener" class="under" style="color:#9a9a96">Continue in the Ask Mikey chat ↗</a>
-</div>
-</sc-if>
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:48px 20px 32px">
-<div><p class="serif" style="margin:0 0 8px;font-size:48px;line-height:1">Hello, <span class="it">visitor.</span></p><p class="mono" style="margin:0;font-size:14px;color:#9a9a96">Showing {{ count }} ways to work together</p></div>
-<div role="group" aria-label="Filter services" class="mono" style="display:flex;background:#ffffff;padding:4px;font-size:15px">
-<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
-<button type="button" onClick="{{ tab.pick }}" aria-pressed="{{ tab.on }}" style="border:0;font:inherit;cursor:pointer;padding:10px 18px;min-height:44px;background:{{ tab.bg }};color:{{ tab.fg }};transition:background .3s,color .3s">{{ tab.label }}</button>
-</sc-for>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
-<sc-if value="{{ showBroadcast }}" hint-placeholder-val="{{ true }}">
-<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
-<div aria-hidden="true" style="background:#ffffff;padding:16px;height:118px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px">
-<div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:#111111"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
-<div class="bar" style="height:14px;width:72%;background:#111111"></div><div class="bar" style="height:14px;width:48%;margin-left:18%;background:#c4c4c0;animation-delay:.3s"></div><div class="bar" style="height:14px;width:60%;margin-left:34%;background:#111111;animation-delay:.6s"></div><div class="bar" style="height:14px;width:30%;margin-left:8%;background:#e23a2e;animation-delay:.9s"></div>
-</div>
-<span class="mono" style="font-size:13px;color:#9a9a96">01</span>
-<h3 class="serif" style="margin:0;font-size:42px;line-height:1">Motion &amp; broadcast <span class="it">systems</span></h3>
-<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Broadcast packages, social ads, endcards and expression-driven templates, so a brand can scale its output without losing craft.</p>
-<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">After Effects · Expressions · Cinema 4D</p>
-</article>
-</sc-if>
-<sc-if value="{{ showWeb }}" hint-placeholder-val="{{ true }}">
-<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
-<div aria-hidden="true" class="mono" style="background:#ffffff;color:#111111;padding:16px;height:118px;box-sizing:border-box;font-size:12.5px;line-height:1.55;overflow:hidden"><dc-import name="Ticker" mode="glsl" hint-size="100%,86px"></dc-import></div>
-<span class="mono" style="font-size:13px;color:#9a9a96">02</span>
-<h3 class="serif" style="margin:0;font-size:42px;line-height:1">Real-time &amp; <span class="it">WebGL</span></h3>
-<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Interactive pieces and product moments with a cinematic grade, shipped as one view-source-able URL.</p>
-<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">Three.js · GLSL · Tone.js · React</p>
-</article>
-</sc-if>
-<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
-<div aria-hidden="true" class="mono" style="background:#ffffff;color:#111111;padding:16px;height:118px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:8px;font-size:12.5px">
-<span class="chip" style="border:1px solid #111111;padding:5px 9px">Midjourney</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:1s">Kling</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:2s">Higgsfield</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:3s">ElevenLabs</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:4s">Final comp</span>
-</div>
-<span class="mono" style="font-size:13px;color:#9a9a96">03</span>
-<h3 class="serif" style="margin:0;font-size:42px;line-height:1">AI-assisted <span class="it">production</span></h3>
-<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Generated imagery, video and voice folded into a real pipeline, with a designer's hand on every frame.</p>
-<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">Public.com AI keynote · Taught at Parsons</p>
-</article>
-</div>
-</section>
-</main>
-
-<!-- KINETIC MARQUEE -->
-<section aria-hidden="true" style="padding:120px 0 40px;overflow:hidden;display:flex;flex-direction:column;gap:4px">
-<div class="marq serif" style="display:flex;width:max-content;gap:48px;font-size:clamp(88px,11vw,168px);line-height:1;letter-spacing:-0.01em;white-space:nowrap">
-<span>Motion</span><span class="it outline">—</span><span class="outline">Code</span><span class="it">—</span><span>Broadcast</span><span class="it outline">—</span><span class="outline">Real-time</span><span class="it">—</span>
-<span>Motion</span><span class="it outline">—</span><span class="outline">Code</span><span class="it">—</span><span>Broadcast</span><span class="it outline">—</span><span class="outline">Real-time</span><span class="it">—</span>
-</div>
-<div class="marq rev serif it" style="display:flex;width:max-content;gap:48px;font-size:clamp(88px,11vw,168px);line-height:1;letter-spacing:-0.01em;white-space:nowrap;color:#8e8c81">
-<span class="outline">Jenseits</span><span>beyond</span><span class="outline">the</span><span>export</span><span class="outline">Jenseits</span><span>beyond</span><span class="outline">the</span><span>export</span>
-<span class="outline">Jenseits</span><span>beyond</span><span class="outline">the</span><span>export</span><span class="outline">Jenseits</span><span>beyond</span><span class="outline">the</span><span>export</span>
-</div>
-</section>
-
 <main style="max-width:1280px;margin:0 auto;padding:0 32px">
 <!-- CLIENT WORK -->
 <section id="work" style="padding:80px 0 40px;display:flex;flex-direction:column;gap:56px">
@@ -353,50 +259,115 @@ figure .pin{border-radius:0}
 <!-- RECORD -->
 <section id="record" style="padding:120px 0 40px;display:flex;flex-direction:column;gap:40px">
 <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
-<h2 class="serif" style="margin:0;font-size:clamp(52px,6.5vw,96px);line-height:.9;letter-spacing:-0.03em">The <span class="it">record.</span></h2>
+<h2 class="serif" style="margin:0;font-size:clamp(52px,6.5vw,96px);line-height:.9;letter-spacing:-0.03em">Clients &amp; <span class="it">collaborators.</span></h2>
 <p class="mono" style="margin:0;font-size:14px">Broadcast · Streaming · Fintech · Teaching</p>
 </div>
 <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
-<span class="mono" style="font-size:13px">Clients &amp; collaborators</span>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border-top:1px solid #111111;border-left:1px solid #111111">
 <sc-for list="{{ clientWall }}" as="w" hint-placeholder-count="24">
 <span class="cw" style="display:flex;align-items:center;justify-content:center;min-height:104px;padding:0 22px;border-right:1px solid #111111;border-bottom:1px solid #111111"><sc-if value="{{ w.logo }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.name }}" title="{{ w.name }}" loading="lazy" style="display:block;height:{{ w.h }};width:auto;max-width:100%"></sc-if><sc-if value="{{ w.text }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">{{ w.name }}</span></sc-if></span>
 </sc-for>
 </div>
 </div>
-<span class="mono reveal" style="font-size:13px;margin-top:24px">Roles</span>
-<div role="list" style="border-top:2px solid #111111">
-<sc-for list="{{ record }}" as="r" hint-placeholder-count="7">
-<div role="listitem" class="row reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:center;gap:8px 24px;padding:26px 16px;border-bottom:1px solid #c4c4c0">
-<span class="serif" style="font-size:40px;line-height:1">{{ r.org }}</span><span style="font-size:17px">{{ r.role }}</span><span class="mono" style="font-size:14px">{{ r.note }}</span><span class="rx" aria-hidden="true" style="justify-self:end;font-size:24px">↗</span>
-</div>
-</sc-for>
-</div>
-<span class="mono reveal" style="font-size:13px;margin-top:24px">Recognition &amp; exhibitions</span>
-<ol class="reveal" style="list-style:none;margin:0;padding:0;border-top:2px solid #111111">
-<sc-for list="{{ honors }}" as="h" hint-placeholder-count="3">
-<li class="row" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;padding:24px 16px;border-bottom:1px solid #c4c4c0">
-<span class="serif it" style="font-size:44px;line-height:1;width:120px">{{ h.year }}</span>
-<span style="flex:1 1 320px;display:flex;flex-direction:column;gap:6px"><span class="serif" style="font-size:30px;line-height:1.1">{{ h.title }}</span><span style="font-size:15px;line-height:1.45">{{ h.note }}</span></span>
-<span class="mono" style="font-size:13px">{{ h.place }}</span>
-</li>
-</sc-for>
-</ol>
+<a href="Studio.dc.html" class="mono reveal under" style="align-self:flex-start;font-size:15px">Roles, recognition and process are on the Studio page →</a>
 </section>
 
-<!-- PROCESS -->
-<section id="process" style="padding:120px 0 140px;display:flex;flex-direction:column;gap:48px">
-<h2 class="serif reveal" style="margin:0;font-size:clamp(52px,6.5vw,96px);line-height:.9;letter-spacing:-0.03em">From frame to <span class="it">live URL.</span></h2>
-<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:2px dashed #111111">
-<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
-<li class="step reveal" style="padding:32px 28px 0 0;display:flex;flex-direction:column;gap:14px">
-<span class="serif outline num" style="font-size:112px;line-height:.9;letter-spacing:-0.04em">{{ st.n }}</span>
-<span class="mono" style="font-size:14px;letter-spacing:.06em;text-transform:uppercase">{{ st.name }}</span>
-<p style="margin:0;font-size:17px;line-height:1.5">{{ st.body }}</p></li>
-</sc-for>
-</ol>
-</section>
 </main>
+
+<div style="max-width:1280px;margin:0 auto;padding:112px 32px 0">
+<!-- REEL MONITOR -->
+<section id="reel" style="display:flex;flex-direction:column;gap:32px;padding-bottom:120px">
+<div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:18px"><span class="mono" style="align-self:flex-start;background:#f0efec;padding:8px 14px;font-size:14px">* Live reel</span>
+<h2 class="serif" style="margin:0;font-size:clamp(48px,6vw,88px);line-height:.92;letter-spacing:-0.03em">Everything here that<br>moves is <span class="it">drawn live.</span></h2></div>
+<p style="margin:0;max-width:400px;font-size:18px;line-height:1.5">No video files. The halftone on this page is rendered in real time by your browser and answers your cursor. That's the studio's whole pitch, in one frame.</p>
+</div>
+<div class="reveal" data-cursor="Live" style="position:relative;overflow:hidden;border-radius:0;background:#000000;color:#ffffff">
+<dc-import name="Halftone" scene="flow" height="600px" hint-size="100%,600px"></dc-import>
+<div aria-hidden="true" style="position:absolute;inset:7% 6%;border:1px dashed rgba(255,255,255,.35);pointer-events:none"></div>
+<span aria-hidden="true" style="position:absolute;top:24px;left:24px;width:28px;height:28px;border-top:2px solid #ffffff;border-left:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;top:24px;right:24px;width:28px;height:28px;border-top:2px solid #ffffff;border-right:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;bottom:24px;left:24px;width:28px;height:28px;border-bottom:2px solid #ffffff;border-left:2px solid #ffffff"></span><span aria-hidden="true" style="position:absolute;bottom:24px;right:24px;width:28px;height:28px;border-bottom:2px solid #ffffff;border-right:2px solid #ffffff"></span>
+<div class="mono" style="position:absolute;top:34px;left:64px;right:64px;display:flex;justify-content:space-between;gap:16px;font-size:13px;letter-spacing:.06em;pointer-events:none">
+<span style="display:flex;align-items:center;gap:10px"><span class="rec" style="width:9px;height:9px;border-radius:50%;background:#e23a2e"></span>REC · A001 · LIVE RENDER</span>
+<span style="display:flex;gap:10px">TC <dc-import name="Ticker" mode="timecode" hint-size="96px,18px"></dc-import></span>
+</div>
+<div class="mono" style="position:absolute;bottom:34px;left:64px;right:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;letter-spacing:.06em;color:#9a9a96;pointer-events:none">
+<span>HALFTONE ENGINE · 2D CANVAS · 24 FPS TC</span><span>MOVE YOUR CURSOR ACROSS THE FRAME</span>
+</div>
+</div>
+</section>
+
+<!-- STUDIO CONSOLE / SERVICES -->
+<section id="services" aria-label="Services" class="reveal dk" style="border-radius:0;background:#111111;color:#ffffff;padding:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div class="mono" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px">
+<span style="display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:#ffffff"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 21 Q9 19 16 16"/><path d="M16 16 L27 5"/><path d="M16 16 Q24 18 29 25"/><path d="M16 16 L12 3"/><circle cx="27" cy="5" r="1.9" fill="#111111" stroke="none"/><circle cx="29" cy="25" r="1.5" fill="#111111" stroke="none"/><circle class="rec" cx="16" cy="16" r="3.4" fill="#e23a2e" stroke="none"/></svg></span>
+<span style="padding:10px 16px;font-weight:500">Studio console</span><span style="padding:10px 0;color:#9a9a96">/ services</span>
+</div>
+<form onSubmit="{{ ask }}" class="mono" style="display:flex;align-items:center;gap:10px;background:#ffffff;color:#111111;padding:6px 6px 6px 16px;min-width:min(340px,100%);flex:1 1 340px;max-width:520px;box-sizing:border-box;font-size:15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Ask about Mikey's work" aria-label="Ask about Mikey's work" style="border:0;background:transparent;font:inherit;color:#111111;flex-grow:1;outline:none;min-width:0;height:36px">
+<button type="submit" aria-label="Ask" style="border:0;background:#111111;color:#ffffff;font:inherit;padding:0 14px;height:36px;cursor:pointer">↵</button>
+</form>
+</div>
+<sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}">
+<div class="mono rise" style="margin:20px 20px 0;padding:18px 20px;background:#1f1f1f;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:15px">
+<span>&gt; {{ asked }}</span>
+<a href="{{ askUrl }}" target="_blank" rel="noopener" class="under" style="color:#9a9a96">Morbius answers in the Ask Mikey chat ↗</a>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:48px 20px 32px">
+<div><p class="serif" style="margin:0 0 8px;font-size:48px;line-height:1">Hello, <span class="it">visitor.</span></p><p class="mono" style="margin:0;font-size:14px;color:#9a9a96">Showing {{ count }} ways to work together</p></div>
+<div role="group" aria-label="Filter services" class="mono" style="display:flex;background:#ffffff;padding:4px;font-size:15px">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+<button type="button" onClick="{{ tab.pick }}" aria-pressed="{{ tab.on }}" style="border:0;font:inherit;cursor:pointer;padding:10px 18px;min-height:44px;background:{{ tab.bg }};color:{{ tab.fg }};transition:background .3s,color .3s">{{ tab.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<sc-if value="{{ showBroadcast }}" hint-placeholder-val="{{ true }}">
+<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div aria-hidden="true" style="background:#ffffff;padding:16px;height:118px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px">
+<div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:#111111"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
+<div class="bar" style="height:14px;width:72%;background:#111111"></div><div class="bar" style="height:14px;width:48%;margin-left:18%;background:#c4c4c0;animation-delay:.3s"></div><div class="bar" style="height:14px;width:60%;margin-left:34%;background:#111111;animation-delay:.6s"></div><div class="bar" style="height:14px;width:30%;margin-left:8%;background:#e23a2e;animation-delay:.9s"></div>
+</div>
+<span class="mono" style="font-size:13px;color:#9a9a96">01</span>
+<h3 class="serif" style="margin:0;font-size:42px;line-height:1">Motion &amp; broadcast <span class="it">systems</span></h3>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Broadcast packages, social ads, endcards and expression-driven templates, so a brand can scale its output without losing craft.</p>
+<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">After Effects · Expressions · Cinema 4D</p>
+</article>
+</sc-if>
+<sc-if value="{{ showWeb }}" hint-placeholder-val="{{ true }}">
+<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div aria-hidden="true" class="mono" style="background:#ffffff;color:#111111;padding:16px;height:118px;box-sizing:border-box;font-size:12.5px;line-height:1.55;overflow:hidden"><dc-import name="Ticker" mode="glsl" hint-size="100%,86px"></dc-import></div>
+<span class="mono" style="font-size:13px;color:#9a9a96">02</span>
+<h3 class="serif" style="margin:0;font-size:42px;line-height:1">Real-time &amp; <span class="it">WebGL</span></h3>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Interactive pieces and product moments with a cinematic grade, shipped as one view-source-able URL.</p>
+<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">Three.js · GLSL · Tone.js · React</p>
+</article>
+</sc-if>
+<article class="lift rise" style="background:#1f1f1f;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div aria-hidden="true" class="mono" style="background:#ffffff;color:#111111;padding:16px;height:118px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:8px;font-size:12.5px">
+<span class="chip" style="border:1px solid #111111;padding:5px 9px">Midjourney</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:1s">Kling</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:2s">Higgsfield</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:3s">ElevenLabs</span>→<span class="chip" style="border:1px solid #111111;padding:5px 9px;animation-delay:4s">Final comp</span>
+</div>
+<span class="mono" style="font-size:13px;color:#9a9a96">03</span>
+<h3 class="serif" style="margin:0;font-size:42px;line-height:1">AI-assisted <span class="it">production</span></h3>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Generated imagery, video and voice folded into a real pipeline, with a designer's hand on every frame.</p>
+<p class="mono" style="margin:0;font-size:13px;color:#9a9a96">Public.com AI keynote · Taught at Parsons</p>
+</article>
+</div>
+</section>
+</div>
+<!-- KINETIC MARQUEE -->
+<section aria-hidden="true" style="padding:120px 0 40px;overflow:hidden;display:flex;flex-direction:column;gap:4px">
+<div class="marq serif" style="display:flex;width:max-content;gap:48px;font-size:clamp(88px,11vw,168px);line-height:1;letter-spacing:-0.01em;white-space:nowrap">
+<span>Motion</span><span class="it outline">—</span><span class="outline">Code</span><span class="it">—</span><span>Broadcast</span><span class="it outline">—</span><span class="outline">Real-time</span><span class="it">—</span>
+<span>Motion</span><span class="it outline">—</span><span class="outline">Code</span><span class="it">—</span><span>Broadcast</span><span class="it outline">—</span><span class="outline">Real-time</span><span class="it">—</span>
+</div>
+<div class="marq rev serif it" style="display:flex;width:max-content;gap:48px;font-size:clamp(88px,11vw,168px);line-height:1;letter-spacing:-0.01em;white-space:nowrap;color:#8e8c81">
+<span class="outline">Jenseits</span><span>Michael</span><span class="outline">Leng</span><span>Brooklyn</span><span class="outline">Jenseits</span><span>Michael</span><span class="outline">Leng</span><span>Brooklyn</span>
+<span class="outline">Jenseits</span><span>Michael</span><span class="outline">Leng</span><span>Brooklyn</span><span class="outline">Jenseits</span><span>Michael</span><span class="outline">Leng</span><span>Brooklyn</span>
+</div>
+</section>
 
 <!-- CONTACT + WORDMARK FOOTER -->
 <footer id="contact" class="dk" style="background:#000000;color:#ffffff;padding:128px 32px 48px;overflow:hidden">
@@ -404,7 +375,7 @@ figure .pin{border-radius:0}
 <div class="reveal" style="display:flex;flex-direction:column;gap:28px">
 <span class="mono" style="align-self:flex-start;display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);font-size:13px"><span class="rec" style="width:8px;height:8px;border-radius:50%;background:#e23a2e"></span>Brooklyn · <dc-import name="Ticker" mode="clock" hint-size="64px,18px"></dc-import></span>
 <h2 class="serif" style="margin:0;font-size:clamp(60px,7.5vw,112px);line-height:.86;letter-spacing:-0.035em">Have something<br>that should <span class="it">move?</span></h2>
-<p style="margin:0;max-width:460px;font-size:19px;line-height:1.5;color:#cfcfcc">Open for freelance projects, collaborations and interesting problems that need systematic solutions. A full broadcast package or a single killer animation: let&#39;s talk.</p>
+<p style="margin:0;max-width:460px;font-size:19px;line-height:1.5;color:#cfcfcc">I take on a few freelance projects and collaborations at a time, alongside my staff work. A full broadcast package, a brand motion system or a single killer animation: let&#39;s talk.</p>
 <a href="mailto:mleng@mleng.co" class="serif it under" style="align-self:flex-start;font-size:40px;color:#ffffff">mleng@mleng.co</a>
 <div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:#9a9a96"><a href="https://linkedin.com/in/michaelleng/" target="_blank" rel="noopener" class="under">LinkedIn ↗</a><a href="https://vimeo.com/mleng" target="_blank" rel="noopener" class="under">Vimeo ↗</a><a href="https://www.michaelleng.com/" target="_blank" rel="noopener" class="under">michaelleng.com ↗</a><a href="https://vibe-coded-three.vercel.app/" target="_blank" rel="noopener" class="under">Vibe-coded ↗</a></div>
 </div>
@@ -433,6 +404,8 @@ figure .pin{border-radius:0}
 <svg width="64" height="64" viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 21 Q9 19 16 16"/><path d="M16 16 L27 5"/><path d="M16 16 Q24 18 29 25"/><path d="M16 16 L12 3"/><circle cx="27" cy="5" r="1.9" fill="#ffffff" stroke="none"/><circle cx="29" cy="25" r="1.5" fill="#ffffff" stroke="none"/><circle class="rec" cx="16" cy="16" r="3.4" fill="#e23a2e" stroke="none"/></svg>
 <p class="serif" style="margin:0;font-size:52px;line-height:1">Almost there, <span class="it">{{ firstName }}.</span></p>
 <p style="margin:0;font-size:17px;line-height:1.5;color:#cfcfcc">Your email app should open with a note about {{ kindLabel }}, ready to send. Hit send there and you'll hear back at {{ email }}.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#9a9a96">No email app opened? Copy the note and send it to {{ to }} from wherever you write email.</p>
+<button type="button" onClick="{{ copyNote }}" class="mono" style="align-self:flex-start;min-height:44px;padding:0 16px;border:1px solid #ffffff;background:transparent;color:#ffffff;font-size:14px;cursor:pointer">{{ copyLabel }}</button>
 <button type="button" onClick="{{ reset }}" class="mono under" style="align-self:flex-start;border:0;background:none;color:#9a9a96;font-size:14px;padding:12px 0;cursor:pointer">← Send another</button>
 </div>
 </sc-if>
@@ -445,8 +418,7 @@ figure .pin{border-radius:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
 class Component extends DCLogic {
-  state = { wk: 'all', filter: 'all', q: '', asked: '', name: '', email: '', msg: '', kind: 'Broadcast', sent: false, error: '', n: 0, cur: 'dot', curLabel: '', preview: '', still: false };
-  setStats = (el) => { this.statsEl = el; };
+  state = { wk: 'all', filter: 'all', q: '', asked: '', name: '', email: '', msg: '', kind: 'Broadcast', sent: false, error: '', to: '', note: '', copied: '', cur: 'dot', curLabel: '', preview: '', still: false };
   setRoot = (el) => { this.rootEl = el; };
   setCursor = (el) => { this.curEl = el; };
   onMove = (e) => { this.ptx = e.clientX; this.pty = e.clientY; };
@@ -478,22 +450,6 @@ class Component extends DCLogic {
       this.craf = requestAnimationFrame(follow);
     };
     this.craf = requestAnimationFrame(follow);
-    // count-up when the numbers scroll into view
-    if (this.reduced) { this.setState({ n: 1 }); return; }
-    const run = () => {
-      if (this.counted) return; this.counted = true;
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / 1800);
-        this.setState({ n: 1 - Math.pow(1 - p, 4) });
-        if (p < 1 && !this.dead) this.raf = requestAnimationFrame(tick);
-      };
-      this.raf = requestAnimationFrame(tick);
-    };
-    if (this.statsEl && window.IntersectionObserver) {
-      this.io = new IntersectionObserver((es) => { if (es[0].isIntersecting) run(); }, { threshold: 0.35 });
-      this.io.observe(this.statsEl);
-    } else run();
   }
   componentWillUnmount() {
     this.dead = true; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.craf);
@@ -501,7 +457,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state, n = s.n, f = s.filter;
+    const s = this.state, f = s.filter;
     const tabs = [['broadcast', 'Broadcast'], ['web', 'Web'], ['all', 'All']].map(([id, label]) => ({
       label, on: f === id ? 'true' : 'false',
       bg: f === id ? '#111111' : 'transparent', fg: f === id ? '#ffffff' : '#1f1f1f',
@@ -520,7 +476,7 @@ class Component extends DCLogic {
       ['04', 'Ship', 'A broadcast package your team can run, or a deployed URL with handoff notes.'],
     ].map(([num, name, body]) => ({ n: num, name, body }));
     const record = [
-      ['Yahoo Finance', 'Senior Designer', 'On-air graphics · Monocolor charts · GTA VI kit'],
+      ['Yahoo Finance', 'Senior Designer', 'On-air graphics · slates · Monocolor charts'],
       ['CBS Sports', 'Designer, Animator, Lead Designer', 'Sports Emmy 2016 · Super Bowl 50 · 100M+ viewers'],
       ['Public.com', 'Senior Brand & Motion Designer', 'Ad system · AI launches · keynote film'],
       ['Fubo TV', 'Art Director, Animator', 'Fubo Sports Network broadcast package'],
@@ -530,7 +486,7 @@ class Component extends DCLogic {
     ].map(([org, role, note]) => ({ org, role, note }));
     const B = '/_blob/';
     const clients = [
-      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', alt: 'Yahoo Finance on-air three-ticker intraday chart', role: 'Senior Designer', desc: 'On-air market graphics and slates, Monocolor editorial charts that build in reading order, a GTA VI explainer kit and a system for vertical video.' },
+      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', alt: 'Yahoo Finance logo', role: 'Senior Designer', desc: 'On-air market graphics and commercial slates for the live shows, and Monocolor, an editorial chart system with 21 diagram kinds that builds in reading order.' },
       { n: '02', tag: 'EMMY · BROADCAST', title: 'CBS Sports', stat: 'Sports Emmy · 100M+ viewers', span: 7, h: 460, img: B + '55345fc537341cca2774a9983edc0a56', pos: 'center 40%', cta: 'View case', url: 'Case-cbs.dc.html', alt: 'CBS Sports broadcast transition, animated', role: 'Designer, Animator, Lead Designer', desc: 'From the Super Bowl 50 broadcast redesign to NCAA studio graphics, Final Four team intros, NFL transitions and seasonal title design.' },
       { n: '03', tag: 'MOTION & BRAND', title: 'Public.com', stat: 'Ad system · AI launches', span: 5, h: 460, img: B + '2fa0e3b93450d60aa3f99d2fec65d895', pos: 'center', cta: 'View case', url: 'Case-public.dc.html', alt: 'The Agentic Brokerage keynote title frame', role: 'Senior Brand & Motion Designer', desc: 'Motion built into the brand, then its AI launches: ad templates, a growth channel and the Agentic Brokerage keynote film.' },
       { n: '04', tag: 'PERFORMANCE', title: 'Cash App', stat: '98 assets · under 3 weeks', span: 3, h: 540, img: B + '282dda3cb8be20465654b4ed778853f6', pos: 'center top', cta: 'View case', url: 'Case-cash.dc.html', alt: 'Cash App vertical ad, animated', role: 'Lead Animator, Systems Designer', desc: 'A scalable performance system across formats, product lines and messaging variants.' },
@@ -599,7 +555,7 @@ class Component extends DCLogic {
       ['WGN', 'a31bf62f1099f9b86f2902c434fedc6d', 33],
       ['CareerBuilder', 'd8176a2642a5b0c1a727357f8c49b4ec', 20],
       ['Verneek', '284d070cb18e953989b9262cdd419990', 34],
-      ['Kinky Boots', '', 0],
+      ['Kinky Boots', 'a367013f2a1eedebedba5b9b551014a1', 38],
       ['Beech-Nut', 'ec0ba398f9aac83e8b3c50d59ca93a1d', 25],
       ['SEI', '7f9ab4af29b7d90c5370f5066fc1656a', 41],
       ['Infor', '8bee2bf5fc4f59e35c6352d0af3798f3', 40],
@@ -622,11 +578,14 @@ class Component extends DCLogic {
       curW: cursors[0], curH: cursors[1], curBg: cursors[2], curRing: cursors[3], curR: cursors[4], curT: cursors[5],
       curText: s.cur === 'label' ? s.curLabel : '', curImg: s.cur === 'preview' ? s.preview : '',
       clients, wkTabs, lab, loops, clientWall, honors,
-      n100: Math.round(100 * n), n98: Math.round(98 * n),
       tabs, showBroadcast, showWeb, count: 1 + (showBroadcast ? 1 : 0) + (showWeb ? 1 : 0),
       q: s.q, asked: s.asked,
       setQ: (e) => this.setState({ q: e.target.value }),
-      ask: (e) => { e.preventDefault(); if (s.q.trim()) this.setState({ asked: s.q.trim(), q: '' }); },
+      ask: (e) => { e.preventDefault(); const q = s.q.trim(); if (!q) return; const u = 'https://ask-mikey.vercel.app/?q=' + encodeURIComponent(q);
+        try { window.open(u, '_blank', 'noopener'); } catch (err) {}
+        this.setState({ asked: q, q: '' }); },
+      askUrl: 'https://ask-mikey.vercel.app/' + (s.asked ? '?q=' + encodeURIComponent(s.asked) : ''),
+      closeMenu: (e) => { const d = e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('details') : null; if (d) d.open = false; },
       steps, record, kinds,
       name: s.name, email: s.email, msg: s.msg, error: s.error,
       setName: (e) => this.setState({ name: e.target.value }),
@@ -639,10 +598,13 @@ class Component extends DCLogic {
         const to = link ? link.getAttribute('href').slice(7) : '';
         const body = s.msg + '\n\n— ' + s.name + (s.email ? ' (' + s.email + ')' : '');
         window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Project inquiry · ' + s.kind) + '&body=' + encodeURIComponent(body);
-        this.setState({ sent: true, error: '' });
+        this.setState({ sent: true, error: '', to, note: body, copied: '' });
       },
       reset: () => this.setState({ sent: false, name: '', email: '', msg: '' }),
-      sent: s.sent, notSent: !s.sent,
+      sent: s.sent, notSent: !s.sent, to: s.to || '',
+      copyLabel: s.copied || 'Copy the note and address',
+      copyNote: () => { const t = (s.to ? 'To: ' + s.to + '\n\n' : '') + (s.note || ''); const ok = () => this.setState({ copied: 'Copied ✓' }), no = () => this.setState({ copied: 'Copy blocked here: select the address above' });
+        try { navigator.clipboard.writeText(t).then(ok, no); } catch (err) { no(); } },
       firstName: (s.name.trim().split(' ')[0]) || 'friend',
       kindLabel: ({ 'Broadcast': 'broadcast work', 'Interactive / WebGL': 'an interactive piece', 'AI production': 'AI-assisted production' })[s.kind] || 'your project',
     };
