@@ -5,7 +5,7 @@ DLAB = {'broadcast': 'Broadcast', 'brand': 'Brand & film', 'campaign': 'Campaign
 STAT = {'yf': 'On-air · editorial · social systems', 'cbs': 'Sports Emmy · 100M+ viewers', 'public': 'Ad system · AI launches', 'fubo': 'Full channel identity', 'cash': '98 assets · under 3 weeks',
         'careerbuilder': '6 kinetic-type assets', 'max': '10′×40′ media wall · 4K', 'intuit': '16 assets · 4 hero films', 'pbs': '700K+ subscribers',
         'verneek': 'Identity + motion', 'yuanfen': 'Live in the browser', 'voidmatter': 'Live in the browser', 'amity': '119K words · 41 chapter plates'}
-RES = 'https://jenseits-puce.vercel.app/resume.pdf'
+RES = 'https://www.jenseits.xyz/resume.pdf'
 EXT = ' target="_blank" rel="noopener"'
 SITE_NAV = lambda here: (
     '<div class="prog" aria-hidden="true"></div><div style="position:sticky;top:0;z-index:80;height:0"><nav aria-label="Site" class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px">'

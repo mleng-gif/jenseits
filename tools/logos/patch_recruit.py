@@ -4,7 +4,7 @@ import sys
 
 p = sys.argv[1]
 s = open(p).read()
-RES = 'https://jenseits-puce.vercel.app/resume.pdf'
+RES = 'https://www.jenseits.xyz/resume.pdf'
 
 
 def rep(a, b, n=1):

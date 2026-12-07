@@ -12,7 +12,7 @@ import os, re, shutil, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DESIGN, OUT = os.path.join(ROOT, 'design'), os.path.join(ROOT, 'public')
 ASSETS = os.path.join(OUT, 'assets')  # media lives here directly; named <asset id>.<ext>
-SITE = os.environ.get('SITE_URL', 'https://jenseits-puce.vercel.app')
+SITE = os.environ.get('SITE_URL', 'https://www.jenseits.xyz')
 
 ROUTES = {'Main': ('index.html', '/'), 'Work': ('work/index.html', '/work'), 'Studio': ('studio.html', '/studio')}
 for f in sorted(os.listdir(DESIGN)):
@@ -27,7 +27,8 @@ def rewrite(text):
     text = re.sub(r'(Main|Work|Studio|Case-[a-z]+)\.dc\.html(#[\w-]+)?', lambda m: ROUTES[m.group(1)][1] + (m.group(2) or ''), text)
     text = re.sub(r'/?_blob/([0-9a-f]{32})', lambda m: '/assets/' + ASSET_EXT[m.group(1)], text)
     text = text.replace("'/_blob/'", "'/assets/'")
-    text = text.replace('https://jenseits-puce.vercel.app/play/', '/play/')
+    for host in ('https://jenseits-puce.vercel.app', 'https://www.jenseits.xyz'):
+        text = text.replace(host + '/play/', '/play/').replace(host + '/resume.pdf', '/resume.pdf')
     text = re.sub(r"(['\"])([0-9a-f]{32})\1", lambda m: m.group(1) + ASSET_EXT.get(m.group(2), m.group(2)) + m.group(1), text)
     return text
 
