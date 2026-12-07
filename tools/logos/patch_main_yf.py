@@ -73,7 +73,7 @@ def patch_marquee(p):
     if '<img' in s[a:b]:
         print('marquee already logos'); return
     rows = re.findall(r"\['([^']+)', '([0-9a-f]{32}|)', (\d+)\]", s[s.index('const clientWall = ['):s.index('].map(([name, id, h])')])
-    assert len(rows) == 24, len(rows)
+    assert len(rows) == 26, len(rows)
     def item(n, i, h, hide):
         ah = ' aria-hidden="true"' if hide else ''
         if not i:
