@@ -2,7 +2,7 @@
 import re, sys
 
 YF = ("      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, "
-      "img: B + '8e6c2381bb06dba88924764a463f2068', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', "
+      "img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', "
       "alt: 'Yahoo Finance on-air three-ticker intraday chart', role: 'Senior Designer', "
       "desc: 'On-air market graphics and slates, Monocolor editorial charts that build in reading order, a GTA VI explainer kit and a system for vertical video.' },\n")
 
