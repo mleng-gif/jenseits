@@ -32,7 +32,7 @@ body{margin:0;background:#ffffff}a{color:inherit;text-decoration:none}::selectio
 .duo::after{content:"";position:absolute;inset:0;background:#8e8c81;mix-blend-mode:multiply;transition:opacity .5s;pointer-events:none}.tile:hover .duo img{filter:none;mix-blend-mode:normal;transform:scale(1.045)}.tile:hover .duo::after{opacity:0}
 @media (hover:none){.duo img{filter:none;mix-blend-mode:normal}.duo::after{opacity:0}}@media (max-width:860px){.wk{grid-column:span 12!important}}
 .strip:hover .marq{animation-play-state:paused}.sprock{height:14px;background:repeating-linear-gradient(90deg,transparent 0 14px,#ffffff 14px 30px,transparent 30px 44px);opacity:.85}
-.loop img{transition:transform .8s cubic-bezier(.2,.7,.1,1)}.loop:hover img{transform:scale(1.06)}.cw{transition:background .3s,color .3s}.cw:hover{background:#111111;color:#ffffff}
+.loop img{transition:transform .8s cubic-bezier(.2,.7,.1,1)}.loop:hover img{transform:scale(1.06)}.cw{transition:background .3s,color .3s}.cw:hover{background:#111111;color:#ffffff}.cw img{transition:filter .3s}.cw:hover img{filter:invert(1)}
 .btn{border-radius:0;overflow:hidden}button,input,textarea{border-radius:0}.duo,.loop>div,article,.rad{border-radius:0}nav>*{border-radius:0;overflow:hidden}nav a{border-radius:0}
 [data-cursor]{cursor:none}@media (hover:none){.cursor{display:none}}
 @supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}.ink{background:linear-gradient(#111111,#111111) 0 0/100% 100% no-repeat,#cfcfcc;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ink linear both;animation-timeline:view();animation-range:cover 10% cover 50%}@keyframes ink{from{background-size:0% 100%}}.par{animation:par linear both;animation-timeline:scroll();animation-range:0 800px}@keyframes par{to{transform:translateY(160px);opacity:0}}}
@@ -347,9 +347,9 @@ figure .pin{border-radius:0}
 </div>
 <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
 <span class="mono" style="font-size:13px">Clients &amp; collaborators</span>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border-top:1px solid #111111;border-left:1px solid #111111">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));border-top:1px solid #111111;border-left:1px solid #111111">
 <sc-for list="{{ clientWall }}" as="w" hint-placeholder-count="24">
-<span class="cw" style="display:flex;align-items:center;min-height:84px;padding:0 20px;border-right:1px solid #111111;border-bottom:1px solid #111111;font-size:{{ w.size }};font-family:{{ w.font }};font-style:{{ w.style }};font-weight:{{ w.weight }};letter-spacing:-0.01em;line-height:1.1">{{ w.name }}</span>
+<span class="cw" style="display:flex;align-items:center;justify-content:center;min-height:104px;padding:0 16px;border-right:1px solid #111111;border-bottom:1px solid #111111"><sc-if value="{{ w.logo }}" hint-placeholder-val="{{ true }}"><img src="{{ w.src }}" alt="{{ w.name }}" title="{{ w.name }}" loading="lazy" style="display:block;height:{{ w.h }};width:auto;max-width:100%"></sc-if><sc-if value="{{ w.text }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1">{{ w.name }}</span></sc-if></span>
 </sc-for>
 </div>
 </div>
@@ -564,11 +564,32 @@ class Component extends DCLogic {
       ['Infor ION · brand loop', 'c4d838489acd629e22059f1c585c37a4', 'ion'],
     ].map(([cap, id, page], i) => ({ cap, img: B + id, url: 'https://www.michaelleng.com/' + page, alt: cap, n: String(i + 1).padStart(2, '0') + ' / 13' }));
     const loops = loops0.concat(loops0);
-    const clientWall = ['CBS Sports', 'Google', 'Hulu', 'Marvel Entertainment', 'T-Mobile', 'Cash App', 'Intuit', 'Public.com', 'Fubo TV', 'PBS', 'New York Jets', 'The Belmont Stakes', 'Tishman Speyer', 'SC Johnson', 'UnitedHealthcare', 'Trulia', 'WGN', 'CareerBuilder', 'Verneek', 'Kinky Boots', 'Beech-Nut', 'SEI', 'Infor', 'The MAX, Mississippi']
-      .map((name, i) => {
-        const serif = i % 3 === 1;
-        return { size: serif ? '30px' : '20px', font: serif ? "'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif" : "'Inter','Helvetica Neue',Helvetica,Arial,sans-serif", style: 'normal', weight: serif ? '600' : '600', name: serif ? name.toUpperCase() : name };
-      });
+    const clientWall = [
+      ['CBS Sports', '14442a02216f9f37a25538fa7af3bb19', 19],
+      ['Google', '857548a3a7ff2208c856793ed5546b3c', 34],
+      ['Hulu', 'a7902c47456a5a7576bc236623a176ea', 34],
+      ['Marvel Entertainment', '6cffd563d8ab7df7658957d7131968cf', 34],
+      ['T-Mobile', '66852f31aa817ee7d2417638b619a716', 27],
+      ['Cash App', '3b07c515788885c4a940c7bd5652c3eb', 29],
+      ['Intuit', '4dc9ac5a30248b307b931b0f256d06ee', 28],
+      ['Public.com', '8546d5ccb978b525eb820b90490563e5', 32],
+      ['Fubo TV', '511a857aa4c1a8f0f9e4fe85a721482f', 38],
+      ['PBS', 'baa94531bbce6493cb1f07e1afdfec50', 38],
+      ['New York Jets', '5deccb161ecc6c32d10ce626d7c73ffa', 41],
+      ['The Belmont Stakes', 'ed8cd9e1fd023f97c034532a2632148e', 36],
+      ['Tishman Speyer', 'edb28036b534e5c47b16fdd4d6c43458', 29],
+      ['SC Johnson', 'a360d322035510603c33d1a3be695532', 34],
+      ['UnitedHealthcare', '2b271f36da52e8ac21167a6ae4322599', 33],
+      ['Trulia', '64bdf233d82ce02b7093f7188a2d2507', 31],
+      ['WGN', 'a31bf62f1099f9b86f2902c434fedc6d', 33],
+      ['CareerBuilder', 'd8176a2642a5b0c1a727357f8c49b4ec', 20],
+      ['Verneek', '284d070cb18e953989b9262cdd419990', 34],
+      ['Kinky Boots', '', 0],
+      ['Beech-Nut', 'ec0ba398f9aac83e8b3c50d59ca93a1d', 25],
+      ['SEI', '7f9ab4af29b7d90c5370f5066fc1656a', 41],
+      ['Infor', '8bee2bf5fc4f59e35c6352d0af3798f3', 40],
+      ['The MAX, Mississippi', 'ba337809de94f954dbbca4ec3550e164', 42]
+    ].map(([name, id, h]) => ({ name, logo: !!id, text: !id, src: id ? B + id : '', h: h + 'px' }));
     const honors = [
       { year: '2016', title: 'Sports Emmy Award, Best Technical Team', note: 'Part of the CBS Sports team that redesigned the entire broadcast package and launched it during Super Bowl 50.', place: 'CBS Sports' },
       { year: '2013', title: 'Color-Hunting exhibition', note: 'Design that starts from color, directed by Dai Fujiwara.', place: '21_21 Design Sight, Tokyo' },
