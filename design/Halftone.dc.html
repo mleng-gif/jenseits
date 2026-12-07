@@ -7,12 +7,21 @@
 </head>
 <body>
 <x-dc>
+<!-- retro-future v1 -->
 <helmet>
 <style>
 body{margin:0}
+
+.stripes{display:grid;grid-template-rows:repeat(3,7px);gap:3px;padding:3px 0;background:#efe8d8}.stripes i:nth-child(1){background:#f0541e}.stripes i:nth-child(2){background:#f4a340}.stripes i:nth-child(3){background:#2f6e6c}
+header.dk>div:not([style*="absolute"]){position:relative;z-index:2}
+.orbit{position:absolute;z-index:1;right:-8%;top:-14%;width:min(64vw,880px);height:auto;opacity:.55;pointer-events:none;mix-blend-mode:screen}
+.orbit .spin{transform-origin:300px 300px;animation:orbit 90s linear infinite}.orbit .spin2{transform-origin:300px 300px;animation:orbit 40s linear infinite reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.orbit .spin,.orbit .spin2{animation:none}}
+.serif{font-weight:700!important;letter-spacing:-0.015em!important}
 </style>
 </helmet>
-<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#0b0b0b">
+<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#0e0c09">
 <img src="{{ src }}" alt="{{ alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
 <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 </div>
@@ -240,9 +249,9 @@ class Component extends DCLogic {
     const { w, h, band, step, cols, rows, half } = this;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, ring || flow ? '#0b0b0b' : '#141414'); bg.addColorStop(1, ring || flow ? '#141414' : '#0b0b0b');
+    bg.addColorStop(0, ring || flow ? '#0e0c09' : '#16120d'); bg.addColorStop(1, ring || flow ? '#16120d' : '#0e0c09');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#eeeeec';
+    ctx.fillStyle = '#f1e6cf';
     for (let b = 0; b < rows; b++) {
       const yc = b * band + band / 2;
       for (let i = 0; i < cols; i++) {
@@ -266,7 +275,7 @@ class Component extends DCLogic {
       if (work && this.vtx) { vx = this.vtx.x + this.px * 18; vy = this.vtx.y + this.py * 12; vr = Math.max(4, h * 0.007) * (1 + 0.3 * Math.sin(t * 2.6)) * (1 + 0.5 * this.pull); }
       else if (ring) { vx = w / 2 + this.px * 20; vy = h / 2 + this.py * 20; vr = Math.min(w, h) * 0.018 * (1 + 0.25 * Math.sin(t * 2.2)); }
       else if (this.orbs) { const o = this.orbs; vx = (o[0].x + o[1].x) / 2 + this.px * 6; vy = (o[0].y + o[1].y) / 2 + this.py * 6; vr = o[0].r * (0.1 + 0.08 * this.pull) * (1 + 0.2 * Math.sin(t * 3)); }
-      if (vr) { ctx.fillStyle = '#ED1C24'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
+      if (vr) { ctx.fillStyle = '#f0541e'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
     }
   }
 

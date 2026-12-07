@@ -7,6 +7,7 @@
 </head>
 <body>
 <x-dc>
+<!-- retro-future v1 -->
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,18 +15,18 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="display:flex;flex-direction:column;gap:{{ gap }};font-family:'Inter',system-ui,sans-serif;color:#121212">
+<div style="display:flex;flex-direction:column;gap:{{ gap }};font-family:'Inter',system-ui,sans-serif;color:#17140f">
 <div ref="{{ setFig }}" onClick="{{ stageClick }}" onPointerEnter="{{ hoverReplay }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:{{ figW }};height:{{ figH }};aspect-ratio:{{ figAR }};border-radius:{{ figR }};overflow:hidden;background:{{ stageBg }};box-shadow:{{ figShadow }};cursor:pointer">
 <canvas ref="{{ setCanvas }}" role="img" aria-label="Animated Jenseits logo: a particle collision whose fragments settle into the word JENSEITS" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 </div>
 <sc-if value="{{ showControls }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center">
-<button type="button" onClick="{{ replay }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #121212;background:#121212;color:#f3f3f1;cursor:pointer">{{ playLabel }}</button>
+<button type="button" onClick="{{ replay }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #17140f;background:#17140f;color:#efe8d8;cursor:pointer">{{ playLabel }}</button>
 <div style="flex:1 1 260px;display:flex;align-items:center;gap:10px">
-<input type="range" min="0" max="7.9" step="0.01" value="{{ tval }}" onChange="{{ scrub }}" aria-label="Logo animation timeline" style="flex:1;accent-color:#ED1C24;height:44px;min-width:0">
-<span style="font:600 14px 'IBM Plex Mono',ui-monospace,monospace;color:#6a6a6a;min-width:6.5ch;text-align:right">{{ tc }}</span>
+<input type="range" min="0" max="7.9" step="0.01" value="{{ tval }}" onChange="{{ scrub }}" aria-label="Logo animation timeline" style="flex:1;accent-color:#f0541e;height:44px;min-width:0">
+<span style="font:600 14px 'IBM Plex Mono',ui-monospace,monospace;color:#716857;min-width:6.5ch;text-align:right">{{ tc }}</span>
 </div>
-<div role="group" aria-label="Ground" style="display:inline-flex;border:1px solid #d9d9d6;border-radius:8px;overflow:hidden">
+<div role="group" aria-label="Ground" style="display:inline-flex;border:1px solid #d6cbb4;border-radius:8px;overflow:hidden">
 <button type="button" onClick="{{ setWhite }}" aria-pressed="{{ whiteOn }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;min-width:72px;border:0;cursor:pointer;background:{{ whiteBg }};color:{{ whiteFg }}">White</button>
 <button type="button" onClick="{{ setBlack }}" aria-pressed="{{ blackOn }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;min-width:72px;border:0;cursor:pointer;background:{{ blackBg }};color:{{ blackFg }}">Black</button>
 </div>
@@ -97,8 +98,8 @@ class Component extends DCLogic {
     const W = 1920, H = 1080, S = 2.3, F = 1400, CX = 960, CY = 540;
     const M = (x, y) => [960 + (x - 475) * S, 540 + (y - 275) * S];
     let FAM = 'Oswald', capR = .79;
-    const PAL = { l: { bg: '#ffffff', ink: '#111111', dim: '#a4a4a4' }, d: { bg: '#0b0b0b', ink: '#f2f2f2', dim: '#666666' } };
-    const RED = '#ED1C24';
+    const PAL = { l: { bg: '#ffffff', ink: '#15120d', dim: '#a4a4a4' }, d: { bg: '#0e0c09', ink: '#efe8d8', dim: '#666666' } };
+    const RED = '#f0541e';
     const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, P = (t, a, d) => cl((t - a) / d);
     const eIn = k => k * k * k, eOut = k => 1 - Math.pow(1 - k, 3), eExp = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
     const bIn = k => 2.7 * k * k * k - 1.7 * k * k;
@@ -199,7 +200,7 @@ class Component extends DCLogic {
     }
     function render(t) {
       const compact = !!self.props.compact;
-      const pal = self.isDark() ? (compact ? { bg: '#121212', ink: '#f2f2f2', dim: '#666666' } : PAL.d) : PAL.l;
+      const pal = self.isDark() ? (compact ? { bg: '#17140f', ink: '#efe8d8', dim: '#666666' } : PAL.d) : PAL.l;
       if (compact) {                                   // crop to the word, for the small branded mark
         const cropW = 1320, sc = cv.width / cropW, cropH = cv.height / sc;
         ctx.setTransform(sc, 0, 0, sc, -(CX - cropW / 2) * sc, -(CY + 12 - cropH / 2) * sc);
@@ -258,10 +259,10 @@ class Component extends DCLogic {
     return {
       showControls: !compact, gap: compact ? '0px' : '14px',
       figW: compact ? cw + 'px' : '100%', figH: compact ? ch + 'px' : 'auto', figAR: compact ? 'auto' : '16 / 9',
-      figR: compact ? '0px' : '10px', figShadow: compact ? 'none' : '0 0 0 1px ' + (dark ? '#2c2c2c' : '#d9d9d6'),
+      figR: compact ? '0px' : '10px', figShadow: compact ? 'none' : '0 0 0 1px ' + (dark ? '#2e281f' : '#d6cbb4'),
       hoverReplay: () => { if (compact && this.time >= 7.89) { this.time = 0; this.setState({ playing: true }); } },
       setCanvas: this.setCanvas, setFig: this.setFig, onMove: this.onMove, onLeave: this.onLeave,
-      stageBg: dark ? (compact ? '#121212' : '#0b0b0b') : '#ffffff',
+      stageBg: dark ? (compact ? '#17140f' : '#0e0c09') : '#ffffff',
       tval: s.t, tc: Math.min(s.t, 7.9).toFixed(2) + 's',
       playLabel: s.playing ? 'Pause' : (done ? 'Replay' : 'Play'),
       replay: () => { if (s.playing) this.setState({ playing: false }); else { if (this.time >= 7.89) this.time = 0; this.started = true; this.setState({ playing: true }); } },
@@ -269,8 +270,8 @@ class Component extends DCLogic {
          if (this.time >= 7.89) { this.time = 0; this.setState({ playing: true }); } else this.setState({ playing: !s.playing }); },
       scrub: (e) => { this.time = +e.target.value; this.setState({ t: this.time, playing: false }); },
       whiteOn: dark ? 'false' : 'true', blackOn: dark ? 'true' : 'false',
-      whiteBg: dark ? '#ffffff' : '#121212', whiteFg: dark ? '#121212' : '#f3f3f1',
-      blackBg: dark ? '#121212' : '#ffffff', blackFg: dark ? '#f3f3f1' : '#121212',
+      whiteBg: dark ? '#ffffff' : '#17140f', whiteFg: dark ? '#17140f' : '#efe8d8',
+      blackBg: dark ? '#17140f' : '#ffffff', blackFg: dark ? '#efe8d8' : '#17140f',
       setWhite: () => this.setState({ dark: false }), setBlack: () => this.setState({ dark: true }),
     };
   }
