@@ -48,6 +48,9 @@ def patch(p):
     # Amity feature, after the two featured lab cards
     m = s.index('<div class="reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:40px">\n<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px"><h3 class="serif" style="margin:0;font-size:48px;line-height:1">Index, <span class="it">every piece</span>')
     s = s[:m] + AMITY.strip() + '\n\n' + s[m:]
+    hero_old = 'Michael Leng is a senior brand &amp; motion designer with over a decade of broadcast, social and digital motion systems, now carried all the way through to working code.'
+    assert hero_old in s
+    s = s.replace(hero_old, 'Jenseits is a Brooklyn motion and creative-technology studio, founded and led by Michael Leng, a senior brand &amp; motion designer with over a decade of broadcast, social and digital motion systems, now carried all the way through to working code.', 1)
     for t in ('Case-yf.dc.html', 'Space Type Generator', 'Ask Me in <span', "n: '10', tag: 'AI PLATFORM'", 'Thirteen shaders'):
         assert t in s, t
     r = s.index("    const record = [\n") + len("    const record = [\n")
