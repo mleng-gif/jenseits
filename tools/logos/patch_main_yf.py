@@ -3,14 +3,14 @@ import re, sys
 
 YF = ("      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, "
       "img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', "
-      "alt: 'Yahoo Finance on-air three-ticker intraday chart', role: 'Senior Designer', "
-      "desc: 'On-air market graphics and slates, Monocolor editorial charts that build in reading order, a GTA VI explainer kit and a system for vertical video.' },\n")
+      "alt: 'Yahoo Finance logo', role: 'Senior Designer', "
+      "desc: 'On-air market graphics and commercial slates for the live shows, and Monocolor, an editorial chart system with 21 diagram kinds that builds in reading order.' },\n")
 
 LAB_NEW = ("      ['12', 'Space Type Generator', 'Any line of type wrapped around twelve 3D forms, from cylinder to vortex, with bloom, glitch and grain passes.', 'Canvas · 3D type · post FX', '2026', 'https://claude.ai/public/artifacts/2a4f0a90-1497-4161-8b1f-12673e67f126', '7834a95dd846593a1c0ce0759ff1722a'],\n"
-           "      ['13', 'Ask Me in Ten Years, the world', 'My novel built out as a world: painted boards, five beasts in ink and a playable island.', 'World board · WebGL game', '2026', 'https://claude.ai/artifact/Xwc1iaGViMWk423hrGAHJB', '9740797d925dbed80d631bd50107a234'],\n")
+           "      ['13', 'Ask Me in Ten Years, the world', 'My novel built out as a world: painted boards, five beasts in ink and a playable island.', 'World board · WebGL game', '2026', 'Case-amity.dc.html', '9740797d925dbed80d631bd50107a234'],\n")
 
 AMITY = '''
-<a href="https://claude.ai/artifact/Xwc1iaGViMWk423hrGAHJB" target="_blank" rel="noopener" data-cursor="Open" class="lift reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:24px">
+<a href="Case-amity.dc.html" data-cursor="Read" class="lift reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:24px">
 <div class="g" style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch">
 <div style="position:relative;overflow:hidden;aspect-ratio:1344/752;background:#111"><img src="/_blob/9740797d925dbed80d631bd50107a234" alt="The sealed island, painted world board" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
 <span class="mono" style="position:absolute;top:20px;left:20px;padding:6px 10px;background:#1f1f1f;color:#ffffff;font-size:12px;letter-spacing:.06em">13 / WORLD BOARD · 2025–2026</span></div>
@@ -54,7 +54,7 @@ def patch(p):
     for t in ('Case-yf.dc.html', 'Space Type Generator', 'Ask Me in <span', "n: '10', tag: 'AI PLATFORM'", 'Thirteen shaders'):
         assert t in s, t
     r = s.index("    const record = [\n") + len("    const record = [\n")
-    s = s[:r] + "      ['Yahoo Finance', 'Senior Designer', 'On-air graphics · Monocolor charts · GTA VI kit'],\n" + s[r:]
+    s = s[:r] + "      ['Yahoo Finance', 'Senior Designer', 'On-air graphics · slates · Monocolor charts'],\n" + s[r:]
     s = s.replace("      ['Public.com', 'Senior Brand & Motion Designer', 'Agentic Brokerage AI keynote film'],", "      ['Public.com', 'Senior Brand & Motion Designer', 'Ad system · AI launches · keynote film'],", 1)
     s = s.replace('<sc-for list="{{ record }}" as="r" hint-placeholder-count="5">', '<sc-for list="{{ record }}" as="r" hint-placeholder-count="7">', 1)
     open(p, 'w').write(s)
