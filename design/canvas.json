@@ -1,0 +1,200 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T15:40:00Z"
+ },
+ "title": "Jenseits — Landing Page",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 8000,
+   "title": "Jenseits — Home (prototype)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-yuanfen.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 6050,
+   "title": "Case study — yuánfèn 缘分",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-voidmatter.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 5910,
+   "title": "Case study — Untitled (I–VIII)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Halftone.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 960,
+   "h": 560,
+   "title": "Component — live halftone render",
+   "is_interactive": true
+  },
+  "Ticker.dc.html": {
+   "x": 4560,
+   "y": 680,
+   "w": 360,
+   "h": 160,
+   "title": "Component — clock / timecode / code ticker",
+   "is_interactive": true
+  },
+  "LogoSting.dc.html": {
+   "x": 4560,
+   "y": 960,
+   "w": 1280,
+   "h": 790,
+   "title": "Component — logo sting (full + compact nav mark)",
+   "is_interactive": true
+  },
+  "Case-cbs.dc.html": {
+   "x": 1520,
+   "y": 6550,
+   "w": 1440,
+   "h": 8000,
+   "title": "Case study — CBS Sports",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-public.dc.html": {
+   "x": 3040,
+   "y": 6550,
+   "w": 1440,
+   "h": 7229,
+   "title": "Case study — Public .com",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-fubo.dc.html": {
+   "x": 4560,
+   "y": 6550,
+   "w": 1440,
+   "h": 6951,
+   "title": "Case study — Fubo Sports Network",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-cash.dc.html": {
+   "x": 6080,
+   "y": 6550,
+   "w": 1440,
+   "h": 8000,
+   "title": "Case study — Cash App",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-careerbuilder.dc.html": {
+   "x": 7600,
+   "y": 6550,
+   "w": 1440,
+   "h": 5638,
+   "title": "Case study — Career Builder",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-max.dc.html": {
+   "x": 9120,
+   "y": 6550,
+   "w": 1440,
+   "h": 5741,
+   "title": "Case study — MS Max",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-intuit.dc.html": {
+   "x": 10640,
+   "y": 6550,
+   "w": 1440,
+   "h": 7747,
+   "title": "Case study — Intuit Employer Brand",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-pbs.dc.html": {
+   "x": 12160,
+   "y": 6550,
+   "w": 1440,
+   "h": 7117,
+   "title": "Case study — PBS Space Time",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-verneek.dc.html": {
+   "x": 13680,
+   "y": 6550,
+   "w": 1440,
+   "h": 7822,
+   "title": "Case study — Verneek AI",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Work.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "title": "Jenseits — Work index",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Studio.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 5255,
+   "title": "Jenseits — Studio",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Work.dc.html",
+  "Studio.dc.html",
+  "Case-yuanfen.dc.html",
+  "Case-voidmatter.dc.html",
+  "Halftone.dc.html",
+  "Ticker.dc.html",
+  "LogoSting.dc.html",
+  "Case-cbs.dc.html",
+  "Case-public.dc.html",
+  "Case-fubo.dc.html",
+  "Case-cash.dc.html",
+  "Case-careerbuilder.dc.html",
+  "Case-max.dc.html",
+  "Case-intuit.dc.html",
+  "Case-pbs.dc.html",
+  "Case-verneek.dc.html"
+ ],
+ "notes": {
+  "cases": {
+   "x": 1520,
+   "y": 6250,
+   "text": "Case studies",
+   "kind": "title1",
+   "maxW": 13600
+  },
+  "site": {
+   "x": 6080,
+   "y": -300,
+   "text": "Site pages",
+   "kind": "title1",
+   "maxW": 2960
+  }
+ },
+ "designSystems": []
+}

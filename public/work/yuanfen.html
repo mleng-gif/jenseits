@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenseits — yuánfèn 缘分 case study</title>
+<meta name="description" content="An interactive piece about destined connection: two particle souls, a flow field, and an exchange that can’t be undone.">
+<link rel="canonical" href="https://jenseits.vercel.app/work/yuanfen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jenseits — yuánfèn 缘分 case study">
+<meta property="og:description" content="An interactive piece about destined connection: two particle souls, a flow field, and an exchange that can’t be undone.">
+<meta property="og:url" content="https://jenseits.vercel.app/work/yuanfen">
+<meta property="og:image" content="https://jenseits.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>html{background:#f3f3f1}body{margin:0}</style>
+<script src="/dc-lite.js" defer></script>
+</head>
+<body>
+<div data-dc-root="Case-yuanfen"><noscript><div style="padding:48px;font-family:system-ui,sans-serif">Jenseits, the studio of Michael Leng. This site needs JavaScript to run.</div></noscript></div>
+<template data-dc="Case-yuanfen">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3f3f1}a{color:inherit;text-decoration:none}::selection{background:#121212;color:#f3f3f1}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}.serif{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:-0.005em}.it{color:#8f8f8c}.dk .it{color:#7a7a7a}header.dk .it{color:#a3a3a0}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}.rise{animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}.mask{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .08em}.mask>span{display:inline-block;animation:up 1.2s cubic-bezier(.2,.8,.1,1) both}
+@keyframes pulse{50%{opacity:.25}}@keyframes xf{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}.xf img{position:absolute;inset:0;animation:xf 16s linear infinite both}.xf img:first-child{opacity:1}.rec{animation:pulse 1.2s ease-in-out infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+.grain{position:fixed;inset:-20%;background:url(/assets/ee52c9808ee1afb3303957de954220e0.png) repeat;opacity:.05;pointer-events:none;z-index:90;animation:grain .9s steps(4) infinite}
+.btn{border-radius:8px;overflow:hidden}.btn .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.1,1)}.btn:hover .arr{transform:translateX(6px)}.back:hover .arr{transform:translateX(-6px)}
+.media{position:relative;border-radius:10px;overflow:hidden;background:#111}.media img{transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}.media:hover img{transform:scale(1.035)}
+.row{transition:background .3s,color .3s}.row:hover{background:#121212;color:#f3f3f1}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@media (max-width:860px){.g{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sp{grid-column:span 2!important}}@media (max-width:520px){.g{grid-template-columns:minmax(0,1fr)!important}.sp{grid-column:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog{display:none}
+@supports (animation-timeline:scroll()){.prog{display:block;position:fixed;top:0;left:0;right:0;height:3px;background:#ED1C24;transform-origin:0 50%;z-index:95;animation:grow linear both;animation-timeline:scroll(root)}}
+.bleed{width:100vw;margin-left:calc(50% - 50vw)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#ED1C24;color:#121212;font:600 13px/30px 'IBM Plex Mono',monospace;text-align:center;box-shadow:0 0 0 6px rgba(237,28,36,.25)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(237,28,36,.55)}100%{box-shadow:0 0 0 18px rgba(237,28,36,0)}}.pin{animation:ping 2.2s ease-out infinite}
+.sw{transition:transform .35s cubic-bezier(.2,.7,.1,1)}.sw:hover{transform:translateY(-6px)}
+.ix{transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.1,1)}.ix:hover{transform:translateY(-4px)}.ixs:hover .ix:not(:hover){opacity:.55}
+.pn img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1),opacity .5s}.pn:hover img{transform:scale(1.05);opacity:.75}
+</style>
+</helmet>
+<div style="font-family:'Inter',system-ui,sans-serif;color:#121212;background:#f3f3f1;min-width:0;overflow:clip">
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div><div style="position:sticky;top:0;z-index:80;height:0"><nav aria-label="Case study" class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px"><a href="/" aria-label="Jenseits, home" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#121212;border:1px solid rgba(243,243,241,.22);border-radius:10px;overflow:hidden"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a><span class="mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#121212;color:#f3f3f1;border:1px solid rgba(243,243,241,.22);border-radius:10px;font-size:14px;color:#9a9a96">Case study 10 / 11 · Lab · Interactive</span><span style="display:flex;gap:8px"><a href="/work" class="btn back mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#121212;color:#f3f3f1;border:1px solid rgba(243,243,241,.22);border-radius:10px;font-size:14px"><span class="arr">←</span> All work</a><a href="/work/voidmatter" class="btn mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#121212;color:#f3f3f1;border:1px solid rgba(243,243,241,.22);border-radius:10px;font-size:14px">Next <span class="arr">→</span></a></span></nav></div>
+<header class="dk" style="position:relative;height:760px;overflow:hidden;background:#0b0b0b;color:#f3f3f1;display:flex;flex-direction:column;justify-content:flex-end">
+<div style="position:absolute;inset:0"><dc-import name="Halftone" scene="souls" height="760px" hint-size="100%,760px"></dc-import></div>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(11,11,11,.97) 0%,rgba(11,11,11,.9) 42%,rgba(11,11,11,.55) 62%,rgba(11,11,11,0) 82%),linear-gradient(to bottom,rgba(11,11,11,.75) 0,rgba(11,11,11,0) 120px)"></div>
+<div style="position:relative;max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px;pointer-events:none">
+<span class="mono rise" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b4b4b0;animation-delay:.15s">Case study · Lab · Interactive · 2025</span>
+<h1 class="serif" style="margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6);font-size:clamp(64px,9vw,148px);line-height:.86;letter-spacing:-0.01em"><span class="mask"><span style="animation-delay:0.30s">yuánfèn</span></span> <span class="mask"><span class="it" style="animation-delay:0.40s">缘分</span></span></h1>
+<p class="rise" style="margin:0;max-width:620px;font-size:19px;line-height:1.5;color:#cfcfcc;animation-delay:.6s">An interactive piece about destined connection: two particle souls, a flow field, and an exchange that can’t be undone.</p>
+</div>
+</header>
+<main style="max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px">
+<dl class="reveal g" style="margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px dashed #121212"><div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Role</dt><dd style="margin:0;font-size:17px;line-height:1.4">Concept, design, code, sound</dd></div><div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Stack</dt><dd style="margin:0;font-size:17px;line-height:1.4">WebGL · Three.js · Tone.js</dd></div><div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Version</dt><dd style="margin:0;font-size:17px;line-height:1.4">v14.2</dd></div><div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Year</dt><dd style="margin:0;font-size:17px;line-height:1.4">2025</dd></div><div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Status</dt><dd style="margin:0;font-size:17px;line-height:1.4">Live on Vercel</dd></div></dl>
+<section class="bleed dk" style="background:#0b0b0b;color:#f3f3f1;margin-top:0"><div style="max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px;padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px"><div class="mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a3a3a0"><span style="display:flex;align-items:center;gap:8px"><span class="rec" style="width:8px;height:8px;border-radius:50%;background:#ED1C24"></span>Reel · YUANFEN · LIVE CAPTURE</span><span style="display:flex;gap:8px">TC <dc-import name="Ticker" mode="timecode" hint-size="96px,16px"></dc-import></span></div><div class="reveal"><div style="aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000"><img src="/assets/f6c0a1cf935e6253e1ab9237fbf61f9e.webp" alt="yuánfèn · captured from the live piece in a browser" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><span class="mono" style="font-size:12px;color:#a3a3a0">yuánfèn · captured from the live piece in a browser</span><a href="https://yuan-fen.vercel.app" target="_blank" rel="noopener" class="btn mono" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#f3f3f1">Watch the full piece <span class="arr">↗</span></a></div></div></section>
+<section style="padding:96px 0 0;display:flex;flex-direction:column;gap:40px"><div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px"><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="align-self:flex-start;background:#e6e6e2;color:#121212;padding:7px 12px;border-radius:6px;font-size:13px">* How it came together</span><h2 class="serif" style="margin:0;font-size:clamp(40px,5vw,72px);line-height:.92">Brief, process, <span class="it">outcome</span></h2></div></div><div class="g" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px"><div class="reveal" style="display:flex;flex-direction:column;gap:16px;padding:28px 28px 32px;border-radius:10px;background:#e9e9e5;color:#121212;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:13px;color:#6a6a6a">01</span><span aria-hidden="true" style="font-size:20px;color:#ED1C24">→</span></div><h3 class="serif" style="margin:0;font-size:36px;line-height:1">Idea</h3><p style="margin:0;font-size:17px;line-height:1.55;color:#3a3a3a">缘分 is the sense that some meetings were always going to happen. The piece gives that feeling a body.</p></div><div class="reveal" style="display:flex;flex-direction:column;gap:16px;padding:28px 28px 32px;border-radius:10px;background:#e9e9e5;color:#121212;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:13px;color:#6a6a6a">02</span><span aria-hidden="true" style="font-size:20px;color:#ED1C24">→</span></div><h3 class="serif" style="margin:0;font-size:36px;line-height:1">Build</h3><p style="margin:0;font-size:17px;line-height:1.55;color:#3a3a3a">Two 25,000-particle souls on a toroidal flow field, a permanent exchange when they merge, and an FM-synthesis score.</p></div><div class="reveal" style="display:flex;flex-direction:column;gap:16px;padding:28px 28px 32px;border-radius:10px;background:#121212;color:#f3f3f1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:13px;color:#ED1C24">03</span><span aria-hidden="true" style="font-size:20px;color:#ED1C24">●</span></div><h3 class="serif" style="margin:0;font-size:36px;line-height:1">Live</h3><p style="margin:0;font-size:17px;line-height:1.55;color:#cfcfcc">v14.2, one view-source-able file, running in the browser on Vercel.</p></div></div></section>
+<section style="padding:96px 0 0;display:flex;flex-direction:column;gap:40px"><div class="g" style="display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:48px"><div class="reveal" style="display:flex;flex-direction:column;gap:20px;min-width:0"><h3 class="serif" style="margin:0;font-size:40px;line-height:1">Under the hood</h3><ul class="mono" style="list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5"><li class="row" style="padding:14px 10px;border-top:1px solid #d9d9d6">Two 25K-particle systems on a toroidal flow field</li><li class="row" style="padding:14px 10px;border-top:1px solid #d9d9d6">Permanent particle exchange on merge</li><li class="row" style="padding:14px 10px;border-top:1px solid #d9d9d6">FM-synthesis audio in Tone.js</li><li class="row" style="padding:14px 10px;border-top:1px solid #d9d9d6">ACES tonemapping, halation, split-toning, shadow density lift, contrast pivot</li><li class="row" style="padding:14px 10px;border-top:1px solid #d9d9d6">Flat inline GLSL for Windows/ANGLE; one view-source-able file</li></ul></div></div></section><section style="padding:112px 0 0;display:flex;flex-direction:column;gap:40px"><div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px"><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="align-self:flex-start;background:#e6e6e2;color:#121212;padding:7px 12px;border-radius:6px;font-size:13px">* The piece</span><h2 class="serif" style="margin:0;font-size:clamp(40px,5vw,72px);line-height:.92">Live <span class="it">in the browser</span></h2></div></div><figure class="reveal" style="margin:0;display:flex;flex-direction:column;gap:12px"><div style="position:relative;border-radius:12px;overflow:hidden;background:#0b0b0b;padding:56px 56px 64px;color:#f3f3f1"><div class="mono" style="position:absolute;top:22px;left:60px;right:60px;display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em"><span style="display:flex;align-items:center;gap:8px"><span class="rec" style="width:8px;height:8px;border-radius:50%;background:#ED1C24"></span>PGM · YUANFEN v14.2</span><span style="display:flex;gap:8px">TC <dc-import name="Ticker" mode="timecode" hint-size="96px,16px"></dc-import></span></div><div style="aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000"><img src="/assets/93b475bbd26ec08ae8153da56866e507.jpg" alt="yuánfèn · live at yuan-fen.vercel.app" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div><span aria-hidden="true" style="position:absolute;top:18px;left:18px;width:26px;height:26px;border-top:2px solid #f3f3f1;border-left:2px solid #f3f3f1"></span><span aria-hidden="true" style="position:absolute;top:18px;right:18px;width:26px;height:26px;border-top:2px solid #f3f3f1;border-right:2px solid #f3f3f1"></span><span aria-hidden="true" style="position:absolute;bottom:18px;left:18px;width:26px;height:26px;border-bottom:2px solid #f3f3f1;border-left:2px solid #f3f3f1"></span><span aria-hidden="true" style="position:absolute;bottom:18px;right:18px;width:26px;height:26px;border-bottom:2px solid #f3f3f1;border-right:2px solid #f3f3f1"></span></div><figcaption class="mono" style="font-size:12px;color:#6a6a6a">yuánfèn · live at yuan-fen.vercel.app</figcaption></figure></section><section style="padding:112px 0 0;display:flex;flex-direction:column;gap:40px"><section class="reveal dk" style="border-radius:12px;background:#121212;color:#f3f3f1;padding:56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px"><p class="serif" style="margin:0;font-size:clamp(36px,4vw,56px);line-height:.95;max-width:680px">Best with sound, <span class="it">full screen</span></p><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://yuan-fen.vercel.app" target="_blank" rel="noopener" class="btn" style="display:flex;align-items:stretch;background:#f3f3f1;color:#121212;font-size:17px;font-weight:600"><span style="padding:16px 22px">Launch the piece</span><span style="display:flex;align-items:center;padding:0 18px;background:#ED1C24;color:#121212"><span class="arr">↗</span></span></a></div></section></section>
+<section style="padding:112px 0 0;display:flex;flex-direction:column;gap:40px"><div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px"><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="align-self:flex-start;background:#e6e6e2;color:#121212;padding:7px 12px;border-radius:6px;font-size:13px">* Design system</span><h2 class="serif" style="margin:0;font-size:clamp(40px,5vw,72px);line-height:.92">The <span class="it">breakdown</span></h2></div><p style="margin:0;max-width:420px;font-size:17px;line-height:1.55;color:#3a3a3a">Colour is sampled straight from the delivered frames; the pins call out how one key frame is built.</p></div><div style="display:flex;flex-direction:column;gap:14px"><span class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a">Palette · sampled from frames</span><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end"><div class="sw reveal" style="flex:43 1 0;min-width:96px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;border-radius:8px;background:#09050D;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div><span class="mono" style="font-size:13px">#09050D</span><span class="mono" style="font-size:12px;color:#6a6a6a">43% of sampled frame area</span></div><div class="sw reveal" style="flex:35 1 0;min-width:96px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;border-radius:8px;background:#211C26;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div><span class="mono" style="font-size:13px">#211C26</span><span class="mono" style="font-size:12px;color:#6a6a6a">35% of sampled frame area</span></div><div class="sw reveal" style="flex:23 1 0;min-width:96px;display:flex;flex-direction:column;gap:10px"><div style="height:180px;border-radius:8px;background:#5C5661;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div><span class="mono" style="font-size:13px">#5C5661</span><span class="mono" style="font-size:12px;color:#6a6a6a">23% of sampled frame area</span></div></div></div></section>
+<section style="padding:112px 0 0;display:flex;flex-direction:column;gap:40px"><div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px"><div style="display:flex;flex-direction:column;gap:16px"><span class="mono" style="align-self:flex-start;background:#e6e6e2;color:#121212;padding:7px 12px;border-radius:6px;font-size:13px">* Credits</span><h2 class="serif" style="margin:0;font-size:clamp(40px,5vw,72px);line-height:.92">Who <span class="it">made it</span></h2></div></div><dl style="margin:0;border-bottom:1px solid #d9d9d6"><div class="reveal" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid #d9d9d6"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;padding-top:3px">Michael Leng</dt><dd style="margin:0;font-size:18px;line-height:1.45">Concept, design, code, sound</dd></div><div class="reveal" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid #d9d9d6"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;padding-top:3px">Stack</dt><dd style="margin:0;font-size:18px;line-height:1.45">WebGL · Three.js · Tone.js</dd></div><div class="reveal" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid #d9d9d6"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a6a6a;padding-top:3px">Version</dt><dd style="margin:0;font-size:18px;line-height:1.45">v14.2</dd></div></dl></section>
+<section style="padding:112px 0 0;display:flex;flex-direction:column;gap:40px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><h2 class="serif" style="margin:0;font-size:40px;line-height:1">All case <span class="it">studies</span></h2><a href="/work" class="btn mono" style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px">Full work index <span class="arr">→</span></a></div><div class="ixs" style="display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:thin"><a href="/work/cbs" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/55345fc537341cca2774a9983edc0a56.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">01 · Broadcast design</span><span style="font-size:16px;font-weight:600">CBS Sports</span></a><a href="/work/public" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/2fa0e3b93450d60aa3f99d2fec65d895.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">02 · Brand film</span><span style="font-size:16px;font-weight:600">Public .com</span></a><a href="/work/fubo" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/bcaf43d523cd27c3a29baf83ecfed49f.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">03 · Broadcast identity</span><span style="font-size:16px;font-weight:600">Fubo Sports Network</span></a><a href="/work/cash" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/282dda3cb8be20465654b4ed778853f6.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">04 · Performance marketing</span><span style="font-size:16px;font-weight:600">Cash App</span></a><a href="/work/careerbuilder" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/e326a34123bffd70684de5592a98b4e0.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">05 · Social campaign</span><span style="font-size:16px;font-weight:600">Career Builder</span></a><a href="/work/max" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/201bb90036659809261f6bac89806c2a.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">06 · Museum installation</span><span style="font-size:16px;font-weight:600">MS Max</span></a><a href="/work/intuit" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/ae166945ff06c85d769c29046f02d402.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">07 · Employer brand</span><span style="font-size:16px;font-weight:600">Intuit Employer Brand</span></a><a href="/work/pbs" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/32fbecde4905719fca06698d843b0c2e.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">08 · Show identity</span><span style="font-size:16px;font-weight:600">PBS Space Time</span></a><a href="/work/verneek" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/9a6249c1ade3b22f13e93bfe72ce9b83.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">09 · Brand identity</span><span style="font-size:16px;font-weight:600">Verneek AI</span></a><a href="/work/yuanfen" class="ix" aria-current="page" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;box-shadow:0 0 0 2px #ED1C24;"><img src="/assets/93b475bbd26ec08ae8153da56866e507.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:none"><span class="mono" style="position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:5px;background:#ED1C24;color:#121212;font-size:11px">YOU ARE HERE</span></div><span class="mono" style="font-size:12px;color:#6a6a6a">10 · Lab · Interactive</span><span style="font-size:16px;font-weight:600">yuánfèn 缘分</span></a><a href="/work/voidmatter" class="ix" aria-current="false" style="flex:0 0 200px;display:flex;flex-direction:column;gap:10px"><div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#111;"><img src="/assets/5b9ab4450d0c32f66c5e2b4612691ca4.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)"></div><span class="mono" style="font-size:12px;color:#6a6a6a">11 · Lab · Real-time</span><span style="font-size:16px;font-weight:600">Untitled (I–VIII)</span></a></div></section>
+<footer style="margin-top:72px;padding:0 0 72px;display:flex;flex-direction:column;gap:28px">
+<div class="g" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px"><a href="/work/verneek" class="pn btn back" style="position:relative;display:block;min-height:300px;border-radius:12px;overflow:hidden;background:#000;color:#f3f3f1"><img src="/assets/9a6249c1ade3b22f13e93bfe72ce9b83.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1))"></span><span style="position:absolute;left:28px;right:28px;bottom:26px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left"><span class="mono" style="font-size:13px;color:#cfcfcc">Previous case · 09 · Brand identity</span><span class="serif" style="font-size:clamp(40px,4.4vw,64px);line-height:.95"><span class=arr>←</span> Verneek AI</span></span></a><a href="/work/voidmatter" class="pn btn" style="position:relative;display:block;min-height:300px;border-radius:12px;overflow:hidden;background:#000;color:#f3f3f1"><img src="/assets/5b9ab4450d0c32f66c5e2b4612691ca4.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1))"></span><span style="position:absolute;left:28px;right:28px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right"><span class="mono" style="font-size:13px;color:#cfcfcc">Next case · 11 · Lab · Real-time</span><span class="serif" style="font-size:clamp(40px,4.4vw,64px);line-height:.95">Untitled (I–VIII) <span class=arr>→</span></span></span></a></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:24px;border-top:2px dashed #121212">
+<a href="/work" class="btn back mono" style="font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px"><span class="arr">←</span> Back to all work</a>
+<a href="/studio" class="btn mono" style="font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px">About the studio <span class="arr">→</span></a>
+<a href="/#contact" class="btn mono" style="font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;color:#ED1C24">Start a project <span class="arr">→</span></a>
+</div>
+</footer>
+</main>
+</div>
+</template>
+<script type="text/x-dc" data-for="Case-yuanfen" data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<template data-dc="Halftone">
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#0b0b0b">
+<img src="{{ src }}" alt="{{ alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+</div>
+</template>
+<script type="text/x-dc" data-for="Halftone" data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
+class Component extends DCLogic {
+  setCanvas = (el) => { this.canvas = el; };
+  setRoot = (el) => { this.root = el; };
+  onMove = (e) => {
+    if (!this.root) return;
+    const r = this.root.getBoundingClientRect();
+    this.mx = e.clientX - r.left; this.my = e.clientY - r.top;
+    this.tx = this.mx / r.width - 0.5;
+    this.ty = this.my / r.height - 0.5;
+    this.hover = true;
+  };
+  onLeave = () => { this.tx = 0; this.ty = 0; this.hover = false; };
+
+  componentDidMount() {
+    this.t0 = performance.now();
+    this.tx = this.ty = this.px = this.py = this.pull = this.lens = this.mx = this.my = 0;
+    this.visible = true;
+    this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (this.root && window.ResizeObserver) { this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.root); }
+    if (this.root && window.IntersectionObserver) {
+      this.io = new IntersectionObserver((es) => { this.visible = es[0].isIntersecting; if (this.visible) this.loop(); });
+      this.io.observe(this.root);
+    }
+    this.resize();
+    this.loop();
+  }
+  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field) this.resize(); }
+  componentWillUnmount() {
+    this.dead = true;
+    cancelAnimationFrame(this.raf);
+    if (this.ro) this.ro.disconnect();
+    if (this.io) this.io.disconnect();
+  }
+
+  scene() { const s = this.props.scene; return s === 'ring' || s === 'flow' || s === 'work' ? s : 'souls'; }
+
+  resize() {
+    const c = this.canvas, r = this.root;
+    if (!c || !r) return;
+    const w = r.clientWidth, h = r.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    Object.assign(this, { w, h, dpr });
+    this.band = Math.max(6, Math.round(h / 105));
+    this.step = 3;
+    this.cols = Math.ceil(w / this.step) + 1;
+    this.rows = Math.ceil(h / this.band);
+    this.half = new Float32Array(this.cols);
+    // design space (2880 x 1720), cover-fit, anchored top-center like the still
+    const s = Math.max(w / 2880, h / 1720);
+    this.s = s; this.ox = (w - 2880 * s) / 2;
+    if (this.scene() === 'souls') this.buildArms();
+    if (this.scene() === 'work') this.loadWork();
+    this.draw(1.5);
+  }
+
+  map(x, y) { return [this.ox + x * this.s, y * this.s]; }
+
+  buildArms() {
+    const fw = Math.ceil(this.w / 3), fh = Math.ceil(this.h / 3);
+    const off = document.createElement('canvas');
+    off.width = fw; off.height = fh;
+    const g = off.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, fw, fh);
+    g.globalCompositeOperation = 'lighter';
+    g.lineWidth = 1;
+    const H = 1720, W = 2880, cy = H * 0.36;
+    const lx = W * 0.385, ly = cy + 40, rx = W * 0.615, ry = cy - 30, R = H * 0.075;
+    this.orbs = [[lx, ly, R, 0], [rx, ry, R * 0.94, 2.1]].map(([x, y, rr, ph]) => {
+      const p = this.map(x, y); return { x: p[0], y: p[1], r: rr * this.s, ph };
+    });
+    const arms = [
+      { c: [[-200, H * 0.78], [W * 0.12, H * 0.30], [W * 0.24, ly + 60], [lx - R * 0.8, ly + 10]], w0: 210, w1: 70, seed: 11 },
+      { c: [[W + 200, H * 0.02], [W * 0.90, H * 0.30], [W * 0.76, ry - 80], [rx + R * 0.8, ry - 5]], w0: 230, w1: 64, seed: 23 },
+    ];
+    const k = this.s / 3; // design → field
+    for (const a of arms) {
+      let seed = a.seed;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const n = 80, P = [], N = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, u = 1 - t;
+        const bx = u*u*u*a.c[0][0] + 3*u*u*t*a.c[1][0] + 3*u*t*t*a.c[2][0] + t*t*t*a.c[3][0];
+        const by = u*u*u*a.c[0][1] + 3*u*u*t*a.c[1][1] + 3*u*t*t*a.c[2][1] + t*t*t*a.c[3][1];
+        P.push([bx, by]);
+      }
+      for (let i = 0; i <= n; i++) {
+        const p0 = P[Math.max(0, i - 1)], p1 = P[Math.min(n, i + 1)];
+        let dx = p1[0] - p0[0], dy = p1[1] - p0[1]; const l = Math.hypot(dx, dy) || 1;
+        N.push([-dy / l, dx / l]);
+      }
+      const sg = N[n >> 1][1] > 0 ? 1 : -1;
+      for (let f = 0; f < 220; f++) {
+        const o = rnd() * 2 - 1, ph = rnd() * 6.28, fr = 3 + rnd() * 6, am = 0.02 + rnd() * 0.07;
+        const nz = Math.sqrt(Math.max(0, 1 - o * o));
+        const shade = Math.max(0.05, 0.15 + 0.6 * nz + 0.45 * (-o * sg) * nz);
+        g.strokeStyle = 'rgba(255,255,255,' + (0.11 * shade).toFixed(3) + ')';
+        g.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const t = i / n;
+          const off2 = Math.max(-1, Math.min(1, o + am * Math.sin(t * fr * 6.28 + ph)));
+          const wd = a.w0 * (1 - t) + a.w1 * t;
+          const x = (this.ox / this.s + P[i][0] + N[i][0] * off2 * wd) * k;
+          const y = (P[i][1] + N[i][1] * off2 * wd) * k;
+          if (i) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.stroke();
+      }
+    }
+    const d = g.getImageData(0, 0, fw, fh).data;
+    const field = new Float32Array(fw * fh);
+    for (let i = 0; i < field.length; i++) field[i] = 1 - Math.exp(-(d[i * 4] / 255) * 3.2);
+    Object.assign(this, { field, fw, fh });
+    this.mid = (this.orbs[0].x + this.orbs[1].x) / 2;
+  }
+
+  lumSouls(x, y, t) {
+    const fx = Math.round((x - this.px * 14) / 3), fy = Math.round((y - this.py * 10) / 3);
+    let arm = 0;
+    if (fx >= 0 && fx < this.fw && fy >= 0 && fy < this.fh) arm = this.field[fy * this.fw + fx];
+    const dm = Math.abs(x - this.mid);
+    let L = arm * (0.72 + 0.28 * Math.sin(dm * 0.02 + t * 2.4)) * 0.9;
+    const o = this.orbs;
+    for (let i = 0; i < 2; i++) {
+      const b = o[i];
+      const pullX = (i ? -1 : 1) * this.pull * b.r * 0.55;
+      const r = b.r * (1 + 0.035 * Math.sin(t * 1.6 + b.ph));
+      const dx = (x - b.x - pullX - this.px * 6) / r, dy = (y - b.y - this.py * 6 - Math.sin(t * 0.9 + b.ph) * 4) / r;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 1) {
+        const dz = Math.sqrt(1 - d2);
+        const lam = Math.max(0, dx * -0.55 + dy * -0.6 + dz * 0.6) / 0.98;
+        L += 0.12 + 0.88 * Math.pow(lam, 1.3) + Math.pow(1 - dz, 3) * 0.55;
+      } else L += Math.exp(-(Math.sqrt(d2) - 1) * 5) * 0.35;
+    }
+    // bridging filaments: they almost touch; hover closes the gap
+    const x0 = o[0].x + o[0].r, x1 = o[1].x - o[1].r;
+    if (x > x0 && x < x1) {
+      const u = (x - x0) / (x1 - x0);
+      const gap = (1 - this.pull) * 46 + 6 + Math.sin(t * 3) * 4;
+      if (dm > gap) {
+        for (let k = 0; k < 3; k++) {
+          const yl = o[0].y + (o[1].y - o[0].y) * u + Math.sin(u * 9.4 + t * (2.2 + k) + k * 2) * 10 * Math.sin(u * 3.14) + (k - 1) * 7;
+          const q = (y - yl) / 2.6;
+          L += Math.exp(-q * q) * (0.5 + 0.5 * this.pull) * (0.6 + 0.4 * Math.sin(t * 5 + k + u * 20));
+        }
+      }
+    }
+    L += 0.07 + 0.04 * Math.sin(x * 0.011 + y * 0.017 + t * 0.4);
+    return L * Math.max(0.15, Math.min(1, 1.35 - (y / this.h) * 1.1));
+  }
+
+  lumRing(x, y, t) {
+    const sc = Math.min(this.w, this.h) * 0.36;
+    const dx = (x - this.w / 2 - this.px * 20) / sc, dy = (y - this.h / 2 - this.py * 20) / sc;
+    const r = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
+    const rq = (r - 1) / 0.22, cq = r / 0.18;
+    const ring = Math.exp(-rq * rq);
+    const swirl = 0.5 + 0.5 * Math.sin(ang * 9 + r * 14 - t * 1.3 + Math.sin(ang * 3 + t * 0.7) * 1.5);
+    const core = Math.exp(-cq * cq) * (0.8 + 0.2 * Math.sin(t * 2.2));
+    return ring * (0.35 + 0.65 * swirl) + core + 0.07 + 0.04 * Math.sin(x * 0.01 - y * 0.013 + t * 0.5);
+  }
+
+  loadWork() {
+    const src = this.props.field || '/assets/40cd087330a76e390cdae2fc401c3bd4.png';
+    if (this.wimg && this.wsrc === src) { this.buildWork(); return; }
+    this.wsrc = src; this.wf = null;
+    const img = new Image();
+    img.onload = () => { if (this.dead || this.wsrc !== src) return; this.wimg = img; this.buildWork(); this.draw(1.5); };
+    img.src = src;
+  }
+
+  buildWork() {
+    const fw = Math.ceil(this.w / 3), fh = Math.ceil(this.h / 3);
+    const off = document.createElement('canvas'); off.width = fw; off.height = fh;
+    const g = off.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, fw, fh);
+    g.drawImage(this.wimg, this.ox / 3, 0, 2880 * this.s / 3, 1720 * this.s / 3);
+    const d = g.getImageData(0, 0, fw, fh).data, wf = new Float32Array(fw * fh);
+    for (let i = 0; i < wf.length; i++) wf[i] = Math.min(1, (d[i * 4] / 255) * 1.05 + 0.04);
+    Object.assign(this, { wf, wfw: fw, wfh: fh });
+    const vx = this.props.vx, vy = this.props.vy;
+    if (vx != null && vy != null) { const v = this.map(vx * 2880, vy * 1720); this.vtx = { x: v[0], y: v[1] }; }
+    else if (!this.props.field) { const v = this.map(1670, 380); this.vtx = { x: v[0], y: v[1] }; }
+    else this.vtx = null;
+  }
+
+  lumWork(x, y, t) {
+    const drift = Math.sin(t * 0.12) * 14;
+    const fx = Math.round((x - this.px * 18 - drift) / 3), fy = Math.round((y - this.py * 12) / 3);
+    let b = 0;
+    if (fx >= 0 && fx < this.wfw && fy >= 0 && fy < this.wfh) b = this.wf[fy * this.wfw + fx];
+    let L = b * (0.84 + 0.16 * Math.sin(x * 0.012 - t * 1.6 + y * 0.004));
+    const scanY = (((t * 0.11) % 1.5) - 0.25) * this.h, q = (y - scanY) / 48;
+    L += Math.exp(-q * q) * (0.35 * b + 0.05);
+    L += 0.06 + 0.03 * Math.sin(x * 0.011 + y * 0.017 + t * 0.4);
+    return L * Math.max(0.2, Math.min(1, 1.3 - (y / this.h) * 0.9));
+  }
+
+  lumFlow(x, y, t) {
+    const s = 0.0042;
+    let f = Math.sin(x * s + t * 0.25) + Math.sin(y * s * 1.4 - t * 0.2 + Math.sin(x * s * 0.7 + t * 0.1) * 1.6) + Math.sin((x - y) * s * 0.8 + t * 0.18);
+    const cx = x - this.w * 0.5 - this.px * 40, cy = y - this.h * 0.5 - this.py * 40;
+    f += Math.sin(Math.sqrt(cx * cx + cy * cy) * 0.012 - t * 0.6) * 0.8;
+    const v = f * 2.2, q = (v - Math.floor(v) - 0.5) / 0.13;
+    return 0.07 + Math.exp(-q * q) * 0.85 * (0.55 + 0.45 * Math.sin(f + t * 0.5));
+  }
+
+  draw(t) {
+    const c = this.canvas; if (!c || !this.w) return;
+    const ctx = c.getContext('2d');
+    this.px += ((this.tx || 0) - this.px) * 0.06;
+    this.py += ((this.ty || 0) - this.py) * 0.06;
+    this.pull += ((this.hover ? 1 : 0) - this.pull) * 0.04;
+    this.lens += ((this.hover ? 1 : 0) - this.lens) * 0.08;
+    const sc = this.scene(), ring = sc === 'ring', flow = sc === 'flow', work = sc === 'work';
+    if (work && !this.wf) return;
+    const lens = this.lens, mx = this.mx, my = this.my;
+    const { w, h, band, step, cols, rows, half } = this;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, ring || flow ? '#0b0b0b' : '#141414'); bg.addColorStop(1, ring || flow ? '#141414' : '#0b0b0b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#eeeeec';
+    for (let b = 0; b < rows; b++) {
+      const yc = b * band + band / 2;
+      for (let i = 0; i < cols; i++) {
+        const x = i * step;
+        let L = ring ? this.lumRing(x, yc, t) : flow ? this.lumFlow(x, yc, t) : work ? this.lumWork(x, yc, t) : this.lumSouls(x, yc, t);
+        if (lens > 0.01) {
+          const dx = x - mx, dy = yc - my;
+          if (dy < 200 && dy > -200) L += lens * 0.5 * Math.exp(-(dx * dx + dy * dy) / 14000);
+        }
+        half[i] = Math.min(1, L) * band * 0.52;
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, yc - half[0]);
+      for (let i = 1; i < cols; i++) ctx.lineTo(i * step, yc - half[i]);
+      for (let i = cols - 1; i >= 0; i--) ctx.lineTo(i * step, yc + half[i]);
+      ctx.closePath(); ctx.fill();
+    }
+    // one red vertex, as in the logo: the almost-touch between the souls, or the ring's core
+    if (!flow) {
+      let vx, vy, vr;
+      if (work && this.vtx) { vx = this.vtx.x + this.px * 18; vy = this.vtx.y + this.py * 12; vr = Math.max(4, h * 0.007) * (1 + 0.3 * Math.sin(t * 2.6)) * (1 + 0.5 * this.pull); }
+      else if (ring) { vx = w / 2 + this.px * 20; vy = h / 2 + this.py * 20; vr = Math.min(w, h) * 0.018 * (1 + 0.25 * Math.sin(t * 2.2)); }
+      else if (this.orbs) { const o = this.orbs; vx = (o[0].x + o[1].x) / 2 + this.px * 6; vy = (o[0].y + o[1].y) / 2 + this.py * 6; vr = o[0].r * (0.1 + 0.08 * this.pull) * (1 + 0.2 * Math.sin(t * 3)); }
+      if (vr) { ctx.fillStyle = '#ED1C24'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
+    }
+  }
+
+  loop() {
+    if (this.dead || this.reduced || this.running) return;
+    this.running = true;
+    const tick = (now) => {
+      if (this.dead || !this.visible) { this.running = false; return; }
+      this.draw((now - this.t0) / 1000);
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  renderVals() {
+    const sc = this.props.scene, ring = sc === 'ring' || sc === 'flow', work = sc === 'work';
+    return {
+      setCanvas: this.setCanvas, setRoot: this.setRoot, onMove: this.onMove, onLeave: this.onLeave,
+      height: this.props.height ?? '560px',
+      src: work ? (this.props.poster || this.props.field || '/assets/471690fda28e97ef5c499d28067160a9.jpg') : ring ? '/assets/2234afe5500f2c43f54109ba09f46023.png' : '/assets/9f9c3e7e4733786dc1ba3cbcb338022d.png',
+      alt: work && this.props.alt ? this.props.alt : work ? 'Halftone composite of Michael Leng\'s work: PBS Space Time, The Agentic Brokerage, yuánfèn, Untitled (I–VIII), Fubo Sports Network, Azul and a Deshaun Watson title render' : ring ? 'Halftone render of a glowing ring with a bright core' : 'Halftone render of two luminous orbs reaching toward each other',
+    };
+  }
+}
+</script>
+<template data-dc="Ticker">
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span style="font:inherit;color:inherit;white-space:{{ ws }};font-variant-numeric:tabular-nums">{{ text }}</span>
+</template>
+<script type="text/x-dc" data-for="Ticker" data-props='{"mode":{"editor":"enum","options":["clock","timecode","glsl"],"default":"clock"},"$preview":{"width":360,"height":160}}'>
+class Component extends DCLogic {
+  state = { now: Date.now(), chars: 0 };
+  CODE = '// two souls, one grade\nvec3 c = aces(col * exposure);\nc += halation(uv, 0.35);\nc = splitTone(c, shadow, hi);\ngl_FragColor = vec4(c, 1.0);';
+
+  mode() { const m = this.props.mode; return m === 'timecode' || m === 'glsl' ? m : 'clock'; }
+
+  componentDidMount() {
+    const m = this.mode();
+    this.t0 = Date.now();
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (m === 'glsl' && reduced) { this.setState({ chars: this.CODE.length }); return; }
+    const every = m === 'timecode' ? 1000 / 24 : m === 'glsl' ? 45 : 1000;
+    this.iv = setInterval(() => {
+      if (m === 'glsl') {
+        const c = this.state.chars;
+        this.setState({ chars: c >= this.CODE.length + 40 ? 0 : c + 1, now: Date.now() });
+      } else this.setState({ now: Date.now() });
+    }, every);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+
+  renderVals() {
+    const m = this.mode(), now = this.state.now;
+    const p = (n) => String(n).padStart(2, '0');
+    let text = '';
+    if (m === 'clock') {
+      try { text = new Date(now).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }); }
+      catch (e) { text = new Date(now).toTimeString().slice(0, 8); }
+    } else if (m === 'timecode') {
+      const el = (now - (this.t0 || now)) / 1000;
+      text = p(1 + Math.floor(el / 3600)) + ':' + p(Math.floor(el / 60) % 60) + ':' + p(Math.floor(el) % 60) + ':' + p(Math.floor((el % 1) * 24));
+    } else {
+      const c = this.state.chars;
+      text = this.CODE.slice(0, Math.min(c, this.CODE.length)) + (Math.floor(now / 480) % 2 ? '▍' : ' ');
+    }
+    return { text, ws: m === 'glsl' ? 'pre-wrap' : 'nowrap' };
+  }
+}
+</script>
+<template data-dc="LogoSting">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;gap:{{ gap }};font-family:'Inter',system-ui,sans-serif;color:#121212">
+<div ref="{{ setFig }}" onClick="{{ stageClick }}" onPointerEnter="{{ hoverReplay }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:{{ figW }};height:{{ figH }};aspect-ratio:{{ figAR }};border-radius:{{ figR }};overflow:hidden;background:{{ stageBg }};box-shadow:{{ figShadow }};cursor:pointer">
+<canvas ref="{{ setCanvas }}" role="img" aria-label="Animated Jenseits logo: a particle collision whose fragments settle into the word JENSEITS" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+</div>
+<sc-if value="{{ showControls }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center">
+<button type="button" onClick="{{ replay }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #121212;background:#121212;color:#f3f3f1;cursor:pointer">{{ playLabel }}</button>
+<div style="flex:1 1 260px;display:flex;align-items:center;gap:10px">
+<input type="range" min="0" max="7.9" step="0.01" value="{{ tval }}" onChange="{{ scrub }}" aria-label="Logo animation timeline" style="flex:1;accent-color:#ED1C24;height:44px;min-width:0">
+<span style="font:600 14px 'IBM Plex Mono',ui-monospace,monospace;color:#6a6a6a;min-width:6.5ch;text-align:right">{{ tc }}</span>
+</div>
+<div role="group" aria-label="Ground" style="display:inline-flex;border:1px solid #d9d9d6;border-radius:8px;overflow:hidden">
+<button type="button" onClick="{{ setWhite }}" aria-pressed="{{ whiteOn }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;min-width:72px;border:0;cursor:pointer;background:{{ whiteBg }};color:{{ whiteFg }}">White</button>
+<button type="button" onClick="{{ setBlack }}" aria-pressed="{{ blackOn }}" style="font:600 15px 'Inter',sans-serif;min-height:44px;min-width:72px;border:0;cursor:pointer;background:{{ blackBg }};color:{{ blackFg }}">Black</button>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc" data-for="LogoSting" data-props='{"ground":{"editor":"enum","options":["white","black"],"default":"white"},"compact":{"editor":"boolean","default":false},"cw":{"editor":"int","default":188},"ch":{"editor":"int","default":50},"$preview":{"width":1280,"height":790}}'>
+class Component extends DCLogic {
+  state = { t: 0, playing: false, dark: null };
+  setCanvas = (el) => { this.cv = el; };
+  setFig = (el) => { this.fig = el; };
+  onMove = (e) => {
+    if (!this.fig) return;
+    const r = this.fig.getBoundingClientRect();
+    this.tpx = (e.clientX - r.left) / r.width - 0.5; this.tpy = (e.clientY - r.top) / r.height - 0.5;
+  };
+  onLeave = () => { this.tpx = 0; this.tpy = 0; };
+
+  isDark() { return this.state.dark === null ? this.props.ground === 'black' : this.state.dark; }
+
+  componentDidMount() {
+    this.time = 0; this.px = this.py = this.tpx = this.tpy = 0; this.last = 0; this.frame = 0;
+    this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!this.cv) return;
+    this.ctx = this.cv.getContext('2d');
+    this.sting = this.build();
+    this.visible = true;
+    const sizeIt = () => {
+      const r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+      if (!r.width) return;
+      this.cv.width = Math.round(r.width * d); this.cv.height = Math.round(r.height * d);
+      this.sting.render(this.time);
+    };
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(sizeIt); this.ro.observe(this.cv); }
+    sizeIt();
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('600 100px Oswald').then(() => { this.sting.measure(); this.sting.render(this.time); }).catch(() => {});
+    }
+    if (this.reduced) { this.time = 7.9; this.setState({ t: 7.9 }); this.sting.render(7.9); }
+    if (window.IntersectionObserver) {
+      this.io = new IntersectionObserver((es) => {
+        this.visible = es[0].isIntersecting;
+        if (this.visible && !this.started && !this.reduced) { this.started = true; this.time = 0; this.setState({ playing: true }); }
+      }, { threshold: 0.3 });
+      this.io.observe(this.cv);
+    } else if (!this.reduced) { this.started = true; this.setState({ playing: true }); }
+    const tick = (now) => {
+      if (this.dead) return;
+      const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
+      if (this.visible) {
+        if (this.state.playing) {
+          this.time += dt;
+          if (this.time >= 7.9) { this.time = 7.9; this.setState({ playing: false, t: 7.9 }); }
+          else if ((this.frame++ & 3) === 0) this.setState({ t: this.time });
+        }
+        this.px += (this.tpx - this.px) * 0.06; this.py += (this.tpy - this.py) * 0.06;
+        this.sting.render(this.time);
+      }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); }
+
+  // The collision sting, ported from the "Jenseits logo animation" artifact.
+  build() {
+    const self = this, cv = this.cv, ctx = this.ctx;
+    const W = 1920, H = 1080, S = 2.3, F = 1400, CX = 960, CY = 540;
+    const M = (x, y) => [960 + (x - 475) * S, 540 + (y - 275) * S];
+    let FAM = 'Oswald', capR = .79;
+    const PAL = { l: { bg: '#ffffff', ink: '#111111', dim: '#a4a4a4' }, d: { bg: '#0b0b0b', ink: '#f2f2f2', dim: '#666666' } };
+    const RED = '#ED1C24';
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, P = (t, a, d) => cl((t - a) / d);
+    const eIn = k => k * k * k, eOut = k => 1 - Math.pow(1 - k, 3), eExp = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+    const bIn = k => 2.7 * k * k * k - 1.7 * k * k;
+    const spr = (u, w = 10, d = 6) => u <= 0 ? 0 : 1 - Math.exp(-d * u) * Math.cos(w * u);
+    const wob = (u, w = 10, d = 6) => u <= 0 ? 0 : Math.exp(-d * u) * Math.sin(w * u);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const W3 = (sx, sy, z = 0) => [(sx - CX) * (F + z) / F, (sy - CY) * (F + z) / F, z];
+    let cam = { x: 0, y: 0, z: 0, r: 0, sx: 0, sy: 0 }, EXP = 1;
+    let V;
+    function pr(p, raw) {
+      if (!raw && EXP !== 1) p = [V[0] + (p[0] - V[0]) * EXP, V[1] + (p[1] - V[1]) * EXP, (p[2]) * EXP];
+      const d = F + p[2] - cam.z; if (d < 40) return null; const s = F / d;
+      let x = (p[0] - cam.x) * s, y = (p[1] - cam.y) * s;
+      const c = Math.cos(cam.r), n = Math.sin(cam.r);
+      return [CX + x * c - y * n + cam.sx, CY + x * n + y * c + cam.sy, s];
+    }
+    function path3(pts) { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2])); return { pts, cum, len: cum[cum.length - 1] }; }
+    function bez(a, c, b, n = 40) { const p = []; for (let i = 0; i <= n; i++) { const k = i / n, u = 1 - k; p.push([0, 1, 2].map(j => u * u * a[j] + 2 * u * k * c[j] + k * k * b[j])); } return path3(p); }
+    const seg3 = (a, b) => bez(a, a.map((v, j) => (v + b[j]) / 2), b, 24);
+    const at = (pa, k) => { const L = pa.len * cl(k); let i = 1; while (i < pa.cum.length - 1 && pa.cum[i] < L) i++; const s = pa.cum[i - 1], q = cl((L - s) / ((pa.cum[i] - s) || 1)); return pa.pts[i - 1].map((v, j) => lerp(v, pa.pts[i][j], q)); };
+    function stroke3(pa, a, b, w) {
+      if (b - a < .002) return; const n = 24, pts = [];
+      for (let i = 0; i <= n; i++) { const q = pr(at(pa, lerp(a, b, i / n))); if (q) pts.push(q); }
+      for (let i = 1; i < pts.length; i++) { ctx.lineWidth = w * (pts[i][2] + pts[i - 1][2]) / 2; ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+    }
+    function dot3(p, r) { const q = pr(p); if (!q || r <= 0) return; ctx.beginPath(); ctx.arc(q[0], q[1], r * q[2], 0, 7); ctx.fill(); }
+    const vS = M(475, 293), sS = M(280, 330); V = W3(...vS); const SRC = W3(...sS);
+    const beam = bez(W3(sS[0] + 40, sS[1] - 8), W3(...M(390, 300)), V);
+    const T = (x, y, z) => { const m = M(x, y); return W3(m[0], m[1], z); };
+    const tracks = [
+      { p: bez(V, T(610, 300, -40), T(735, 340, -60)), dot: 5, w: 2.6, d: 0 },
+      { p: seg3(V, T(655, 128, -260)), dot: 6, w: 2.6, d: .03 },
+      { p: seg3(V, T(700, 193, 320)), dot: 4.5, w: 2.2, d: .08 },
+      { p: seg3(V, T(418, 160, 380)), dot: 0, w: 2.2, d: .05 },
+      { p: seg3(V, T(450, 402, -220)), dot: 3.5, w: 2, d: .11 },
+      { p: seg3(V, T(486, 234, 150)), dot: 0, w: 1.8, d: .14 },
+      { p: seg3(T(492, 239, 60), T(545, 284, -80)), dot: 0, w: 1.6, d: .18 }];
+    const ring = (() => { const c = M(442, 262), r = 108 * S, a0 = Math.atan2(vS[1] - c[1], vS[0] - c[0]), p = []; for (let i = 0; i <= 120; i++) { const a = a0 - i / 120 * Math.PI * 2; p.push(W3(c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, Math.sin(a) * 260)); } return path3(p); })();
+    seed = 11; const spirals = [...Array(8)].map((_, i) => {
+      const th = -2.6 + i * 0.74 + rnd() * .3, R = 170 + rnd() * 280, k = (rnd() < .5 ? -1 : 1) * (1.4 + rnd() * 2.8), zd = (rnd() - .5) * 900, p = [];
+      for (let j = 0; j <= 60; j++) { const s = j / 60; p.push([V[0] + R * s * Math.cos(th + k * s * s), V[1] + R * s * Math.sin(th + k * s * s), zd * s * s]); }
+      return { p: path3(p), d: .02 + rnd() * .2 };
+    });
+    seed = 23; const sparks = [...Array(64)].map(() => { const a = rnd() * Math.PI * 2, e = (rnd() - .5) * 2.2; return { dx: Math.cos(a), dy: Math.sin(a), dz: e, v: 600 + rnd() * 1500, r: 2 + rnd() * 4.5, life: .45 + rnd() * .7, red: rnd() < .35 }; });
+    const L = [['J', 232, 255, 82, -120], ['E', 312, 245, 50, 60], ['N', 392, 265, 64, -60], ['S', 456, 193, 24, 240], ['E', 516, 212, 48, -160], ['I', 575, 228, 20, 300, 1], ['T', 636, 262, 46, 40], ['S', 700, 303, 24, -90]]
+      .map(([ch, x, y, h, z, g], i) => { const c = M(x, y), cap = h * S; seed = 101 + i * 13; return { ch, dv: [(rnd() - .5) * 40, (rnd() - .5) * 30, (rnd() - .5) * 160], spin: (rnd() - .5) * .22, T: W3(c[0], c[1] + cap / 2, z), cap: cap * (F + z) / F, grey: !!g, rot0: (rnd() - .5) * 1.8, bul: (rnd() - .5) * 260, del: rnd() * .14, zpop: -(520 + rnd() * 520), h0: 3.85 + i * .085, tl: 3.85 + i * .085 + .6 }; });
+    const font = sz => `600 ${sz}px ${FAM},"Arial Narrow",sans-serif`;
+    const FS = 176;
+    function finalLayout(t) {
+      const u = t - 5.0, trk = lerp(.3, .11, spr(u, 7, 4)) * FS; ctx.font = font(FS);
+      const ws = L.map(o => ctx.measureText(o.ch).width), tot = ws.reduce((a, b) => a + b, 0) + trk * (L.length - 1);
+      let x = -tot / 2; const base = FS * capR * .5;
+      return L.map((o, i) => { const r = { x: x + ws[i] / 2, base }; x += ws[i] + trk; return r; });
+    }
+    function measure() { ctx.font = font(200); const a = ctx.measureText('H').actualBoundingBoxAscent; if (a > 0) capR = a / 200; }
+    function camera(t) {
+      const c = { x: 0, y: 0, z: 0, r: 0, sx: 0, sy: 0 };
+      if (t < 1.15) { const k = eIn(P(t - .05, .35, .8)), h = at(beam, k); c.x = h[0]; c.y = h[1]; c.z = 520 + 180 * eOut(P(t, 1.02, .13)); c.r = .05 * (1 - eOut(P(t, 0, 1.15))); }
+      else {
+        const u = t - 1.15, e = Math.exp(-2.8 * u) * Math.cos(4.4 * u); c.x = V[0] * e; c.y = V[1] * e; c.z = 700 * e; c.r = -.07 * wob(u, 7, 3);
+        const sh = Math.exp(-7 * u) * 14; c.sx = Math.sin(t * 97) * sh; c.sy = Math.cos(t * 73) * sh;
+      }
+      const orb = P(t, 1.6, .5) * (1 - eOut(P(t, 4.2, .8))); c.x += 95 * Math.sin((t - 1.6) * 1.7) * orb; c.y += -36 * Math.sin((t - 1.6) * 1.2) * orb; c.r += .03 * Math.sin((t - 1.6) * 1.1) * orb;
+      c.z += 140 * Math.sin(Math.PI * P(t, 1.7, 2.6));
+      c.z += -160 * Math.sin(Math.PI * P(t, 3.3, .9));
+      c.z += 130 * wob(t - 5.05, 5.5, 2.6); c.r += .02 * wob(t - 5.05, 6, 3);
+      const rest = self.props.compact ? 0 : eOut(P(t, 6.4, 1.2));            // at rest, the camera follows the cursor a little
+      c.x += self.px * 90 * rest; c.y += self.py * 50 * rest; c.r += self.px * .02 * rest;
+      return c;
+    }
+    function letter(o, i, t, fin) {
+      const u = t - 1.2 - o.del; if (u <= 0) return null;
+      const g = spr(u, 10, 5.5), perp = wob(u, 7, 4) * o.bul, dx = o.T[0] - V[0], dy = o.T[1] - V[1], dl = Math.hypot(dx, dy) || 1;
+      let x = V[0] + dx * g - dy / dl * perp, y = V[1] + dy * g + dx / dl * perp, z = o.T[2] * g + o.zpop * wob(u, 6, 3.2);
+      let sz = o.cap / capR * cl(spr(u, 11, 7), 0, 2), rot = o.rot0 * Math.exp(-4 * u) * Math.cos(9 * u), sq = 0, ch = o.ch, col = o.grey ? 'dim' : 'ink';
+      const ex = 1 + .055 * Math.max(0, t - 1.5), dr = Math.max(0, t - 1.7);
+      x = V[0] + (x - V[0]) * ex + o.dv[0] * dr; y = V[1] + (y - V[1]) * ex + o.dv[1] * dr; z = z * ex + o.dv[2] * dr + 40 * Math.sin(t * 2.6 + i * 1.3); rot += o.spin * dr;
+      const k = P(t, o.h0, .55);
+      if (k > 0) {
+        const f = fin[i], tx = f.x, ty = f.base; const sx = x, sy = y, sz0 = z, s0 = sz, r0 = rot;
+        x = lerp(sx, tx, k); y = lerp(sy, ty, k) - (170 + i * 10) * 4 * k * (1 - k); z = lerp(sz0, 0, k) - 320 * 4 * k * (1 - k); sz = lerp(s0, FS, eOut(k)); rot = lerp(r0, 0, k) + (i % 2 ? .35 : -.35) * Math.sin(Math.PI * k);
+        sq = -.28 * Math.sin(Math.PI * k);
+        if (k >= 1) {
+          const v = t - o.h0 - .55; y -= 70 * Math.exp(-4.5 * v) * Math.abs(Math.sin(9.5 * v)); sq = .42 * Math.exp(-5.5 * v) * Math.cos(19 * v);
+          col = 'ink'; const hv = t - o.tl; if (hv > 0) { sq += .32 * Math.exp(-6 * hv) * Math.cos(18 * hv); y += 10 * Math.exp(-8 * hv); }
+        }
+      }
+      return { p: [x, y, z], sz, rot, sq, ch, col };
+    }
+    function drawLetter(s, prev, pal) {
+      const q = pr(s.p, 1); if (!q) return; const sz = s.sz * q[2]; if (sz < .5) return;
+      const capH = sz * capR; let vx = 0, vy = 0; const pq = prev && pr(prev.p, 1); if (pq) { vx = q[0] - pq[0]; vy = q[1] - pq[1]; }
+      const sp = Math.hypot(vx, vy), st = Math.min(.5, sp / 110), ang = Math.atan2(vy, vx);
+      ctx.save(); ctx.translate(q[0], q[1] - capH / 2);
+      if (st > .02) { ctx.rotate(ang); ctx.scale(1 + st, 1 / (1 + st)); ctx.rotate(-ang); }
+      ctx.rotate(s.rot); ctx.translate(0, capH / 2); ctx.scale(1 + s.sq * .75, 1 - s.sq);
+      ctx.font = font(sz); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = pal[s.col]; ctx.fillText(s.ch, 0, 0); ctx.restore();
+    }
+    function render(t) {
+      const compact = !!self.props.compact;
+      const pal = self.isDark() ? (compact ? { bg: '#121212', ink: '#f2f2f2', dim: '#666666' } : PAL.d) : PAL.l;
+      if (compact) {                                   // crop to the word, for the small branded mark
+        const cropW = 1320, sc = cv.width / cropW, cropH = cv.height / sc;
+        ctx.setTransform(sc, 0, 0, sc, -(CX - cropW / 2) * sc, -(CY + 12 - cropH / 2) * sc);
+      } else { const sc = cv.width / W; ctx.setTransform(sc, 0, 0, sc, 0, 0); }
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+      EXP = 1 + .055 * Math.max(0, t - 1.5) * (1 - eIn(P(t, 3.3, .5))); cam = camera(t); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = pal.ink; ctx.fillStyle = pal.ink;
+      const sIn = spr(t, 13, 6), sOut = cl(bIn(P(t, 3.4, .35))), ss = Math.max(0, sIn * (1 - sOut)), sp = pr(SRC);
+      if (ss > 0 && sp) { ctx.lineWidth = 2.8 * sp[2]; ctx.beginPath(); ctx.arc(sp[0], sp[1], 32 * ss * sp[2], 0, 7); ctx.stroke(); dot3(SRC, 11 * ss * (1 + .25 * wob(t - .9, 14, 5))); }
+      const bk = eIn(P(t, .35, .8)), bt = eIn(P(t, 3.45, .45)); stroke3(beam, bt, bk, 3.2);
+      if (bk > 0 && bk < 1) { ctx.fillStyle = RED; dot3(at(beam, bk), 8 + 4 * bk); ctx.fillStyle = pal.ink; }
+      const ik = P(t, 1.15, .55), vp = pr(V);
+      if (ik > 0 && ik < 1 && vp) {
+        const s = vp[2]; ctx.strokeStyle = RED; ctx.lineWidth = 14 * Math.pow(1 - ik, 2) * s; ctx.beginPath(); ctx.arc(vp[0], vp[1], (20 + eExp(ik) * 300) * s, 0, 7); ctx.stroke();
+        const ro = eExp(ik) * 150 * s, ri = eOut(P(t, 1.2, .4)) * 150 * s; if (ro > ri) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(vp[0], vp[1], ro, 0, 7); ctx.arc(vp[0], vp[1], ri, 0, 7, true); ctx.fill(); }
+        ctx.strokeStyle = pal.ink; ctx.fillStyle = pal.ink;
+      }
+      const rIn = eOut(P(t, 1.2, .8)), rOut = eIn(P(t, 2.35, .45)); stroke3(ring, rOut, rIn, 1.7);
+      for (const s of spirals) { const g = eExp(P(t, 1.17 + s.d, .85)) * (1 - cl(bIn(P(t, 2.3 + s.d * .6, .45)))); stroke3(s.p, 0, g, 1.5); }
+      for (const tr of tracks) {
+        const u = t - 1.15 - tr.d, g = cl(spr(u, 11, 6.5), 0, 1.06), back = cl(bIn(P(t, 3.35 + tr.d * .8, .42)), -.2, 1), k = cl(Math.min(g, 1) * (1 - back));
+        stroke3(tr.p, 0, k, tr.w); if (tr.dot && k > .02) { const pop = spr(u - .25, 14, 6); dot3(at(tr.p, k), tr.dot * pop * (1 + .6 * back)); }
+      }
+      for (const s of sparks) {
+        const a = t - 1.15; if (a <= 0 || a > s.life) continue; const q = a / s.life, d = s.v * (1 - Math.exp(-4 * a)) / 4;
+        ctx.fillStyle = s.red ? RED : pal.ink; dot3([V[0] + s.dx * d, V[1] + s.dy * d + 90 * a * a, s.dz * d], s.r * (1 - q));
+      }
+      ctx.fillStyle = pal.ink;
+      const fin = finalLayout(t), ls = L.map((o, i) => letter(o, i, t, fin)).map((s, i) => s && Object.assign({}, s, { o: L[i] })).filter(Boolean).sort((a, b) => b.p[2] - a.p[2]);
+      for (const s of ls) { const prev = letter(s.o, L.indexOf(s.o), t - 1 / 60, fin); drawLetter(s, prev, pal); }
+      const vin = spr(t - 1.1, 13, 6), swell = 1 + .7 * eOut(P(t, 3.6, .45)); ctx.fillStyle = RED;
+      const st = L.map((o, i) => letter(o, i, t, fin)), top = i => { const q = st[i]; return [q.p[0], q.p[1] - FS * capR * (1 - q.sq) - 14, q.p[2]]; };
+      let dp = null, r = 10 * vin * swell, sq = 0, raw = 1;
+      if (t < 4.15) { dp = V; raw = 0; sq = -.35 * Math.sin(Math.PI * P(t, 3.95, .2)); }
+      else {
+        let prv = V, t0 = 4.15, hh = 420;
+        for (let i = 0; i <= L.length; i++) {
+          const t1 = i < L.length ? L[i].tl : t0 + 1.0;
+          if (t < t1 || i === L.length) {
+            const k = P(t, t0, t1 - t0), a = prv === V ? [V[0] * EXP, V[1] * EXP, 0] : prv;
+            if (i === L.length) { const e = eIn(k); dp = [lerp(a[0], 60, e), lerp(a[1], -260, eOut(k)) - 260 * Math.sin(Math.PI * k), 14000 * e]; r = lerp(r, 16, k); if (k >= 1) dp = null; }
+            else { const b = top(i); dp = [lerp(a[0], b[0], k), lerp(a[1], b[1], k) - hh * 4 * k * (1 - k), lerp(a[2], b[2], k) - (i ? 120 : 500) * 4 * k * (1 - k)]; r = lerp(r, 15, eOut(P(t, 4.15, .3))); sq = -.3 * Math.sin(Math.PI * k); }
+            break;
+          }
+          prv = top(i); t0 = t1; hh = i < L.length - 1 ? 130 : 200; const v = t - t1; if (v < .12) sq = .5 * Math.exp(-8 * v) * Math.cos(26 * v);
+        }
+      }
+      if (dp) { const q = pr(dp, raw); if (q && r * q[2] > .4) { ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1 + sq * .6, 1 - sq * .6); ctx.beginPath(); ctx.arc(0, 0, r * q[2], 0, 7); ctx.fill(); ctx.restore(); } }
+    }
+    measure();
+    return { render, measure };
+  }
+
+  renderVals() {
+    const s = this.state, dark = this.isDark(), done = s.t >= 7.89, compact = !!this.props.compact;
+    const cw = this.props.cw ?? 188, ch = this.props.ch ?? 50;
+    return {
+      showControls: !compact, gap: compact ? '0px' : '14px',
+      figW: compact ? cw + 'px' : '100%', figH: compact ? ch + 'px' : 'auto', figAR: compact ? 'auto' : '16 / 9',
+      figR: compact ? '0px' : '10px', figShadow: compact ? 'none' : '0 0 0 1px ' + (dark ? '#2c2c2c' : '#d9d9d6'),
+      hoverReplay: () => { if (compact && this.time >= 7.89) { this.time = 0; this.setState({ playing: true }); } },
+      setCanvas: this.setCanvas, setFig: this.setFig, onMove: this.onMove, onLeave: this.onLeave,
+      stageBg: dark ? (compact ? '#121212' : '#0b0b0b') : '#ffffff',
+      tval: s.t, tc: Math.min(s.t, 7.9).toFixed(2) + 's',
+      playLabel: s.playing ? 'Pause' : (done ? 'Replay' : 'Play'),
+      replay: () => { if (s.playing) this.setState({ playing: false }); else { if (this.time >= 7.89) this.time = 0; this.started = true; this.setState({ playing: true }); } },
+      stageClick: () => { if (compact) { if (this.time >= 7.89) { this.time = 0; this.setState({ playing: true }); } return; }
+         if (this.time >= 7.89) { this.time = 0; this.setState({ playing: true }); } else this.setState({ playing: !s.playing }); },
+      scrub: (e) => { this.time = +e.target.value; this.setState({ t: this.time, playing: false }); },
+      whiteOn: dark ? 'false' : 'true', blackOn: dark ? 'true' : 'false',
+      whiteBg: dark ? '#ffffff' : '#121212', whiteFg: dark ? '#121212' : '#f3f3f1',
+      blackBg: dark ? '#121212' : '#ffffff', blackFg: dark ? '#f3f3f1' : '#121212',
+      setWhite: () => this.setState({ dark: false }), setBlack: () => this.setState({ dark: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>

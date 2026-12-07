@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticker — clock, timecode, typing code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span style="font:inherit;color:inherit;white-space:{{ ws }};font-variant-numeric:tabular-nums">{{ text }}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["clock","timecode","glsl"],"default":"clock"},"$preview":{"width":360,"height":160}}'>
+class Component extends DCLogic {
+  state = { now: Date.now(), chars: 0 };
+  CODE = '// two souls, one grade\nvec3 c = aces(col * exposure);\nc += halation(uv, 0.35);\nc = splitTone(c, shadow, hi);\ngl_FragColor = vec4(c, 1.0);';
+
+  mode() { const m = this.props.mode; return m === 'timecode' || m === 'glsl' ? m : 'clock'; }
+
+  componentDidMount() {
+    const m = this.mode();
+    this.t0 = Date.now();
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (m === 'glsl' && reduced) { this.setState({ chars: this.CODE.length }); return; }
+    const every = m === 'timecode' ? 1000 / 24 : m === 'glsl' ? 45 : 1000;
+    this.iv = setInterval(() => {
+      if (m === 'glsl') {
+        const c = this.state.chars;
+        this.setState({ chars: c >= this.CODE.length + 40 ? 0 : c + 1, now: Date.now() });
+      } else this.setState({ now: Date.now() });
+    }, every);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+
+  renderVals() {
+    const m = this.mode(), now = this.state.now;
+    const p = (n) => String(n).padStart(2, '0');
+    let text = '';
+    if (m === 'clock') {
+      try { text = new Date(now).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour12: false }); }
+      catch (e) { text = new Date(now).toTimeString().slice(0, 8); }
+    } else if (m === 'timecode') {
+      const el = (now - (this.t0 || now)) / 1000;
+      text = p(1 + Math.floor(el / 3600)) + ':' + p(Math.floor(el / 60) % 60) + ':' + p(Math.floor(el) % 60) + ':' + p(Math.floor((el % 1) * 24));
+    } else {
+      const c = this.state.chars;
+      text = this.CODE.slice(0, Math.min(c, this.CODE.length)) + (Math.floor(now / 480) % 2 ? '▍' : ' ');
+    }
+    return { text, ws: m === 'glsl' ? 'pre-wrap' : 'nowrap' };
+  }
+}
+</script>
+</body>
+</html>

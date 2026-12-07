@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halftone — live render</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#0b0b0b">
+<img src="{{ src }}" alt="{{ alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
+class Component extends DCLogic {
+  setCanvas = (el) => { this.canvas = el; };
+  setRoot = (el) => { this.root = el; };
+  onMove = (e) => {
+    if (!this.root) return;
+    const r = this.root.getBoundingClientRect();
+    this.mx = e.clientX - r.left; this.my = e.clientY - r.top;
+    this.tx = this.mx / r.width - 0.5;
+    this.ty = this.my / r.height - 0.5;
+    this.hover = true;
+  };
+  onLeave = () => { this.tx = 0; this.ty = 0; this.hover = false; };
+
+  componentDidMount() {
+    this.t0 = performance.now();
+    this.tx = this.ty = this.px = this.py = this.pull = this.lens = this.mx = this.my = 0;
+    this.visible = true;
+    this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (this.root && window.ResizeObserver) { this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.root); }
+    if (this.root && window.IntersectionObserver) {
+      this.io = new IntersectionObserver((es) => { this.visible = es[0].isIntersecting; if (this.visible) this.loop(); });
+      this.io.observe(this.root);
+    }
+    this.resize();
+    this.loop();
+  }
+  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field) this.resize(); }
+  componentWillUnmount() {
+    this.dead = true;
+    cancelAnimationFrame(this.raf);
+    if (this.ro) this.ro.disconnect();
+    if (this.io) this.io.disconnect();
+  }
+
+  scene() { const s = this.props.scene; return s === 'ring' || s === 'flow' || s === 'work' ? s : 'souls'; }
+
+  resize() {
+    const c = this.canvas, r = this.root;
+    if (!c || !r) return;
+    const w = r.clientWidth, h = r.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    Object.assign(this, { w, h, dpr });
+    this.band = Math.max(6, Math.round(h / 105));
+    this.step = 3;
+    this.cols = Math.ceil(w / this.step) + 1;
+    this.rows = Math.ceil(h / this.band);
+    this.half = new Float32Array(this.cols);
+    // design space (2880 x 1720), cover-fit, anchored top-center like the still
+    const s = Math.max(w / 2880, h / 1720);
+    this.s = s; this.ox = (w - 2880 * s) / 2;
+    if (this.scene() === 'souls') this.buildArms();
+    if (this.scene() === 'work') this.loadWork();
+    this.draw(1.5);
+  }
+
+  map(x, y) { return [this.ox + x * this.s, y * this.s]; }
+
+  buildArms() {
+    const fw = Math.ceil(this.w / 3), fh = Math.ceil(this.h / 3);
+    const off = document.createElement('canvas');
+    off.width = fw; off.height = fh;
+    const g = off.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, fw, fh);
+    g.globalCompositeOperation = 'lighter';
+    g.lineWidth = 1;
+    const H = 1720, W = 2880, cy = H * 0.36;
+    const lx = W * 0.385, ly = cy + 40, rx = W * 0.615, ry = cy - 30, R = H * 0.075;
+    this.orbs = [[lx, ly, R, 0], [rx, ry, R * 0.94, 2.1]].map(([x, y, rr, ph]) => {
+      const p = this.map(x, y); return { x: p[0], y: p[1], r: rr * this.s, ph };
+    });
+    const arms = [
+      { c: [[-200, H * 0.78], [W * 0.12, H * 0.30], [W * 0.24, ly + 60], [lx - R * 0.8, ly + 10]], w0: 210, w1: 70, seed: 11 },
+      { c: [[W + 200, H * 0.02], [W * 0.90, H * 0.30], [W * 0.76, ry - 80], [rx + R * 0.8, ry - 5]], w0: 230, w1: 64, seed: 23 },
+    ];
+    const k = this.s / 3; // design → field
+    for (const a of arms) {
+      let seed = a.seed;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const n = 80, P = [], N = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, u = 1 - t;
+        const bx = u*u*u*a.c[0][0] + 3*u*u*t*a.c[1][0] + 3*u*t*t*a.c[2][0] + t*t*t*a.c[3][0];
+        const by = u*u*u*a.c[0][1] + 3*u*u*t*a.c[1][1] + 3*u*t*t*a.c[2][1] + t*t*t*a.c[3][1];
+        P.push([bx, by]);
+      }
+      for (let i = 0; i <= n; i++) {
+        const p0 = P[Math.max(0, i - 1)], p1 = P[Math.min(n, i + 1)];
+        let dx = p1[0] - p0[0], dy = p1[1] - p0[1]; const l = Math.hypot(dx, dy) || 1;
+        N.push([-dy / l, dx / l]);
+      }
+      const sg = N[n >> 1][1] > 0 ? 1 : -1;
+      for (let f = 0; f < 220; f++) {
+        const o = rnd() * 2 - 1, ph = rnd() * 6.28, fr = 3 + rnd() * 6, am = 0.02 + rnd() * 0.07;
+        const nz = Math.sqrt(Math.max(0, 1 - o * o));
+        const shade = Math.max(0.05, 0.15 + 0.6 * nz + 0.45 * (-o * sg) * nz);
+        g.strokeStyle = 'rgba(255,255,255,' + (0.11 * shade).toFixed(3) + ')';
+        g.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const t = i / n;
+          const off2 = Math.max(-1, Math.min(1, o + am * Math.sin(t * fr * 6.28 + ph)));
+          const wd = a.w0 * (1 - t) + a.w1 * t;
+          const x = (this.ox / this.s + P[i][0] + N[i][0] * off2 * wd) * k;
+          const y = (P[i][1] + N[i][1] * off2 * wd) * k;
+          if (i) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.stroke();
+      }
+    }
+    const d = g.getImageData(0, 0, fw, fh).data;
+    const field = new Float32Array(fw * fh);
+    for (let i = 0; i < field.length; i++) field[i] = 1 - Math.exp(-(d[i * 4] / 255) * 3.2);
+    Object.assign(this, { field, fw, fh });
+    this.mid = (this.orbs[0].x + this.orbs[1].x) / 2;
+  }
+
+  lumSouls(x, y, t) {
+    const fx = Math.round((x - this.px * 14) / 3), fy = Math.round((y - this.py * 10) / 3);
+    let arm = 0;
+    if (fx >= 0 && fx < this.fw && fy >= 0 && fy < this.fh) arm = this.field[fy * this.fw + fx];
+    const dm = Math.abs(x - this.mid);
+    let L = arm * (0.72 + 0.28 * Math.sin(dm * 0.02 + t * 2.4)) * 0.9;
+    const o = this.orbs;
+    for (let i = 0; i < 2; i++) {
+      const b = o[i];
+      const pullX = (i ? -1 : 1) * this.pull * b.r * 0.55;
+      const r = b.r * (1 + 0.035 * Math.sin(t * 1.6 + b.ph));
+      const dx = (x - b.x - pullX - this.px * 6) / r, dy = (y - b.y - this.py * 6 - Math.sin(t * 0.9 + b.ph) * 4) / r;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 1) {
+        const dz = Math.sqrt(1 - d2);
+        const lam = Math.max(0, dx * -0.55 + dy * -0.6 + dz * 0.6) / 0.98;
+        L += 0.12 + 0.88 * Math.pow(lam, 1.3) + Math.pow(1 - dz, 3) * 0.55;
+      } else L += Math.exp(-(Math.sqrt(d2) - 1) * 5) * 0.35;
+    }
+    // bridging filaments: they almost touch; hover closes the gap
+    const x0 = o[0].x + o[0].r, x1 = o[1].x - o[1].r;
+    if (x > x0 && x < x1) {
+      const u = (x - x0) / (x1 - x0);
+      const gap = (1 - this.pull) * 46 + 6 + Math.sin(t * 3) * 4;
+      if (dm > gap) {
+        for (let k = 0; k < 3; k++) {
+          const yl = o[0].y + (o[1].y - o[0].y) * u + Math.sin(u * 9.4 + t * (2.2 + k) + k * 2) * 10 * Math.sin(u * 3.14) + (k - 1) * 7;
+          const q = (y - yl) / 2.6;
+          L += Math.exp(-q * q) * (0.5 + 0.5 * this.pull) * (0.6 + 0.4 * Math.sin(t * 5 + k + u * 20));
+        }
+      }
+    }
+    L += 0.07 + 0.04 * Math.sin(x * 0.011 + y * 0.017 + t * 0.4);
+    return L * Math.max(0.15, Math.min(1, 1.35 - (y / this.h) * 1.1));
+  }
+
+  lumRing(x, y, t) {
+    const sc = Math.min(this.w, this.h) * 0.36;
+    const dx = (x - this.w / 2 - this.px * 20) / sc, dy = (y - this.h / 2 - this.py * 20) / sc;
+    const r = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
+    const rq = (r - 1) / 0.22, cq = r / 0.18;
+    const ring = Math.exp(-rq * rq);
+    const swirl = 0.5 + 0.5 * Math.sin(ang * 9 + r * 14 - t * 1.3 + Math.sin(ang * 3 + t * 0.7) * 1.5);
+    const core = Math.exp(-cq * cq) * (0.8 + 0.2 * Math.sin(t * 2.2));
+    return ring * (0.35 + 0.65 * swirl) + core + 0.07 + 0.04 * Math.sin(x * 0.01 - y * 0.013 + t * 0.5);
+  }
+
+  loadWork() {
+    const src = this.props.field || '/_blob/40cd087330a76e390cdae2fc401c3bd4';
+    if (this.wimg && this.wsrc === src) { this.buildWork(); return; }
+    this.wsrc = src; this.wf = null;
+    const img = new Image();
+    img.onload = () => { if (this.dead || this.wsrc !== src) return; this.wimg = img; this.buildWork(); this.draw(1.5); };
+    img.src = src;
+  }
+
+  buildWork() {
+    const fw = Math.ceil(this.w / 3), fh = Math.ceil(this.h / 3);
+    const off = document.createElement('canvas'); off.width = fw; off.height = fh;
+    const g = off.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, fw, fh);
+    g.drawImage(this.wimg, this.ox / 3, 0, 2880 * this.s / 3, 1720 * this.s / 3);
+    const d = g.getImageData(0, 0, fw, fh).data, wf = new Float32Array(fw * fh);
+    for (let i = 0; i < wf.length; i++) wf[i] = Math.min(1, (d[i * 4] / 255) * 1.05 + 0.04);
+    Object.assign(this, { wf, wfw: fw, wfh: fh });
+    const vx = this.props.vx, vy = this.props.vy;
+    if (vx != null && vy != null) { const v = this.map(vx * 2880, vy * 1720); this.vtx = { x: v[0], y: v[1] }; }
+    else if (!this.props.field) { const v = this.map(1670, 380); this.vtx = { x: v[0], y: v[1] }; }
+    else this.vtx = null;
+  }
+
+  lumWork(x, y, t) {
+    const drift = Math.sin(t * 0.12) * 14;
+    const fx = Math.round((x - this.px * 18 - drift) / 3), fy = Math.round((y - this.py * 12) / 3);
+    let b = 0;
+    if (fx >= 0 && fx < this.wfw && fy >= 0 && fy < this.wfh) b = this.wf[fy * this.wfw + fx];
+    let L = b * (0.84 + 0.16 * Math.sin(x * 0.012 - t * 1.6 + y * 0.004));
+    const scanY = (((t * 0.11) % 1.5) - 0.25) * this.h, q = (y - scanY) / 48;
+    L += Math.exp(-q * q) * (0.35 * b + 0.05);
+    L += 0.06 + 0.03 * Math.sin(x * 0.011 + y * 0.017 + t * 0.4);
+    return L * Math.max(0.2, Math.min(1, 1.3 - (y / this.h) * 0.9));
+  }
+
+  lumFlow(x, y, t) {
+    const s = 0.0042;
+    let f = Math.sin(x * s + t * 0.25) + Math.sin(y * s * 1.4 - t * 0.2 + Math.sin(x * s * 0.7 + t * 0.1) * 1.6) + Math.sin((x - y) * s * 0.8 + t * 0.18);
+    const cx = x - this.w * 0.5 - this.px * 40, cy = y - this.h * 0.5 - this.py * 40;
+    f += Math.sin(Math.sqrt(cx * cx + cy * cy) * 0.012 - t * 0.6) * 0.8;
+    const v = f * 2.2, q = (v - Math.floor(v) - 0.5) / 0.13;
+    return 0.07 + Math.exp(-q * q) * 0.85 * (0.55 + 0.45 * Math.sin(f + t * 0.5));
+  }
+
+  draw(t) {
+    const c = this.canvas; if (!c || !this.w) return;
+    const ctx = c.getContext('2d');
+    this.px += ((this.tx || 0) - this.px) * 0.06;
+    this.py += ((this.ty || 0) - this.py) * 0.06;
+    this.pull += ((this.hover ? 1 : 0) - this.pull) * 0.04;
+    this.lens += ((this.hover ? 1 : 0) - this.lens) * 0.08;
+    const sc = this.scene(), ring = sc === 'ring', flow = sc === 'flow', work = sc === 'work';
+    if (work && !this.wf) return;
+    const lens = this.lens, mx = this.mx, my = this.my;
+    const { w, h, band, step, cols, rows, half } = this;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, ring || flow ? '#0b0b0b' : '#141414'); bg.addColorStop(1, ring || flow ? '#141414' : '#0b0b0b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#eeeeec';
+    for (let b = 0; b < rows; b++) {
+      const yc = b * band + band / 2;
+      for (let i = 0; i < cols; i++) {
+        const x = i * step;
+        let L = ring ? this.lumRing(x, yc, t) : flow ? this.lumFlow(x, yc, t) : work ? this.lumWork(x, yc, t) : this.lumSouls(x, yc, t);
+        if (lens > 0.01) {
+          const dx = x - mx, dy = yc - my;
+          if (dy < 200 && dy > -200) L += lens * 0.5 * Math.exp(-(dx * dx + dy * dy) / 14000);
+        }
+        half[i] = Math.min(1, L) * band * 0.52;
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, yc - half[0]);
+      for (let i = 1; i < cols; i++) ctx.lineTo(i * step, yc - half[i]);
+      for (let i = cols - 1; i >= 0; i--) ctx.lineTo(i * step, yc + half[i]);
+      ctx.closePath(); ctx.fill();
+    }
+    // one red vertex, as in the logo: the almost-touch between the souls, or the ring's core
+    if (!flow) {
+      let vx, vy, vr;
+      if (work && this.vtx) { vx = this.vtx.x + this.px * 18; vy = this.vtx.y + this.py * 12; vr = Math.max(4, h * 0.007) * (1 + 0.3 * Math.sin(t * 2.6)) * (1 + 0.5 * this.pull); }
+      else if (ring) { vx = w / 2 + this.px * 20; vy = h / 2 + this.py * 20; vr = Math.min(w, h) * 0.018 * (1 + 0.25 * Math.sin(t * 2.2)); }
+      else if (this.orbs) { const o = this.orbs; vx = (o[0].x + o[1].x) / 2 + this.px * 6; vy = (o[0].y + o[1].y) / 2 + this.py * 6; vr = o[0].r * (0.1 + 0.08 * this.pull) * (1 + 0.2 * Math.sin(t * 3)); }
+      if (vr) { ctx.fillStyle = '#ED1C24'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
+    }
+  }
+
+  loop() {
+    if (this.dead || this.reduced || this.running) return;
+    this.running = true;
+    const tick = (now) => {
+      if (this.dead || !this.visible) { this.running = false; return; }
+      this.draw((now - this.t0) / 1000);
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  renderVals() {
+    const sc = this.props.scene, ring = sc === 'ring' || sc === 'flow', work = sc === 'work';
+    return {
+      setCanvas: this.setCanvas, setRoot: this.setRoot, onMove: this.onMove, onLeave: this.onLeave,
+      height: this.props.height ?? '560px',
+      src: work ? (this.props.poster || this.props.field || '/_blob/471690fda28e97ef5c499d28067160a9') : ring ? '/_blob/2234afe5500f2c43f54109ba09f46023' : '/_blob/9f9c3e7e4733786dc1ba3cbcb338022d',
+      alt: work && this.props.alt ? this.props.alt : work ? 'Halftone composite of Michael Leng\'s work: PBS Space Time, The Agentic Brokerage, yuánfèn, Untitled (I–VIII), Fubo Sports Network, Azul and a Deshaun Watson title render' : ring ? 'Halftone render of a glowing ring with a bright core' : 'Halftone render of two luminous orbs reaching toward each other',
+    };
+  }
+}
+</script>
+</body>
+</html>
