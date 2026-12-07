@@ -78,6 +78,7 @@ def page(name):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>html{{background:#f3f3f1}}body{{margin:0}}</style>
 <script src="/dc-lite.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div data-dc-root="{name}"><noscript><div style="padding:48px;font-family:system-ui,sans-serif">Jenseits, the studio of Michael Leng. This site needs JavaScript to run.</div></noscript></div>
