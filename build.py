@@ -12,7 +12,7 @@ import os, re, shutil, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DESIGN, OUT = os.path.join(ROOT, 'design'), os.path.join(ROOT, 'public')
 ASSETS = os.path.join(OUT, 'assets')  # media lives here directly; named <asset id>.<ext>
-SITE = os.environ.get('SITE_URL', 'https://jenseits.vercel.app')
+SITE = os.environ.get('SITE_URL', 'https://jenseits-puce.vercel.app')
 
 ROUTES = {'Main': ('index.html', '/'), 'Work': ('work/index.html', '/work'), 'Studio': ('studio.html', '/studio')}
 for f in sorted(os.listdir(DESIGN)):
