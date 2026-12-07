@@ -1,0 +1,3514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Untitled (I–VIII)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; }
+  body { background: #000; overflow: hidden; cursor: grab; font-family: 'IBM Plex Mono', monospace; }
+  body.dragging { cursor: grabbing; }
+  canvas { display: block; }
+
+  #hint {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    color: rgba(255,255,255,0.18);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 10;
+    animation: fadeIn 2s ease 3s forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── ERA HUD (top-left, persistent) ── */
+  #era-hud {
+    position: fixed;
+    top: 28px;
+    left: 28px;
+    z-index: 10;
+    pointer-events: none;
+    color: rgba(255,255,255,0.25);
+    font-weight: 200;
+    transition: color 2s ease;
+  }
+  #era-hud .num {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+  }
+  #era-hud .name {
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ── TITLE CARD (grandiose center reveal) ── */
+  #title-card {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+  #title-card.show { opacity: 1; }
+  #title-card .roman {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 1.2em;
+    color: rgba(255,255,255,0.55);
+    padding-left: 1.2em;
+    margin-bottom: 36px;
+    text-shadow: 0 0 30px rgba(255,255,255,0.3);
+  }
+  #title-card .title {
+    font-size: clamp(28px, 5.5vw, 64px);
+    font-weight: 200;
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    text-shadow: 0 0 50px rgba(255,255,255,0.2);
+  }
+  #title-card .rule {
+    width: 60px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+    margin: 36px 0;
+  }
+  #title-card .sub {
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+  #title-card .takes {
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.7em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-top: 24px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  /* ── FLASH overlay (transition moment) ── */
+  #flash {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    z-index: 18;
+    pointer-events: none;
+    transition: background 0.15s ease;
+  }
+  #flash.active { background: rgba(255,255,255,0.18); }
+
+  /* ── END CARD — What Remains ── */
+  #end-card {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: rgba(0,0,0,0);
+    opacity: 0;
+    transition: opacity 5s ease, background 5s ease;
+  }
+  #end-card.show {
+    opacity: 1;
+    background: rgba(0,0,0,1);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  #end-card.show #remains-mark { opacity: 1; }
+  #end-card.show .rline { opacity: 0.7; }
+  #end-card.show .prompt { opacity: 0.4; }
+  #end-card .prompt {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.6em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="hint">↑ ↓ ← →&nbsp;&nbsp;&nbsp;move the void</div>
+<div id="era-hud">
+  <div class="num">I</div>
+  <div class="name">Stillness</div>
+</div>
+<div id="title-card">
+  <div class="roman">I</div>
+  <div class="title">Stillness</div>
+  <div class="rule"></div>
+  <div class="sub">The void waits</div>
+  <div class="takes"></div>
+</div>
+<div id="flash"></div>
+
+<!-- ── PRELUDE: pure beauty before the void appears ── -->
+<div id="prelude" style="position:fixed;inset:0;z-index:15;pointer-events:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:200;font-size:clamp(14px,2vw,20px);letter-spacing:0.7em;color:rgba(255,255,255,0);text-transform:uppercase;text-align:center;text-indent:0.7em">
+  <div id="prelude-text"></div>
+</div>
+<div id="prelude-hint" style="position:fixed;bottom:28px;right:32px;z-index:14;pointer-events:none;font-family:'IBM Plex Mono',monospace;font-weight:300;font-size:9px;letter-spacing:0.4em;color:rgba(255,255,255,0);text-transform:uppercase;opacity:0;transition:opacity 2s ease 3s">tap or press any key to begin</div>
+<style>
+  #prelude.go #prelude-hint { opacity: 0.55; animation: hintPulse 3s ease-in-out infinite }
+  @keyframes hintPulse { 0%, 100% { opacity: 0.35 } 50% { opacity: 0.65 } }
+</style>
+
+<!-- ── EPHEMERAL ACKNOWLEDGMENT — small text in lower-third area for personalization events ── -->
+<div id="ack" style="position:fixed;left:50%;bottom:14%;transform:translateX(-50%);z-index:16;pointer-events:none;font-family:'IBM Plex Mono',monospace;font-weight:300;font-style:italic;font-size:11px;letter-spacing:0.35em;color:rgba(255,255,255,0);text-transform:lowercase;text-align:center;transition:color 1.8s ease,filter 1.8s ease;filter:blur(2px);max-width:80%"></div>
+
+<!-- ── TIMELINE — table of contents and navigation ── -->
+<div id="timeline" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:17;pointer-events:none;display:flex;gap:2px;font-family:'IBM Plex Mono',monospace;opacity:0;transition:opacity 2s ease 4s;max-width:96vw;padding:8px 12px;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-radius:2px">
+</div>
+<style>
+  #timeline { pointer-events: none !important; }
+  #timeline.show { opacity: 1; pointer-events: auto !important; }
+  .tl-seg {
+    position: relative;
+    width: clamp(76px, 9vw, 120px);
+    height: 32px;
+    padding: 6px 8px 0;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0);
+    cursor: pointer;
+    transition: background 0.4s ease, border-color 0.4s ease;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .tl-seg:hover {
+    background: rgba(255,255,255,0.08);
+    border-top-color: rgba(255,255,255,0.55);
+  }
+  .tl-seg:hover .tl-num,
+  .tl-seg:hover .tl-name {
+    color: rgba(255,255,255,0.95);
+  }
+  .tl-seg.active {
+    border-top-color: rgba(255,255,255,1);
+    background: rgba(255,255,255,0.06);
+  }
+  .tl-seg.active .tl-num,
+  .tl-seg.active .tl-name {
+    color: rgba(255,255,255,1);
+  }
+  .tl-seg.visited .tl-num,
+  .tl-seg.visited .tl-name {
+    color: rgba(255,255,255,0.7);
+  }
+  .tl-num {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    transition: color 0.4s ease;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+  .tl-name {
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-top: 3px;
+    transition: color 0.4s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+  .tl-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 12px rgba(255,255,255,0.7), 0 0 4px rgba(255,255,255,1);
+    transition: width 0.3s ease;
+  }
+  @media (max-width: 600px) {
+    #timeline { gap: 1px; padding: 6px 8px; bottom: 12px; }
+    .tl-seg { width: clamp(38px, 10.5vw, 58px); height: 28px; padding: 5px 4px 0; }
+    .tl-num { font-size: 8px; letter-spacing: 0.18em; }
+    .tl-name { display: none; }
+  }
+</style>
+
+<!-- ── MOBILE JOYSTICK — touch devices only ── -->
+<div id="joystick" style="display:none;position:fixed;bottom:32px;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);z-index:25;pointer-events:auto;touch-action:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity 1.5s ease">
+  <div id="joystick-knob" style="position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);transform:translate(-50%,-50%);transition:background 0.2s ease;pointer-events:none;box-shadow:0 0 16px rgba(255,255,255,0.08) inset"></div>
+</div>
+<style>
+  #joystick.show { opacity: 0.6; }
+  #joystick.active #joystick-knob { background: rgba(255,255,255,0.25); }
+</style>
+<div id="end-card">
+  <!-- ── FIGURE WITH CHEST-VOID ──
+       Abstract presence: a soft humanoid form rendered as feathered radial gradients.
+       Then a small event horizon appears at chest position — same visual language
+       as the void from the rest of the piece. ── -->
+  <div id="remains-figure" style="position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:180px;height:380px;opacity:0;transition:opacity 5s ease 9s;pointer-events:none">
+    <svg viewBox="0 0 180 380" width="180" height="380" preserveAspectRatio="xMidYMid meet" style="display:block;overflow:visible">
+      <defs>
+        <radialGradient id="figGradHead" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(18,16,22,1)"/>
+          <stop offset="55%" stop-color="rgba(12,10,16,0.85)"/>
+          <stop offset="100%" stop-color="rgba(8,7,12,0)"/>
+        </radialGradient>
+        <radialGradient id="figGradTorso" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="rgba(20,18,24,0.95)"/>
+          <stop offset="60%" stop-color="rgba(14,12,18,0.75)"/>
+          <stop offset="100%" stop-color="rgba(8,7,12,0)"/>
+        </radialGradient>
+        <radialGradient id="figGradLegs" cx="50%" cy="30%" r="55%">
+          <stop offset="0%" stop-color="rgba(18,16,22,0.85)"/>
+          <stop offset="65%" stop-color="rgba(12,10,16,0.5)"/>
+          <stop offset="100%" stop-color="rgba(8,7,12,0)"/>
+        </radialGradient>
+        <filter id="figBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+      </defs>
+      <g filter="url(#figBlur)">
+        <!-- Head -->
+        <ellipse cx="90" cy="42" rx="26" ry="32" fill="url(#figGradHead)"/>
+        <!-- Neck/upper torso transition -->
+        <ellipse cx="90" cy="98" rx="34" ry="22" fill="url(#figGradTorso)"/>
+        <!-- Torso / shoulders -->
+        <ellipse cx="90" cy="150" rx="56" ry="55" fill="url(#figGradTorso)"/>
+        <!-- Midsection -->
+        <ellipse cx="90" cy="208" rx="48" ry="42" fill="url(#figGradTorso)"/>
+        <!-- Hips / upper legs -->
+        <ellipse cx="90" cy="270" rx="42" ry="42" fill="url(#figGradLegs)"/>
+        <!-- Lower legs (fading) -->
+        <ellipse cx="90" cy="335" rx="34" ry="38" fill="url(#figGradLegs)"/>
+      </g>
+    </svg>
+    <!-- ── CHEST VOID — small event horizon at chest position ── -->
+    <div id="chest-void" style="position:absolute;top:140px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#000;border:1px solid rgba(255,250,240,0.55);box-shadow:0 0 24px 4px rgba(255,240,220,0.18),0 0 8px 1px rgba(255,250,240,0.45),inset 0 0 4px rgba(0,0,0,1);opacity:0;transition:opacity 4s ease 11s;animation:chestPulse 4s ease-in-out 12s infinite"></div>
+  </div>
+  <div id="remains-text" style="position:absolute;top:32%;left:50%;transform:translateX(-50%);text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:200;color:rgba(255,255,255,0.7);letter-spacing:0.5em;text-transform:uppercase">
+    <div class="rline" style="font-size:14px;opacity:0;transition:opacity 3s ease 1s">No color.</div>
+    <div class="rline" style="font-size:14px;opacity:0;transition:opacity 3s ease 3s;margin-top:14px">No light.</div>
+    <div class="rline" style="font-size:14px;opacity:0;transition:opacity 3s ease 5s;margin-top:14px">Only memory.</div>
+    <div class="rline" style="font-size:14px;opacity:0;transition:opacity 3s ease 7s;margin-top:14px">Only you.</div>
+    <div id="personal-remains" class="rline" style="font-size:10px;letter-spacing:0.4em;font-style:italic;font-weight:300;text-transform:lowercase;opacity:0;transition:opacity 3s ease 14s;margin-top:36px;color:rgba(255,255,255,0.45)"></div>
+  </div>
+  <div class="prompt" style="position:absolute;bottom:3%;left:50%;transform:translateX(-50%);opacity:0;transition:opacity 3s ease 18s">begin again</div>
+</div>
+<style>
+  #end-card.show #remains-figure { opacity: 0.85; }
+  #end-card.show #chest-void { opacity: 1; }
+  @keyframes chestPulse {
+    0%, 100% { box-shadow: 0 0 24px 4px rgba(255,240,220,0.18), 0 0 8px 1px rgba(255,250,240,0.45), inset 0 0 4px rgba(0,0,0,1); }
+    50% { box-shadow: 0 0 32px 6px rgba(255,240,220,0.28), 0 0 12px 2px rgba(255,250,240,0.6), inset 0 0 4px rgba(0,0,0,1); }
+  }
+</style>
+<div id="audio-prompt" style="position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'IBM Plex Mono',monospace">
+  <div style="text-align:center">
+    <div style="font-size:10px;font-weight:300;letter-spacing:0.6em;color:rgba(255,255,255,0.5);text-transform:uppercase;animation:pulse 3s ease-in-out infinite">Begin</div>
+    <div style="font-size:8px;font-weight:300;letter-spacing:0.4em;color:rgba(255,255,255,0.25);text-transform:uppercase;margin-top:30px">Sound recommended</div>
+  </div>
+</div>
+<style>@keyframes pulse{0%,100%{opacity:0.6}50%{opacity:1}}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ── PRODUCTION GUARDRAILS ──
+  // Hard-fail with a graceful message if WebGL/THREE is unavailable.
+  if (!window.THREE) {
+    document.body.innerHTML = '<div style="color:rgba(255,255,255,0.55);background:#000;font-family:\'IBM Plex Mono\',monospace;padding:60px;font-size:11px;letter-spacing:0.3em;text-align:center;height:100vh;display:flex;align-items:center;justify-content:center;text-transform:uppercase">WebGL failed to load.<br><br>this piece requires a modern browser with WebGL enabled.</div>';
+    return;
+  }
+  if (!window.Tone) {
+    console.warn('Tone.js unavailable — continuing without sound.');
+  }
+  // Reduced-motion accessibility: smaller particle budget for users who opt out of motion
+  var REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Tab-visibility pause: don't burn cycles or play audio while user is on another tab
+  var paused = false;
+  document.addEventListener('visibilitychange', function () {
+    paused = document.hidden;
+    // Mute audio while paused, restore on return
+    try {
+      if (window.Tone && Tone.getDestination) {
+        Tone.getDestination().mute = paused;
+      }
+    } catch (e) {}
+  });
+  // Expose pause flag for animate loop
+  window.__paused = function () { return paused; };
+
+  // ── AUDIO GATE — require user click to start (browser policy) ──
+  var audioPromptEl = document.getElementById('audio-prompt');
+  var sceneStarted = false;
+  function startScene() {
+    if (sceneStarted) return;
+    sceneStarted = true;
+    audioPromptEl.style.transition = 'opacity 1.5s ease';
+    audioPromptEl.style.opacity = '0';
+    setTimeout(function () { audioPromptEl.style.display = 'none'; }, 1600);
+    // Reveal prelude hint after a beat
+    setTimeout(function () {
+      var preludeEl = document.getElementById('prelude');
+      if (preludeEl) preludeEl.classList.add('go');
+    }, 2500);
+    initAudio();
+    initScene();
+  }
+  audioPromptEl.addEventListener('click', startScene);
+  audioPromptEl.addEventListener('touchstart', function (e) { e.preventDefault(); startScene(); });
+
+  // ══════════════════════════════════════════════════════
+  // PERSONALIZATION ENGINE (IIFE scope so audio can read it)
+  // Silently builds a profile of the player. Four channels:
+  // movement, color, melody, orbital memory.
+  // ══════════════════════════════════════════════════════
+
+  // ── Orb state — IIFE scope (referenced by audio/chime in same scope) ──
+  // THREE.Vector3 is available at IIFE load time since THREE is already loaded.
+  var orb = {
+    pos: new THREE.Vector3(0, 0, 0),
+    vel: new THREE.Vector3(0, 0, 0),
+    absorbed: 0,
+    currentHorizon: 0.08  // EVENT_HORIZON value, hardcoded so we don't depend on initScene scope
+  };
+
+  var personalization = {
+    movementBins: new Float32Array(8),
+    movementSampleCount: 0,
+    avgSpeed: 0,
+    pauseFrames: 0,
+    activeFrames: 0,
+    lastMovementSample: 0,
+    dominantOctant: -1,
+
+    colorBins: new Float32Array(12),
+    colorSampleCount: 0,
+    dominantHueBin: -1,
+    dominantHue: -1,
+    targetHueLocked: false,
+
+    notesPlayed: [],
+    melody: [],
+    lastNoteTime: 0,
+    melodyReplayIdx: 0,
+    melodyReplayNext: 0,
+    melodyTaken: false,           // pass 3: era IV silences your melody
+
+    memoryPoints: [],
+    memoryMaxCount: 24,
+    lastMemorySample: 0,
+    memoryTaken: false            // pass 3: era V drops all memory points
+  };
+
+  // ══════════════════════════════════════════════════════
+  // PERSISTENCE — the piece remembers across sessions
+  // ══════════════════════════════════════════════════════
+  var STORAGE_KEY = 'untitled_i_viii_v1';
+  var previousRun = null;
+  try {
+    var stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      previousRun = JSON.parse(stored);
+    }
+  } catch (e) {
+    previousRun = null;
+  }
+  function savePersonalization() {
+    try {
+      var payload = {
+        version: 1,
+        timestamp: Date.now(),
+        runCount: (previousRun && previousRun.runCount ? previousRun.runCount : 0) + 1,
+        dominantHue: personalization.dominantHue,
+        dominantOctant: personalization.dominantOctant,
+        melody: personalization.melody.map(function (m) { return m.note; }),
+        memoryPointCount: personalization.memoryPoints.length,
+        targetHueLocked: personalization.targetHueLocked
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function velocityOctant(vx, vy) {
+    var ang = Math.atan2(vy, vx);
+    if (ang < 0) ang += Math.PI * 2;
+    return Math.floor(ang / (Math.PI / 4)) % 8;
+  }
+
+  // ══════════════════════════════════════════════════════
+  // AUDIO SYSTEM
+  // ══════════════════════════════════════════════════════
+  var audioReady = false;
+  var audio = {
+    master: null,
+    drone: null,       // 36Hz sub
+    droneOct: null,    // 72Hz octave
+    pad: null,         // Era II breath pad
+    shimmer: null,     // Era III high shimmer
+    rumble: null,      // Era IV rumble
+    staticGain: null,  // Era V degraded radio
+    choral: null,      // Era VI choral
+    apothTone: null,   // Era VII final tone
+    layers: {}
+  };
+
+  function initAudio() {
+    if (!window.Tone) return;
+    Tone.start().then(function () {
+      audio.master = new Tone.Gain(0.0).toDestination();
+      var hall = new Tone.Reverb({ decay: 18, wet: 0.65, preDelay: 0.04 }).connect(audio.master);
+
+      // ── Sub drone (always on, modulates with era) ──
+      audio.drone = new Tone.Oscillator({ frequency: 36, type: 'sine', volume: -10 }).connect(audio.master).start();
+      audio.droneOct = new Tone.Oscillator({ frequency: 72, type: 'sine', volume: -22 }).connect(audio.master).start();
+      audio.droneDetune = new Tone.Oscillator({ frequency: 36.4, type: 'sine', volume: -18 }).connect(audio.master).start();
+
+      // ── Era II: breath pad ──
+      var padFilt = new Tone.Filter({ frequency: 800, type: 'lowpass', Q: 1.5 }).connect(hall);
+      audio.pad = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'sine' },
+        envelope: { attack: 6, decay: 4, sustain: 0.7, release: 8 },
+        volume: -22
+      }).connect(padFilt);
+      audio.layers.pad = new Tone.Gain(0).connect(padFilt);
+
+      // ── Era III: shimmer (detunes over time) ──
+      audio.shimmer = new Tone.Oscillator({ frequency: 880, type: 'sine', volume: -28 }).connect(hall);
+      audio.shimmerDetune = new Tone.Oscillator({ frequency: 882, type: 'sine', volume: -30 }).connect(hall);
+      audio.shimmerGain = new Tone.Gain(0).connect(hall);
+      audio.shimmer.connect(audio.shimmerGain);
+      audio.shimmerDetune.connect(audio.shimmerGain);
+      audio.shimmer.start();
+      audio.shimmerDetune.start();
+
+      // ── Era IV: rumble (sub-bass) ──
+      audio.rumble = new Tone.Oscillator({ frequency: 24, type: 'sawtooth', volume: -16 });
+      var rumbleFilt = new Tone.Filter({ frequency: 80, type: 'lowpass', Q: 2 });
+      audio.rumbleGain = new Tone.Gain(0).connect(audio.master);
+      audio.rumble.connect(rumbleFilt).connect(audio.rumbleGain);
+      audio.rumble.start();
+
+      // ── Era V: degraded radio static ──
+      var noise = new Tone.Noise('pink').start();
+      var noiseFilt = new Tone.AutoFilter({ frequency: 0.3, min: 200, max: 2000 }).start();
+      audio.staticGain = new Tone.Gain(0).connect(audio.master);
+      noise.connect(noiseFilt).connect(audio.staticGain);
+
+      // ── Era VI: choral ──
+      audio.choral = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'sawtooth' },
+        envelope: { attack: 4, decay: 6, sustain: 0.5, release: 10 },
+        volume: -22
+      });
+      var choralFilt = new Tone.Filter({ frequency: 1200, type: 'lowpass', Q: 1 }).connect(hall);
+      audio.choral.connect(choralFilt);
+      audio.choralGain = new Tone.Gain(0).connect(choralFilt);
+
+      // ── Era VII: apotheosis tone ──
+      audio.apothTone = new Tone.Oscillator({ frequency: 110, type: 'sine', volume: -8 });
+      audio.apothGain = new Tone.Gain(0).connect(audio.master);
+      audio.apothTone.connect(audio.apothGain);
+      audio.apothTone.start();
+
+      // ── CHIME — soft bell, plays one note when player moves ──
+      // The notes you trigger form "your melody" over time
+      audio.chime = new Tone.Synth({
+        oscillator: { type: 'sine' },
+        envelope: { attack: 0.005, decay: 1.2, sustain: 0, release: 1.5 },
+        volume: -16
+      }).connect(hall);
+      // Subtle high octave layer
+      audio.chimeHi = new Tone.Synth({
+        oscillator: { type: 'sine' },
+        envelope: { attack: 0.005, decay: 0.8, sustain: 0, release: 1 },
+        volume: -22
+      }).connect(hall);
+
+      // Fade master in
+      audio.master.gain.rampTo(0.5, 4);
+      audioReady = true;
+    });
+  }
+
+  // 7-note scale in C minor pentatonic + extensions — one note per octant
+  var SCALE_NOTES = ['C4', 'Eb4', 'F4', 'G4', 'Bb4', 'C5', 'Eb5', 'G5'];
+
+  function triggerChimeForMovement(t) {
+    if (!audioReady || !audio.chime) return;
+    if (t - personalization.lastNoteTime < 1.5) return; // rate limit
+    var speed = orb.vel.length();
+    if (speed < 0.02) return;
+    // Only chime occasionally — feels organic, not constant
+    if (Math.random() > 0.35) return;
+    personalization.lastNoteTime = t;
+    var oct = velocityOctant(orb.vel.x, orb.vel.y);
+    var note = SCALE_NOTES[oct];
+    var vel = Math.min(0.4, 0.18 + speed * 5);
+    audio.chime.triggerAttackRelease(note, '4n', undefined, vel);
+    // Capture into melody — but only the first 5 unique-ish notes form "your melody"
+    personalization.notesPlayed.push({ note: note, t: t });
+    if (personalization.melody.length < 5) {
+      // Avoid immediate repeats
+      var last = personalization.melody[personalization.melody.length - 1];
+      if (!last || last.note !== note) {
+        personalization.melody.push({ note: note, oct: oct });
+      }
+    }
+  }
+
+  function replayMelody(t, eraIdx) {
+    // Once melody is full (5 notes), play it back ambiently — by Era II it should
+    // feel like part of the audio bed, not a rare event. When it stops in Era IV,
+    // the silence is structural.
+    if (!audioReady || personalization.melody.length < 5) return;
+    if (prelude.active) return;
+    if (t < personalization.melodyReplayNext) return;
+    if (personalization.melodyTaken) return;
+
+    // Volume scales with era: louder and more present early, slightly dimmer as drain begins
+    eraIdx = (typeof eraIdx === 'number') ? eraIdx : 1;
+    var volScale = 1.0;
+    if (eraIdx >= 3) volScale = 0.6; // melody dims as it's about to be taken
+
+    // Schedule full 5-note phrase
+    for (var n = 0; n < 5; n++) {
+      var noteData = personalization.melody[n];
+      var note = noteData.note;
+      var when = Tone.now() + 0.2 + n * 0.6;
+      try {
+        audio.chime.triggerAttackRelease(note, '8n', when, 0.22 * volScale);
+        audio.chimeHi.triggerAttackRelease(note, '16n', when, 0.10 * volScale);
+      } catch (e) {}
+    }
+
+    // Replay frequency: tight early so it lives in the bed, then sparser as drain approaches.
+    // Era I/II: every 7-11s (almost always present)
+    // Era III: every 11-16s
+    // Era IV+ (after taking): never (handled by melodyTaken flag)
+    var nextDelay;
+    if (eraIdx <= 1) nextDelay = 7 + Math.random() * 4;
+    else if (eraIdx === 2) nextDelay = 9 + Math.random() * 4;
+    else nextDelay = 11 + Math.random() * 5;
+    personalization.melodyReplayNext = t + nextDelay;
+  }
+
+  function setAudioForEra(eraIdx, eraTime, t) {
+    if (!audioReady) return;
+
+    // ── PRELUDE: pure gentle pad, long-release chords in Cm ──
+    if (prelude.active) {
+      audio.layers.pad.gain.rampTo(0.55, 3);
+      if (Math.floor(t * 0.08) !== audio._lastPadNote) {
+        audio._lastPadNote = Math.floor(t * 0.08);
+        var preludeChords = [
+          ['C3', 'G3', 'Eb4', 'Bb4'],
+          ['Ab2', 'Eb3', 'C4', 'G4'],
+          ['F2', 'C3', 'Ab3', 'F4'],
+          ['G2', 'D3', 'Bb3', 'F4']
+        ];
+        var chord = preludeChords[Math.floor(Math.random() * preludeChords.length)];
+        audio.pad.triggerAttackRelease(chord, '8n', undefined, 0.35);
+      }
+      // Suppress all other era layers during prelude
+      audio.shimmerGain.gain.rampTo(0, 3);
+      audio.rumbleGain.gain.rampTo(0, 3);
+      audio.staticGain.gain.rampTo(0, 3);
+      audio.choralGain.gain.rampTo(0, 3);
+      audio.apothGain.gain.rampTo(0, 3);
+      return;
+    }
+
+    // Pad fades in era II+
+    var padTarget = eraIdx >= 1 ? 0.4 : 0;
+    audio.layers.pad.gain.rampTo(padTarget, 2);
+    if (eraIdx === 1 && Math.floor(t * 0.5) !== audio._lastPadNote) {
+      audio._lastPadNote = Math.floor(t * 0.5);
+      if (Math.random() < 0.3) audio.pad.triggerAttackRelease(['C3', 'G3', 'Eb4'], '4n', undefined, 0.4);
+    }
+
+    // Shimmer in era III+
+    var shimTarget = eraIdx >= 2 ? 0.18 : 0;
+    audio.shimmerGain.gain.rampTo(shimTarget, 2);
+    // Detune drifts with eraIdx
+    if (audio.shimmerDetune && eraIdx >= 2) {
+      audio.shimmerDetune.frequency.value = 882 + Math.sin(t * 0.2) * (eraIdx - 1) * 4;
+    }
+
+    // Rumble in era IV+
+    var rumbleTarget = eraIdx >= 3 ? 0.25 : 0;
+    audio.rumbleGain.gain.rampTo(rumbleTarget, 2);
+
+    // Static in era V+
+    var staticTarget = eraIdx >= 4 ? 0.15 : 0;
+    if (eraIdx >= 5) staticTarget = 0.22;
+    audio.staticGain.gain.rampTo(staticTarget, 2);
+
+    // Choral in era VI
+    var choralTarget = eraIdx >= 5 ? 0.5 : 0;
+    audio.choralGain.gain.rampTo(choralTarget, 3);
+    if (eraIdx === 5 && Math.floor(t * 0.2) !== audio._lastChoral) {
+      audio._lastChoral = Math.floor(t * 0.2);
+      if (Math.random() < 0.4) audio.choral.triggerAttackRelease(['C3', 'Eb3', 'G3', 'Bb3'], '2n', undefined, 0.3);
+    }
+
+    // Apotheosis tone — ramps up in era VII
+    if (eraIdx >= 6) {
+      var apothPhase = Math.min(1, eraTime / 8);
+      audio.apothGain.gain.rampTo(0.6 * apothPhase, 1);
+      // Everything else fades
+      audio.layers.pad.gain.rampTo(0, 4);
+      audio.shimmerGain.gain.rampTo(0, 4);
+      audio.rumbleGain.gain.rampTo(0, 4);
+      audio.staticGain.gain.rampTo(0, 4);
+      audio.choralGain.gain.rampTo(0, 4);
+      // After whiteout, fade master toward silence
+      if (eraTime > 12) {
+        audio.master.gain.rampTo(0.1, 4);
+      }
+    }
+
+    // Drone modulation — sub stays, octaves wobble per era
+    if (audio.droneOct && eraIdx >= 2) {
+      audio.droneOct.frequency.value = 72 + Math.sin(t * 0.07) * 0.3 * eraIdx;
+    }
+  }
+
+  function audioFlash() {
+    if (!audioReady) return;
+    // Brief sub thump at transition
+    var thump = new Tone.Oscillator({ frequency: 50, type: 'sine', volume: -2 }).connect(audio.master);
+    thump.start();
+    thump.frequency.rampTo(20, 0.4);
+    setTimeout(function () { thump.stop(); thump.disconnect(); }, 600);
+  }
+
+  function audioWhiteout() {
+    if (!audioReady) return;
+    // Sudden cut + impact
+    audio.master.gain.rampTo(0, 0.1);
+    setTimeout(function () { audio.master.gain.rampTo(0.5, 2); }, 200);
+    var impact = new Tone.NoiseSynth({
+      noise: { type: 'white' },
+      envelope: { attack: 0.001, decay: 1.2, sustain: 0, release: 0.5 },
+      volume: -4
+    }).toDestination();
+    setTimeout(function () { impact.triggerAttack(); }, 150);
+  }
+
+  // ══════════════════════════════════════════════════════
+  // SCENE INIT (deferred until audio gate clicked)
+  // ══════════════════════════════════════════════════════
+  function initScene() {
+
+  // ── DEVICE PROFILING — adapt counts and post tier on mobile/lower-end ──
+  var IS_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  var SCREEN_MIN = Math.min(window.innerWidth, window.innerHeight);
+  var IS_SMALL = SCREEN_MIN < 700;
+  var IS_TINY = SCREEN_MIN < 480;
+  var LOW_POWER = IS_TOUCH || IS_SMALL;
+  var POST_TIER = LOW_POWER ? 'mid' : 'high';
+  if (IS_TINY) POST_TIER = 'low';
+
+  var PARTICLE_COUNT = LOW_POWER ? (IS_TINY ? 9000 : 16000) : 28000;
+  if (REDUCED_MOTION) PARTICLE_COUNT = Math.min(PARTICLE_COUNT, 9000);
+  var NUM_ARMS = 4;
+  var SPIRAL_TIGHTNESS = 1.4;
+  var EVENT_HORIZON = 0.08;
+
+  var renderer = new THREE.WebGLRenderer({ antialias: false });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000);
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(
+    55, window.innerWidth / window.innerHeight, 0.1, 100
+  );
+
+  // ── Orbit Camera ────────────────────────────────────
+  var orbit = {
+    theta: 0.3, phi: 1.2, dist: 5.0,
+    tTheta: 0.3, tPhi: 1.2, tDist: 5.0,
+    autoSpeed: 0.015,
+    dragging: false, lastX: 0, lastY: 0, pinchDist: 0,
+    glitchOffsetX: 0, glitchOffsetY: 0,
+    autoDir: 1
+  };
+
+  // ── VOID DRAG — drag the black hole directly to move it ──
+  // Touch/click within the orb's screen radius activates this mode.
+  // Pointer movement → thrust applied in camera-relative direction.
+  var voidDrag = {
+    active: false,
+    lastX: 0, lastY: 0,
+    deltaX: 0, deltaY: 0,
+    lastMoveTime: 0,
+    hitRadius: 100  // screen-space pixels of grab zone (generous for thumbs)
+  };
+
+  // Project the orb's world position to screen pixel coords
+  var _projVec = new THREE.Vector3();
+  function getOrbScreenPos() {
+    _projVec.copy(orb.pos);
+    _projVec.project(camera);
+    return {
+      x: (_projVec.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-_projVec.y * 0.5 + 0.5) * window.innerHeight,
+      behind: _projVec.z > 1
+    };
+  }
+
+  function pointInVoid(px, py) {
+    if (prelude.active) return false;
+    var p = getOrbScreenPos();
+    if (p.behind) return false;
+    var dx = px - p.x, dy = py - p.y;
+    // Scale hit radius with orb's current size (visual grow → bigger grab zone)
+    var sizeRatio = orb.currentHorizon / 0.08;
+    var r = voidDrag.hitRadius * Math.min(2.2, Math.sqrt(sizeRatio));
+    return (dx * dx + dy * dy) <= r * r;
+  }
+
+  var cameraTarget = new THREE.Vector3();
+
+  function updateCamera(t) {
+    orbit.tPhi = Math.max(0.15, Math.min(Math.PI - 0.15, orbit.tPhi));
+    orbit.tDist = Math.max(1.5, Math.min(12, orbit.tDist));
+    orbit.theta += (orbit.tTheta - orbit.theta) * 0.06;
+    orbit.phi += (orbit.tPhi - orbit.phi) * 0.06;
+    orbit.dist += (orbit.tDist - orbit.dist) * 0.06;
+
+    // Auto-rotation — direction can reverse in era III+
+    if (!orbit.dragging) orbit.tTheta += orbit.autoSpeed * orbit.autoDir * 0.016;
+
+    // Determine what to orbit around: origin → orb position (era IV+)
+    var orbitCenter = new THREE.Vector3(0, 0, 0);
+    if (typeof orb !== 'undefined' && era && era.current >= 3) {
+      var lookMix = Math.min(1, (t - era.enterTime) / 4);
+      if (era.current >= 4) lookMix = 1;
+      orbitCenter.copy(orb.pos).multiplyScalar(lookMix);
+    }
+
+    var sp = Math.sin(orbit.phi);
+    camera.position.set(
+      orbitCenter.x + orbit.dist * sp * Math.sin(orbit.theta) + orbit.glitchOffsetX,
+      orbitCenter.y + orbit.dist * Math.cos(orbit.phi) + orbit.glitchOffsetY,
+      orbitCenter.z + orbit.dist * sp * Math.cos(orbit.theta)
+    );
+    camera.lookAt(orbitCenter);
+  }
+
+  renderer.domElement.addEventListener('mousedown', function (e) {
+    maybeSkipPrelude();
+    // Void drag takes priority
+    if (pointInVoid(e.clientX, e.clientY)) {
+      voidDrag.active = true;
+      voidDrag.lastX = e.clientX; voidDrag.lastY = e.clientY;
+      voidDrag.deltaX = 0; voidDrag.deltaY = 0;
+      document.body.classList.add('dragging');
+      return;
+    }
+    orbit.dragging = true; orbit.lastX = e.clientX; orbit.lastY = e.clientY;
+    document.body.classList.add('dragging');
+  });
+  window.addEventListener('mouseup', function () {
+    orbit.dragging = false; document.body.classList.remove('dragging');
+  });
+  window.addEventListener('mousemove', function (e) {
+    // Void drag takes priority over camera drag
+    if (voidDrag.active) {
+      var dx = e.clientX - voidDrag.lastX;
+      var dy = e.clientY - voidDrag.lastY;
+      voidDrag.deltaX = dx;
+      voidDrag.deltaY = dy;
+      voidDrag.lastX = e.clientX; voidDrag.lastY = e.clientY;
+      voidDrag.lastMoveTime = clock.elapsedTime;
+      return;
+    }
+    if (!orbit.dragging) return;
+    orbit.tTheta -= (e.clientX - orbit.lastX) * 0.005;
+    orbit.tPhi += (e.clientY - orbit.lastY) * 0.005;
+    orbit.lastX = e.clientX; orbit.lastY = e.clientY;
+  });
+  window.addEventListener('mouseup', function () {
+    voidDrag.active = false;
+  });
+  window.addEventListener('wheel', function (e) {
+    orbit.tDist += e.deltaY * 0.003;
+  }, { passive: true });
+  renderer.domElement.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    maybeSkipPrelude();
+    // Ignore if touch starts inside the joystick — that's a control input
+    if (IS_TOUCH && e.touches.length > 0 && pointInJoystick(e.touches[0].clientX, e.touches[0].clientY)) {
+      return;
+    }
+    // Void drag takes priority
+    if (e.touches.length === 1 && pointInVoid(e.touches[0].clientX, e.touches[0].clientY)) {
+      voidDrag.active = true;
+      voidDrag.lastX = e.touches[0].clientX; voidDrag.lastY = e.touches[0].clientY;
+      voidDrag.deltaX = 0; voidDrag.deltaY = 0;
+      return;
+    }
+    if (e.touches.length === 1) {
+      orbit.dragging = true;
+      orbit.lastX = e.touches[0].clientX; orbit.lastY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX;
+      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      orbit.pinchDist = Math.sqrt(dx * dx + dy * dy);
+    }
+  }, { passive: false });
+  window.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    // Void drag takes priority
+    if (voidDrag.active && e.touches.length === 1) {
+      var tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+      voidDrag.deltaX = tx - voidDrag.lastX;
+      voidDrag.deltaY = ty - voidDrag.lastY;
+      voidDrag.lastX = tx; voidDrag.lastY = ty;
+      voidDrag.lastMoveTime = clock.elapsedTime;
+      return;
+    }
+    if (e.touches.length === 1 && orbit.dragging) {
+      orbit.tTheta -= (e.touches[0].clientX - orbit.lastX) * 0.005;
+      orbit.tPhi += (e.touches[0].clientY - orbit.lastY) * 0.005;
+      orbit.lastX = e.touches[0].clientX; orbit.lastY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      var dx = e.touches[0].clientX - e.touches[1].clientX;
+      var dy = e.touches[0].clientY - e.touches[1].clientY;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      orbit.tDist -= (d - orbit.pinchDist) * 0.01;
+      orbit.pinchDist = d;
+    }
+  }, { passive: false });
+  window.addEventListener('touchend', function () { orbit.dragging = false; voidDrag.active = false; });
+
+  // ══════════════════════════════════════════════════════
+  // PRELUDE STATE
+  // The universe exists in pure beauty for 90 seconds before
+  // the void appears. The player falls in love with the place.
+  // ══════════════════════════════════════════════════════
+  var prelude = {
+    active: true,
+    duration: 45, // 45s — long enough to land, short enough to keep users
+    skipped: false,
+    endedAt: undefined,
+    textEl: document.getElementById('prelude-text'),
+    overlayEl: document.getElementById('prelude'),
+    hintEl: document.getElementById('prelude-hint'),
+    lines: [
+      { at: 6,  text: 'Watch.' },
+      { at: 18, text: 'This place exists.' },
+      { at: 32, text: 'It is yours.' }
+    ],
+    currentLineIdx: -1,
+    lineShowingUntil: 0
+  };
+
+  function showPreludeLine(idx, t) {
+    var line = prelude.lines[idx];
+    prelude.textEl.textContent = line.text;
+    prelude.overlayEl.style.transition = 'color 3s ease';
+    prelude.overlayEl.style.color = 'rgba(255,255,255,0.55)';
+    prelude.lineShowingUntil = t + 7;
+  }
+  function hidePreludeText() {
+    prelude.overlayEl.style.color = 'rgba(255,255,255,0)';
+  }
+
+  function updatePrelude(t) {
+    if (!prelude.active) return;
+    // Show lines at scheduled times
+    for (var pi = 0; pi < prelude.lines.length; pi++) {
+      if (prelude.currentLineIdx < pi && t >= prelude.lines[pi].at) {
+        prelude.currentLineIdx = pi;
+        showPreludeLine(pi, t);
+      }
+    }
+    if (t >= prelude.lineShowingUntil && prelude.overlayEl.style.color !== 'rgba(255, 255, 255, 0)') {
+      hidePreludeText();
+    }
+    if (t >= prelude.duration) {
+      endPrelude(t);
+    }
+  }
+
+  function endPrelude(t) {
+    if (!prelude.active) return;
+    prelude.active = false;
+    prelude.endedAt = t;
+    hidePreludeText();
+    era.enterTime = t; // anchor era I's clock to prelude end
+    // The void appears — show era I title
+    setTimeout(function () { showTitleCard(0); }, 2000);
+  }
+
+  // Skip prelude on any keypress/click/touch within the scene
+  function maybeSkipPrelude() {
+    if (prelude.active && !prelude.skipped) {
+      prelude.skipped = true;
+      prelude.duration = 0; // forces endPrelude on next tick
+    }
+  }
+
+  // ══════════════════════════════════════════════════════
+  // PERSONALIZATION SAMPLING (uses orb from IIFE scope)
+  // ══════════════════════════════════════════════════════
+
+  function samplePersonalization(t, dt) {
+    var v = orb.vel;
+    var speed = v.length();
+
+    // ── 1. MOVEMENT SIGNATURE ──
+    if (t - personalization.lastMovementSample > 0.2) {
+      personalization.lastMovementSample = t;
+      if (speed > 0.005) {
+        var oct = velocityOctant(v.x, v.y);
+        personalization.movementBins[oct] += 1;
+        personalization.movementSampleCount++;
+        personalization.activeFrames++;
+        personalization.avgSpeed = personalization.avgSpeed * 0.95 + speed * 0.05;
+      } else {
+        personalization.pauseFrames++;
+      }
+      if (personalization.movementSampleCount === 80) {
+        var maxBin = 0, maxVal = 0;
+        for (var b = 0; b < 8; b++) {
+          if (personalization.movementBins[b] > maxVal) {
+            maxVal = personalization.movementBins[b];
+            maxBin = b;
+          }
+        }
+        personalization.dominantOctant = maxBin;
+      }
+    }
+
+    // ── 4. ORBITAL MEMORY POINTS ──
+    if (t - personalization.lastMemorySample > 2.0 && speed > 0.01) {
+      personalization.lastMemorySample = t;
+      personalization.memoryPoints.push({
+        pos: orb.pos.clone(),
+        t: t,
+        strength: 1.0
+      });
+      if (personalization.memoryPoints.length > personalization.memoryMaxCount) {
+        personalization.memoryPoints.shift();
+      }
+    }
+  }
+
+  // Sample colors from particle attribute when orb is in a region
+  // Called from main loop with access to particle data
+  function sampleColorResonance(particleColors, particlePositions, count) {
+    // Cheap: random sampling, only when not yet locked
+    if (personalization.targetHueLocked) return;
+    var SAMPLES = 8;
+    var orbX = orb.pos.x, orbY = orb.pos.y, orbZ = orb.pos.z;
+    for (var s = 0; s < SAMPLES; s++) {
+      var idx = Math.floor(Math.random() * count);
+      var px = particlePositions[idx * 3];
+      var py = particlePositions[idx * 3 + 1];
+      var pz = particlePositions[idx * 3 + 2];
+      var dx = px - orbX, dy = py - orbY, dz = pz - orbZ;
+      var d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 > 6) continue; // only sample particles "near" orb
+      // Get particle's color
+      var r = particleColors[idx * 3];
+      var g = particleColors[idx * 3 + 1];
+      var b = particleColors[idx * 3 + 2];
+      // Convert RGB to hue (cheap approx)
+      var max = Math.max(r, g, b), min = Math.min(r, g, b);
+      if (max - min < 0.05) continue; // grayscale, skip
+      var h;
+      if (max === r) h = ((g - b) / (max - min)) % 6;
+      else if (max === g) h = (b - r) / (max - min) + 2;
+      else h = (r - g) / (max - min) + 4;
+      h = (h * 60 + 360) % 360; // 0..360
+      var bin = Math.floor(h / 30) % 12; // 12 bins
+      personalization.colorBins[bin] += 1;
+      personalization.colorSampleCount++;
+    }
+    // Lock dominant hue at 300 samples
+    if (personalization.colorSampleCount > 300 && !personalization.targetHueLocked) {
+      var maxBin = 0, maxVal = 0;
+      for (var cb = 0; cb < 12; cb++) {
+        if (personalization.colorBins[cb] > maxVal) {
+          maxVal = personalization.colorBins[cb];
+          maxBin = cb;
+        }
+      }
+      personalization.dominantHueBin = maxBin;
+      personalization.dominantHue = (maxBin * 30 + 15) / 360; // center of bin
+      personalization.targetHueLocked = true;
+    }
+  }
+
+  // ══════════════════════════════════════════════════════
+  // ERA STATE MACHINE
+  // Seven eras with hard transitions. Threshold = orb size ratio.
+  // ══════════════════════════════════════════════════════
+  var ERAS = [
+    { num: 'I',    name: 'Stillness',     sub: 'The void waits',                     takes: '',          threshold: 1.0 },
+    { num: 'II',   name: 'Recognition',   sub: 'It finds what you love',             takes: 'Color',     threshold: 2.0 },
+    { num: 'III',  name: 'Unsettlement',  sub: 'The orbits are wrong',               takes: 'Light',     threshold: 3.0 },
+    { num: 'IV',   name: 'Dislodgement',  sub: 'It pulls what you built',            takes: 'Frequency', threshold: 5.0 },
+    { num: 'V',    name: 'Rupture',       sub: 'Space tears',                        takes: 'Motion',    threshold: 7.0 },
+    { num: 'VI',   name: 'Inversion',     sub: 'You fall inward',                    takes: 'Time',      threshold: 9.0 },
+    { num: 'VII',  name: 'Apotheosis',    sub: 'You are the void',                   takes: 'Meaning',   threshold: 12.0 },
+    { num: 'VIII', name: 'What Remains',  sub: 'No color. No light. Only memory. Only you.', takes: '', threshold: 999 }
+  ];
+
+  var era = {
+    current: 0,
+    enterTime: 0,
+    inTransition: false,
+    apothStartTime: 0,
+    finished: false,
+    // Dimensional erosion — each ramps to 1 during its era, stays at 1 after
+    erosion: { color: 0, light: 0, frequency: 0, motion: 0, time: 0, meaning: 0 }
+  };
+
+  var titleCardEl = document.getElementById('title-card');
+  var titleRomanEl = titleCardEl.querySelector('.roman');
+  var titleNameEl = titleCardEl.querySelector('.title');
+  var titleSubEl = titleCardEl.querySelector('.sub');
+  var titleTakesEl = titleCardEl.querySelector('.takes');
+  var eraHudEl = document.getElementById('era-hud');
+  var eraHudNum = eraHudEl.querySelector('.num');
+  var eraHudName = eraHudEl.querySelector('.name');
+  var flashEl = document.getElementById('flash');
+  var endCardEl = document.getElementById('end-card');
+
+  // ══════════════════════════════════════════════════════
+  // TIMELINE — table of contents + navigation
+  // ══════════════════════════════════════════════════════
+  var timelineEl = document.getElementById('timeline');
+  var timelineSegs = [];
+  var visitedEras = { 0: true };  // era I is always visited
+  // Approximate within-era duration for the progress bar.
+  // Eras I–VI are size-driven (no fixed time), so we use the ratio between
+  // the current ratio and the next era's threshold. Era VII is time-based.
+  function buildTimeline() {
+    ERAS.forEach(function (e, idx) {
+      var seg = document.createElement('div');
+      seg.className = 'tl-seg';
+      seg.dataset.era = idx;
+      seg.innerHTML = '<div class="tl-num">' + e.num + '</div>' +
+                      '<div class="tl-name">' + e.name + '</div>' +
+                      '<div class="tl-fill" style="width:0%"></div>';
+      seg.addEventListener('click', function () {
+        jumpToEra(idx);
+      });
+      timelineEl.appendChild(seg);
+      timelineSegs.push(seg);
+    });
+  }
+
+  function updateTimeline(t) {
+    var ratio = orb.currentHorizon / EVENT_HORIZON;
+    for (var i = 0; i < ERAS.length; i++) {
+      var seg = timelineSegs[i];
+      seg.classList.toggle('active', i === era.current);
+      seg.classList.toggle('visited', i < era.current || visitedEras[i]);
+
+      // Progress fill within this era
+      var fillPct = 0;
+      if (i < era.current) {
+        fillPct = 100;
+      } else if (i === era.current) {
+        if (i < 6) {
+          // Size-based: ratio progress between this era's threshold and next
+          var here = ERAS[i].threshold;
+          var nextT = ERAS[i + 1].threshold;
+          fillPct = Math.max(0, Math.min(100, ((ratio - here) / (nextT - here)) * 100));
+        } else if (i === 6) {
+          // Apotheosis: time-based, 18 second duration
+          fillPct = Math.max(0, Math.min(100, ((t - era.apothStartTime) / 18) * 100));
+        } else if (i === 7) {
+          // What Remains — show full
+          fillPct = 100;
+        }
+      } else {
+        fillPct = 0;
+      }
+      seg.querySelector('.tl-fill').style.width = fillPct + '%';
+    }
+  }
+
+  // Skip to an era. Sets orb size to that era's threshold so the natural
+  // progression rules apply. For era VII, also sets the apoth timer.
+  function jumpToEra(targetIdx) {
+    if (prelude.active) return;
+
+    // ── Direct jump to Era VIII (What Remains) — force end-card visible ──
+    // Without this, transitionToEra(7) early-returns without showing anything.
+    if (targetIdx === 7) {
+      era.finished = true;
+      visitedEras[7] = true;
+      var rE = 13;
+      orb.absorbed = Math.max(0, (rE - 1) / 0.25);
+      orb.currentHorizon = EVENT_HORIZON * rE;
+      transitionToEra(7, clock.elapsedTime);
+      showEndCard();
+      if (timelineEl) timelineEl.classList.remove('show');
+      return;
+    }
+
+    if (era.finished && targetIdx !== 7) {
+      // Allow rewinding from VIII back into the piece
+      era.finished = false;
+      endCardEl.classList.remove('show');
+    }
+    // Reset taking flags so re-entering replays the takings
+    if (targetIdx <= 2) {
+      era._colorTakingStarted = false;
+      era.erosion.color = 0;
+      pMat.uniforms.uTargetHueDrain.value = 0;
+    }
+    if (targetIdx <= 3) {
+      personalization.melodyTaken = false;
+      personalization.melodyReplayNext = (clock.elapsedTime || 0) + 5;
+    }
+    if (targetIdx <= 4) {
+      personalization.memoryTaken = false;
+      pMat.uniforms.uMemoryActive.value = 1;
+    }
+    if (targetIdx <= 5) {
+      era._movementTakingStarted = false;
+    }
+    visitedEras[targetIdx] = true;
+    // Set orb size to match the threshold of the target era
+    var targetRatio = ERAS[targetIdx].threshold;
+    orb.absorbed = Math.max(0, (targetRatio - 1) / 0.25); // inverse of growth curve
+    orb.currentHorizon = EVENT_HORIZON * targetRatio;
+    // Apothesis needs its timer set
+    if (targetIdx === 6) {
+      era.apothStartTime = clock.elapsedTime;
+      era.whiteoutTriggered = false;
+    }
+    transitionToEra(targetIdx, clock.elapsedTime);
+  }
+
+  buildTimeline();
+  // ── REVIEW MODE: optional, off by default ──
+  // The piece is an artwork. The timeline turns it into a chapter-select menu.
+  // Auto-reveal only with ?review query param. Press T anytime to toggle.
+  var REVIEW_MODE = new URLSearchParams(location.search).has('review');
+  if (REVIEW_MODE) {
+    setTimeout(function () { timelineEl.classList.add('show'); }, 200);
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key && e.key.toLowerCase() === 't' && timelineEl) {
+      timelineEl.classList.toggle('show');
+    }
+  });
+
+  var ackEl = document.getElementById('ack');
+  var ackTimer = null;
+  function showAck(text, duration) {
+    if (!ackEl) return;
+    if (ackTimer) { clearTimeout(ackTimer); ackTimer = null; }
+    ackEl.textContent = text;
+    ackEl.style.color = 'rgba(255,255,255,0.55)';
+    ackEl.style.filter = 'blur(0px)';
+    ackTimer = setTimeout(function () {
+      ackEl.style.color = 'rgba(255,255,255,0)';
+      ackEl.style.filter = 'blur(2px)';
+    }, duration || 3500);
+  }
+
+  // Era-aware delayed acknowledgment. Only fires if the player is still
+  // within the appropriate era window — prevents bonding acks from showing
+  // after the piece has already started taking.
+  function delayedAck(text, delay, minEra, maxEra, duration) {
+    setTimeout(function () {
+      if (era.finished) return;
+      if (era.current < minEra || era.current > maxEra) return;
+      showAck(text, duration || 4000);
+    }, delay);
+  }
+
+  // Reveal end card with a personalized afterimage line.
+  // The piece remembers this specific run.
+  function showEndCard() {
+    var personalRemains = document.getElementById('personal-remains');
+    if (personalRemains) {
+      // Choose the strongest signal of attachment this run formed.
+      // If this is a returning visitor, prepend a reference to their previous loss.
+      var line = '';
+      var thisRunSig = '';
+      if (personalization.melody.length >= 5) {
+        line = 'your song is gone';
+        thisRunSig = 'song';
+      } else if (personalization.targetHueLocked) {
+        line = 'your color is gone';
+        thisRunSig = 'color';
+      } else if (personalization.memoryPoints.length >= 8) {
+        line = 'where you lingered remains';
+        thisRunSig = 'memory';
+      } else if (personalization.dominantOctant >= 0) {
+        line = 'your motion became still';
+        thisRunSig = 'motion';
+      }
+      // Returning-visitor variant — second viewing knows you.
+      if (previousRun && previousRun.runCount >= 1) {
+        if (previousRun.runCount === 1) {
+          line = line ? line + ' — again' : 'it remembers you';
+        } else {
+          line = (line ? line + ' — ' : '') + 'this is the ' + ordinal(previousRun.runCount + 1) + ' time';
+        }
+      }
+      personalRemains.textContent = line;
+    }
+    endCardEl.classList.add('show');
+    // Persist this run for future viewings
+    savePersonalization();
+  }
+
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'];
+    var v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function showTitleCard(eraIdx) {    var e = ERAS[eraIdx];
+    titleRomanEl.textContent = e.num;
+    titleNameEl.textContent = e.name;
+    titleSubEl.innerHTML = e.sub;
+    titleCardEl.classList.add('show');
+    // Show "takes" tag if exists
+    if (e.takes && titleTakesEl) {
+      titleTakesEl.style.opacity = '0';
+      titleTakesEl.textContent = 'It takes — ' + e.takes;
+      setTimeout(function () { titleTakesEl.style.opacity = '1'; }, 1500);
+      setTimeout(function () { titleTakesEl.style.opacity = '0'; }, 4500);
+    } else if (titleTakesEl) {
+      titleTakesEl.style.opacity = '0';
+    }
+    setTimeout(function () {
+      titleCardEl.classList.remove('show');
+    }, eraIdx === 7 ? 99999 : 4500);  // What Remains stays on screen
+  }
+
+  function updateEraHud(eraIdx) {
+    var e = ERAS[eraIdx];
+    eraHudNum.textContent = e.num;
+    eraHudName.textContent = e.name;
+  }
+
+  function transitionToEra(eraIdx, t) {
+    era.current = eraIdx;
+    era.enterTime = t;
+    if (eraIdx === 6) era.apothStartTime = t;
+    visitedEras[eraIdx] = true;
+
+    // Era VIII (What Remains) — silent, soft, the title is the end card itself
+    if (eraIdx === 7) {
+      updateEraHud(eraIdx);
+      return;
+    }
+
+    // Brief flash + audio thump
+    flashEl.classList.add('active');
+    audioFlash();
+    setTimeout(function () { flashEl.classList.remove('active'); }, 180);
+
+    // Camera punch — small impulse via dist tweak
+    orbit.tDist = Math.min(orbit.tDist + 0.3, 12);
+
+    // Update HUD after a short delay so flash hides it
+    setTimeout(function () { updateEraHud(eraIdx); }, 200);
+
+    // Title card after flash
+    setTimeout(function () { showTitleCard(eraIdx); }, 400);
+  }
+
+  function checkEraTransition(t) {
+    if (era.finished) return;
+    var ratio = orb.currentHorizon / EVENT_HORIZON;
+
+    // ── Era VII → VIII (What Remains) — time-based, INDEPENDENT of threshold check ──
+    // Runs before threshold logic so it fires even though era.current < ERAS.length - 1.
+    if (era.current === 6 && !era.finished) {
+      if (t - era.apothStartTime > 18) {
+        era.finished = true;
+        transitionToEra(7, t); // What Remains
+        setTimeout(function () { showEndCard(); }, 1500);
+        return;
+      }
+    }
+
+    // ── Size-based threshold progression for eras I–VII ──
+    // Era VIII has threshold 999 and never triggers via size — apotheosis is time-based above.
+    // Properly call transitionToEra for each step so flash/audio/title fire.
+    while (era.current < 6) {
+      var next = ERAS[era.current + 1];
+      if (ratio >= next.threshold) {
+        transitionToEra(era.current + 1, t);
+      } else break;
+    }
+  }
+
+  // Click end card to restart
+  endCardEl.addEventListener('click', function () { location.reload(); });
+  window.addEventListener('keydown', function (e) {
+    if (era.finished && (e.key === 'Enter' || e.key === ' ')) location.reload();
+  });
+
+  // Prelude controls when era I title appears.
+
+  // Input state — keys are booleans, joystick is analog 2D vector
+  var keys = { up: false, down: false, left: false, right: false, fwd: false, back: false };
+  var stick = { x: 0, y: 0, active: false }; // analog input from touch joystick
+
+  // ── MOBILE JOYSTICK SETUP ──
+  // Show joystick on touch devices. Position is camera-relative.
+  // Joystick covers a 120px circle at bottom center. Touches inside the circle
+  // drive analog input; touches outside drive camera drag (existing behavior).
+  var joystickEl = document.getElementById('joystick');
+  var joystickKnob = document.getElementById('joystick-knob');
+  var joystickActive = false;
+  var joystickPointerId = null;
+  var joystickCenter = { x: 0, y: 0 };
+  var JOYSTICK_RADIUS = 60; // half of 120px element
+
+  if (IS_TOUCH) {
+    joystickEl.style.display = 'block';
+    setTimeout(function () { joystickEl.classList.add('show'); }, 1800);
+  }
+
+  function pointInJoystick(x, y) {
+    var rect = joystickEl.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dx = x - cx, dy = y - cy;
+    return (dx * dx + dy * dy) <= JOYSTICK_RADIUS * JOYSTICK_RADIUS * 1.3; // ~slightly larger hit area
+  }
+
+  function updateJoystick(touchX, touchY) {
+    var rect = joystickEl.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var dx = touchX - cx;
+    var dy = touchY - cy;
+    var mag = Math.sqrt(dx * dx + dy * dy);
+    if (mag > JOYSTICK_RADIUS) { dx = dx / mag * JOYSTICK_RADIUS; dy = dy / mag * JOYSTICK_RADIUS; }
+    // Position knob
+    joystickKnob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
+    // Analog values: -1..1, screen Y inverts because up = -y
+    stick.x = dx / JOYSTICK_RADIUS;
+    stick.y = -dy / JOYSTICK_RADIUS;
+    stick.active = true;
+  }
+
+  function resetJoystick() {
+    joystickEl.classList.remove('active');
+    joystickKnob.style.transform = 'translate(-50%, -50%)';
+    stick.x = 0; stick.y = 0; stick.active = false;
+    joystickActive = false; joystickPointerId = null;
+  }
+
+  joystickEl.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    maybeSkipPrelude();
+    if (e.touches.length > 0) {
+      joystickActive = true;
+      joystickEl.classList.add('active');
+      updateJoystick(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+  joystickEl.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (joystickActive && e.touches.length > 0) {
+      updateJoystick(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+  joystickEl.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    resetJoystick();
+  }, { passive: false });
+  joystickEl.addEventListener('touchcancel', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    resetJoystick();
+  }, { passive: false });
+
+  window.addEventListener('keydown', function (e) {
+    maybeSkipPrelude();
+    if (e.key === 'ArrowUp')    { keys.up = true; e.preventDefault(); }
+    if (e.key === 'ArrowDown')  { keys.down = true; e.preventDefault(); }
+    if (e.key === 'ArrowLeft')  { keys.left = true; e.preventDefault(); }
+    if (e.key === 'ArrowRight') { keys.right = true; e.preventDefault(); }
+    if (e.key === 'w' || e.key === 'W') keys.fwd = true;
+    if (e.key === 's' || e.key === 'S') keys.back = true;
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.key === 'ArrowUp')    keys.up = false;
+    if (e.key === 'ArrowDown')  keys.down = false;
+    if (e.key === 'ArrowLeft')  keys.left = false;
+    if (e.key === 'ArrowRight') keys.right = false;
+    if (e.key === 'w' || e.key === 'W') keys.fwd = false;
+    if (e.key === 's' || e.key === 'S') keys.back = false;
+  });
+
+  function gauss() {
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  function mix(a, b, t) { return a + (b - a) * t; }
+
+  function hsl(h, s, l) {
+    var r, g, b;
+    if (s === 0) { r = g = b = l; } else {
+      var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      var p = 2 * l - q;
+      var hue2rgb = function (p, q, t) {
+        if (t < 0) t += 1; if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      r = hue2rgb(p, q, h + 1 / 3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1 / 3);
+    }
+    return [r, g, b];
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  // SYSTEM 1 ─ 3D Accretion Particle Field
+  // ══════════════════════════════════════════════════════
+
+  var particleVert = [
+    'uniform float uTime;',
+    'uniform float uEventHorizon;',
+    'uniform float uAbsorbRadius;',
+    'uniform float uSentience;',
+    'uniform vec3 uOrbPos;',
+    // ── PERSONALIZATION: orbital memory attractors ──
+    'uniform vec3 uMemPoint0;',
+    'uniform vec3 uMemPoint1;',
+    'uniform vec3 uMemPoint2;',
+    'uniform vec3 uMemPoint3;',
+    'uniform vec4 uMemStrengths;',
+    'uniform float uMemoryActive;',
+    '',
+    'attribute vec3 aColor;',
+    'attribute float aPhase;',
+    'attribute float aSpeed;',
+    'attribute float aRadius;',
+    'attribute float aSize;',
+    'attribute float aEcc;',
+    'attribute float aIncl;',
+    'attribute float aNode;',
+    '',
+    'uniform float uFavoriteHue;',
+    'uniform float uHueAmplify;',
+    'uniform float uTargetHueDrain;',
+    '',
+    'varying vec3 vColor;',
+    'varying float vAlpha;',
+    'varying float vCenterDist;',
+    'varying float vHueMatch;',  // pass to frag for additional shimmer
+    '',
+    'void main() {',
+    '  float ang = aPhase + uTime * aSpeed;',
+    '  float r = aRadius * (1.0 + aEcc * sin(ang * 0.7 + aPhase * 3.0));',
+    '',
+    '  float ox = cos(ang) * r;',
+    '  float oy = sin(ang) * r;',
+    '',
+    '  float ci = cos(aIncl);',
+    '  float si = sin(aIncl);',
+    '  float ry = oy * ci;',
+    '  float rz = oy * si;',
+    '',
+    '  float cn = cos(aNode);',
+    '  float sn = sin(aNode);',
+    '  float x = ox * cn - rz * sn;',
+    '  float y = ry;',
+    '  float z = ox * sn + rz * cn;',
+    '',
+    '  // Distance to ORB',
+    '  vec3 fromOrb = vec3(x, y, z) - uOrbPos;',
+    '  float dToOrb = length(fromOrb);',
+    '',
+    '  // ── GRAVITATIONAL BENDING (always active, not just absorption) ──',
+    '  // Particles curve toward orb gravitationally — inverse square falloff',
+    '  // This works at all distances, gets dramatic close to orb',
+    '  // Sentience adds a wide-range awareness pull — particles drift toward void even when far',
+    '  float gravBend = 1.0 / (dToOrb * dToOrb * 0.6 + 0.4);',
+    '  vec3 gravDir = -fromOrb / max(dToOrb, 0.001);',
+    '  float bendAmount = gravBend * (uAbsorbRadius * 0.25 + 0.015) * (1.0 + uSentience * 1.5);',
+    '  x += gravDir.x * bendAmount;',
+    '  y += gravDir.y * bendAmount;',
+    '  z += gravDir.z * bendAmount;',
+    '',
+    '  // ── ORBITAL MEMORY (personalization) ──',
+    '  // Particles drift toward places the player has lingered.',
+    '  // Soft, distance-falloff attractors — the universe forms habits.',
+    '  // Unrolled — dynamic array indexing fails on ANGLE/Windows.',
+    '  vec3 fromMem; float dMem; float memPull; vec3 dir;',
+    '  fromMem = vec3(x, y, z) - uMemPoint0; dMem = length(fromMem);',
+    '  if (dMem < 2.5 && dMem > 0.05) {',
+    '    memPull = (1.0 - dMem / 2.5) * uMemStrengths.x * uMemoryActive * 0.012;',
+    '    dir = -fromMem / dMem; x += dir.x * memPull; y += dir.y * memPull; z += dir.z * memPull;',
+    '  }',
+    '  fromMem = vec3(x, y, z) - uMemPoint1; dMem = length(fromMem);',
+    '  if (dMem < 2.5 && dMem > 0.05) {',
+    '    memPull = (1.0 - dMem / 2.5) * uMemStrengths.y * uMemoryActive * 0.012;',
+    '    dir = -fromMem / dMem; x += dir.x * memPull; y += dir.y * memPull; z += dir.z * memPull;',
+    '  }',
+    '  fromMem = vec3(x, y, z) - uMemPoint2; dMem = length(fromMem);',
+    '  if (dMem < 2.5 && dMem > 0.05) {',
+    '    memPull = (1.0 - dMem / 2.5) * uMemStrengths.z * uMemoryActive * 0.012;',
+    '    dir = -fromMem / dMem; x += dir.x * memPull; y += dir.y * memPull; z += dir.z * memPull;',
+    '  }',
+    '  fromMem = vec3(x, y, z) - uMemPoint3; dMem = length(fromMem);',
+    '  if (dMem < 2.5 && dMem > 0.05) {',
+    '    memPull = (1.0 - dMem / 2.5) * uMemStrengths.w * uMemoryActive * 0.012;',
+    '    dir = -fromMem / dMem; x += dir.x * memPull; y += dir.y * memPull; z += dir.z * memPull;',
+    '  }',
+    '',
+    '  // Recompute distance after bend',
+    '  fromOrb = vec3(x, y, z) - uOrbPos;',
+    '  dToOrb = length(fromOrb);',
+    '',
+    '  // ── KATAMARI PULL (stronger close-range absorption suck) ──',
+    '  float pullZone = uAbsorbRadius * 6.0;',
+    '  float pullStrength = smoothstep(pullZone, uAbsorbRadius * 1.2, dToOrb);',
+    '  pullStrength = pullStrength * pullStrength;',
+    '',
+    '  vec3 pullDir = -fromOrb / max(dToOrb, 0.001);',
+    '  float pullAmount = pullStrength * (uAbsorbRadius * 1.8) * (1.0 - smoothstep(uAbsorbRadius * 0.8, uAbsorbRadius * 1.5, dToOrb));',
+    '  x += pullDir.x * pullAmount;',
+    '  y += pullDir.y * pullAmount;',
+    '  z += pullDir.z * pullAmount;',
+    '',
+    '  // Recompute final distance after pull',
+    '  vec3 finalFromOrb = vec3(x, y, z) - uOrbPos;',
+    '  float finalD = length(finalFromOrb);',
+    '',
+    '  // ── SPAGHETTIFICATION near orb ──',
+    '  float stretch = smoothstep(uAbsorbRadius * 4.0, uAbsorbRadius * 0.5, finalD);',
+    '  stretch = stretch * stretch * 3.0;',
+    '',
+    '  vec4 mv = modelViewMatrix * vec4(x, y, z, 1.0);',
+    '  float sizeScale = 1.0 + stretch * 0.8;',
+    '  // ── Hue match (inline, ANGLE-safe — no function calls) ──',
+    '  // Same math as fragment shader. Used to amplify size + alpha of YOUR color.',
+    '  float maxC = max(max(aColor.r, aColor.g), aColor.b);',
+    '  float minC = min(min(aColor.r, aColor.g), aColor.b);',
+    '  float chroma = max(maxC - minC, 0.0001);',
+    '  float pHv = 0.0;',
+    '  float isR = step(0.999, step(aColor.g, aColor.r) * step(aColor.b, aColor.r));',
+    '  float isG = step(0.999, (1.0 - isR) * step(aColor.b, aColor.g));',
+    '  float isB = (1.0 - isR) * (1.0 - isG);',
+    '  pHv += isR * (mod((aColor.g - aColor.b) / chroma, 6.0) / 6.0);',
+    '  pHv += isG * (((aColor.b - aColor.r) / chroma + 2.0) / 6.0);',
+    '  pHv += isB * (((aColor.r - aColor.g) / chroma + 4.0) / 6.0);',
+    '  float vValid = step(0.04, chroma);',
+    '  float hDist = abs(pHv - uFavoriteHue);',
+    '  hDist = min(hDist, 1.0 - hDist);',
+    '  float vFavLocked = step(0.0, uFavoriteHue);',
+    '  vHueMatch = (1.0 - smoothstep(0.0, 0.13, hDist)) * vValid * vFavLocked;',
+    '  // ── Size amplification — favorite-hue particles puff up before being taken ──',
+    '  // Up to 1.8x larger; falls off as drain progresses',
+    '  sizeScale *= 1.0 + vHueMatch * uHueAmplify * 0.8 * (1.0 - uTargetHueDrain);',
+    '  gl_PointSize = aSize * sizeScale * (55.0 / -mv.z);',
+    '  gl_Position = projectionMatrix * mv;',
+    '',
+    '  // ── ABSORPTION ──',
+    '  // Hard cutoff: inside absorbRadius, particle is gone',
+    '  float consumed = smoothstep(uAbsorbRadius * 0.7, uAbsorbRadius * 1.3, finalD);',
+    '  vCenterDist = finalD;',
+    '  // Favorite-hue particles glow brighter and stay more visible before being taken',
+    '  float favBoost = vHueMatch * uHueAmplify * (1.0 - uTargetHueDrain);',
+    '  vAlpha = consumed * step(finalD, 8.0) * (1.0 + favBoost * 0.5);',
+    '  vColor = aColor + aColor * favBoost * 0.4;',  // pre-amplify color, frag adds more
+    '}'
+  ].join('\n');
+
+  var particleFrag = [
+    'uniform float uColorErosion;',
+    'uniform float uLightErosion;',
+    'uniform float uFavoriteHue;',
+    'uniform float uHueAmplify;',
+    'uniform float uTargetHueDrain;',
+    'varying vec3 vColor;',
+    'varying float vAlpha;',
+    'varying float vCenterDist;',
+    '',
+    'void main() {',
+    '  float d = length(gl_PointCoord - 0.5) * 2.0;',
+    '  float shape = step(d, 0.88);',
+    '  float shift = smoothstep(0.8, 0.0, vCenterDist);',
+    '  shift = shift * shift;',
+    '  vec3 col = mix(vColor, vec3(0.25, 0.08, 0.5), shift * 0.6);',
+    '',
+    '  // ── FAVORITE HUE MATCH (inlined RGB->hue, no function call) ──',
+    '  float maxC = max(max(vColor.r, vColor.g), vColor.b);',
+    '  float minC = min(min(vColor.r, vColor.g), vColor.b);',
+    '  float chroma = maxC - minC;',
+    '  // valid: non-grayscale particle',
+    '  float validHue = step(0.05, chroma);',
+    '  // pick channel-based hue using step() rather than branches',
+    '  float isR = step(maxC, vColor.r) * (1.0 - step(maxC, vColor.g));',
+    '  float isG = step(maxC, vColor.g) * (1.0 - step(maxC, vColor.b)) * (1.0 - isR);',
+    '  float isB = 1.0 - isR - isG;',
+    '  float hR = mod((vColor.g - vColor.b) / max(chroma, 0.0001), 6.0);',
+    '  float hG = (vColor.b - vColor.r) / max(chroma, 0.0001) + 2.0;',
+    '  float hB = (vColor.r - vColor.g) / max(chroma, 0.0001) + 4.0;',
+    '  float pH = (hR * isR + hG * isG + hB * isB) / 6.0;',
+    '  pH = mod(pH + 1.0, 1.0);  // wrap into 0..1',
+    '',
+    '  // Distance in hue space (wrapped)',
+    '  float hueDist = abs(pH - uFavoriteHue);',
+    '  hueDist = min(hueDist, 1.0 - hueDist);',
+    '  float favLocked = step(0.0, uFavoriteHue);',
+    '  // Wider band (0.13 vs 0.08) — captures particles in the broader chromatic neighborhood',
+    '  // so the color shift is felt across a meaningful portion of the scene, not just a niche.',
+    '  float matchAmount = (1.0 - smoothstep(0.0, 0.13, hueDist)) * validHue * favLocked;',
+    '',
+    '  // ── Amplify (before the taking) — much stronger so the color FEELS yours ──',
+    '  // 2.4x boost in matching particles + slight glow contribution',
+    '  col = mix(col, col * 2.4, matchAmount * uHueAmplify * (1.0 - uTargetHueDrain));',
+    '  // ── Selective color drain — YOUR color desaturates ──',
+    '  float pLum = dot(col, vec3(0.299, 0.587, 0.114));',
+    '  col = mix(col, vec3(pLum) * 0.5, matchAmount * uTargetHueDrain);',
+    '  float personalFade = 1.0 - matchAmount * uTargetHueDrain * 0.55;',
+    '',
+    '  // ── Global color erosion ──',
+    '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
+    '  col = mix(col, vec3(lum), uColorErosion);',
+    '  col *= (1.0 - uLightErosion * 0.7);',
+    '  float a = shape * vAlpha * (1.0 - uLightErosion * 0.4) * personalFade;',
+    '  gl_FragColor = vec4(col, a);',
+    '}'
+  ].join('\n');
+
+  var pos = new Float32Array(PARTICLE_COUNT * 3);
+  var colArr = new Float32Array(PARTICLE_COUNT * 3);
+  var pha = new Float32Array(PARTICLE_COUNT);
+  var spd = new Float32Array(PARTICLE_COUNT);
+  var rad = new Float32Array(PARTICLE_COUNT);
+  var siz = new Float32Array(PARTICLE_COUNT);
+  var eccArr = new Float32Array(PARTICLE_COUNT);
+  var inclArr = new Float32Array(PARTICLE_COUNT);
+  var nodeArr = new Float32Array(PARTICLE_COUNT);
+
+  for (var i = 0; i < PARTICLE_COUNT; i++) {
+    var t = Math.random();
+    var radius = EVENT_HORIZON * 1.3 + Math.pow(t, 0.5) * 3.8;
+    var arm = Math.floor(Math.random() * NUM_ARMS);
+    var armOffset = (arm / NUM_ARMS) * Math.PI * 2;
+    var spiralAng = armOffset + Math.log(1.0 + radius * 1.5) * SPIRAL_TIGHTNESS;
+    var scatter = gauss() * 0.35 / (1.0 + radius * 0.5);
+
+    pha[i] = spiralAng + scatter;
+    rad[i] = radius;
+    spd[i] = 0.07 / Math.pow(Math.max(0.15, radius), 1.3) + Math.random() * 0.004;
+    eccArr[i] = Math.random() * 0.12 * Math.min(radius / 2.0, 1.0);
+
+    // 3D orbital planes: disc near center, spherical shell far out
+    var maxIncl = radius < 0.8 ? 0.15 : radius < 1.5 ? 0.5 : 1.2;
+    inclArr[i] = (Math.random() * 0.7 + Math.abs(gauss()) * 0.3) * maxIncl;
+    nodeArr[i] = Math.random() * Math.PI * 2;
+
+    siz[i] = (0.12 + Math.random() * 0.35) * (radius < 0.6 ? 0.7 : 1.0);
+
+    var h, s, l;
+    if (radius < 0.6) {
+      if (Math.random() < 0.3) {
+        var picks = [0.75, 0.8, 0.85, 0.92, 0.0, 0.05];
+        h = picks[Math.floor(Math.random() * picks.length)];
+      } else { h = 0.6 + Math.random() * 0.15; }
+      s = 1.0; l = 0.55;
+    } else if (radius < 1.5) {
+      if (Math.random() < 0.4) {
+        var picks = [0.0, 0.07, 0.15, 0.3, 0.42, 0.55, 0.75, 0.85, 0.92];
+        h = picks[Math.floor(Math.random() * picks.length)];
+      } else { h = 0.58 + Math.random() * 0.16; }
+      s = 1.0; l = radius < 1.0 ? 0.55 : 0.5;
+    } else {
+      if (Math.random() < 0.5) { h = Math.random(); s = 1.0; l = 0.55; }
+      else { h = 0.58 + Math.random() * 0.15; s = 1.0; l = 0.4; }
+      siz[i] *= 1.3; eccArr[i] *= 1.6;
+    }
+    var rgb = hsl(h, s, l);
+    colArr[i * 3] = rgb[0]; colArr[i * 3 + 1] = rgb[1]; colArr[i * 3 + 2] = rgb[2];
+  }
+
+  var pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute('aColor', new THREE.BufferAttribute(colArr, 3));
+  pGeo.setAttribute('aPhase', new THREE.BufferAttribute(pha, 1));
+  pGeo.setAttribute('aSpeed', new THREE.BufferAttribute(spd, 1));
+  pGeo.setAttribute('aRadius', new THREE.BufferAttribute(rad, 1));
+  pGeo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1));
+  pGeo.setAttribute('aEcc', new THREE.BufferAttribute(eccArr, 1));
+  pGeo.setAttribute('aIncl', new THREE.BufferAttribute(inclArr, 1));
+  pGeo.setAttribute('aNode', new THREE.BufferAttribute(nodeArr, 1));
+
+  var pMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uEventHorizon: { value: EVENT_HORIZON },
+      uAbsorbRadius: { value: EVENT_HORIZON },
+      uSentience: { value: 0 },
+      uColorErosion: { value: 0 },
+      uLightErosion: { value: 0 },
+      uOrbPos: { value: new THREE.Vector3() },
+      uMemPoint0: { value: new THREE.Vector3() },
+      uMemPoint1: { value: new THREE.Vector3() },
+      uMemPoint2: { value: new THREE.Vector3() },
+      uMemPoint3: { value: new THREE.Vector3() },
+      uMemStrengths: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uMemoryActive: { value: 0 },
+      uFavoriteHue: { value: -1.0 },         // -1 = not locked
+      uHueAmplify: { value: 0 },              // ramps up after hue locked
+      uTargetHueDrain: { value: 0 }           // era III: drains favorite hue specifically
+    },
+    vertexShader: particleVert,
+    fragmentShader: particleFrag,
+    transparent: true,
+    blending: THREE.NormalBlending,
+    depthWrite: false
+  });
+  scene.add(new THREE.Points(pGeo, pMat));
+
+
+  // ══════════════════════════════════════════════════════
+  // SYSTEM 2 ─ Gyroscopic Force Lines (3D)
+  // ══════════════════════════════════════════════════════
+
+  var forceVert = [
+    'uniform float uTime;',
+    'uniform vec3 uOrbPos;',
+    'varying vec3 vNormal;',
+    'varying vec3 vViewPos;',
+    'varying float vDist;',
+    'void main() {',
+    '  vec4 wp = modelMatrix * vec4(position, 1.0);',
+    '  vec3 fromOrb = wp.xyz - uOrbPos;',
+    '  float d = length(fromOrb);',
+    '  float dSafe = max(d, 0.001);',
+    '',
+    '  // Gravitational bending — clamped well prevents kinks near orb',
+    '  // Use a smooth, bounded falloff instead of unbounded 1/r²',
+    '  float gravWell = 1.0 / (d * d * 0.5 + 0.6);',
+    '  gravWell = min(gravWell, 1.4);  // clamp peak strength',
+    '  // Distance-based easing: less bend near orb (where it would kink), more in mid range',
+    '  float bendEase = smoothstep(0.0, 0.4, d) * smoothstep(4.0, 1.0, d);',
+    '  bendEase = mix(0.4, 1.0, bendEase);  // never zero, just gentler at extremes',
+    '',
+    '  vec3 toward = -fromOrb / dSafe;',
+    '  float pull = gravWell * 0.28 * bendEase;',
+    '',
+    '  float breathe = sin(uTime * 0.3 + d * 0.8) * 0.5 + 0.5;',
+    '  float netPull = pull * (1.0 - breathe * 0.18);',
+    '  wp.xyz += toward * netPull;',
+    '',
+    '  vec3 up = mix(vec3(0.0, 1.0, 0.0), vec3(1.0, 0.0, 0.0), step(0.9, abs(toward.y)));',
+    '  vec3 tangent = cross(toward, up);',
+    '  float shear = gravWell * 0.09 * bendEase * sin(uTime * 0.2 + d * 1.2);',
+    '  wp.xyz += tangent * shear;',
+    '',
+    '  vNormal = normalize(normalMatrix * normal);',
+    '  vec4 mv = viewMatrix * wp;',
+    '  vViewPos = mv.xyz;',
+    '  vDist = d + netPull;',
+    '  gl_Position = projectionMatrix * mv;',
+    '}'
+  ].join('\n');
+
+  var forceFrag = [
+    'uniform vec3 uColor;',
+    'uniform float uOpacity;',
+    'uniform float uIsCore;',
+    'uniform float uLife;',
+    'uniform float uColorErosion;',
+    'uniform float uLightErosion;',
+    'varying vec3 vNormal;',
+    'varying vec3 vViewPos;',
+    'varying float vDist;',
+    'void main() {',
+    '  vec3 viewDir = normalize(-vViewPos);',
+    '  float facing = abs(dot(viewDir, vNormal));',
+    '',
+    '  float heat = smoothstep(1.5, 0.3, vDist);',
+    '  vec3 hotShift = mix(vec3(0.9, 0.7, 1.0), vec3(1.0, 0.5, 0.2), heat);',
+    '',
+    '  float glow = facing * facing * facing;',
+    '  vec3 col = uIsCore > 0.5',
+    '    ? mix(uColor * 0.6, mix(vec3(1.0, 0.95, 0.9), hotShift, heat * 0.5), glow)',
+    '    : uColor * (0.4 + glow * 0.6) * (1.0 + heat * 0.5);',
+    '',
+    '  // Lifecycle: 0 = dead, 1 = fully alive.',
+    '  float alpha = glow * uOpacity * (1.0 + glow * 0.5) * (1.0 + heat * 0.6) * uLife;',
+    '  col *= 0.3 + uLife * 0.7;',
+    '  // ── COLOR EROSION ──',
+    '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
+    '  col = mix(col, vec3(lum), uColorErosion);',
+    '  // ── LIGHT EROSION ──',
+    '  col *= (1.0 - uLightErosion * 0.6);',
+    '  alpha *= (1.0 - uLightErosion * 0.5);',
+    '  gl_FragColor = vec4(col, alpha);',
+    '}'
+  ].join('\n');
+
+  var ringGroups = [];
+
+  // Orbital arcs — captured light spiraling around the void.
+  // Multiple planes at different tilts. Arcs vary in radius from
+  // near-horizon (photon sphere) to outer (lensed light).
+
+  function makeOrbitalArc(arcR, arcStart, arcLen, tiltA, tiltB) {
+    var pts = [], segs = 160;
+    for (var j = 0; j <= segs; j++) {
+      var frac = j / segs, ang = arcStart + frac * arcLen;
+      var ax = Math.cos(ang) * arcR, ay = Math.sin(ang) * arcR;
+      var ci = Math.cos(tiltA), si = Math.sin(tiltA);
+      var ry2 = ay * ci, rz2 = ay * si;
+      var cn = Math.cos(tiltB), sn = Math.sin(tiltB);
+      pts.push(new THREE.Vector3(ax * cn - rz2 * sn, ry2, ax * sn + rz2 * cn));
+    }
+    return new THREE.CatmullRomCurve3(pts);
+  }
+
+  var forceMats = [];
+  var arcLives = []; // { mats: [haloMat, coreMat], phase, period, state }
+
+  function mkForceMat(color, opacity, core, sharedLife) {
+    var m = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color(color) },
+        uOpacity: { value: opacity },
+        uIsCore: { value: core ? 1.0 : 0.0 },
+        uLife: { value: sharedLife ? sharedLife.value : 1.0 },
+        uTime: { value: 0 },
+        uColorErosion: { value: 0 },
+        uLightErosion: { value: 0 },
+        uOrbPos: { value: new THREE.Vector3() }
+      },
+      vertexShader: forceVert, fragmentShader: forceFrag,
+      transparent: true, blending: THREE.AdditiveBlending,
+      depthWrite: false, side: core ? THREE.FrontSide : THREE.DoubleSide
+    });
+    forceMats.push(m);
+    return m;
+  }
+
+  // Full chromatic spectrum — each arc picks its own color
+  var orbitColors = [
+    [0.3, 0.5, 1.0],   // blue
+    [0.5, 0.4, 1.0],   // violet
+    [0.25, 0.7, 1.0],  // cyan
+    [0.6, 0.3, 0.9],   // magenta
+    [0.4, 0.6, 1.0],   // light blue
+    [0.85, 0.4, 0.9],  // pink-magenta
+    [0.3, 0.85, 0.95], // teal
+    [0.55, 0.5, 1.0],  // periwinkle
+    [1.0, 0.5, 0.6],   // coral
+    [1.0, 0.7, 0.3],   // orange
+    [0.95, 0.85, 0.4], // gold
+    [0.4, 0.9, 0.5],   // mint
+    [0.2, 0.95, 0.7],  // emerald
+    [1.0, 0.4, 0.5]    // hot pink
+  ];
+
+  // Multiple gyroscopic orbital planes — each tilted differently
+  var orbitalPlanes = [
+    { tiltX: 0.0,  tiltY: 0.0,  speed: 0.0035, axis: 'z' },
+    { tiltX: 1.0,  tiltY: 0.3,  speed: -0.003, axis: 'x' },
+    { tiltX: 0.5,  tiltY: -0.7, speed: 0.0028, axis: 'y' },
+    { tiltX: 0.8,  tiltY: 1.4,  speed: 0.002,  axis: 'z' },
+    { tiltX: -0.6, tiltY: 0.9,  speed: -0.003, axis: 'x' },
+    { tiltX: 0.3,  tiltY: -1.2, speed: 0.0022, axis: 'y' },
+    { tiltX: -1.0, tiltY: 0.4,  speed: -0.0026, axis: 'z' },
+    { tiltX: 1.3,  tiltY: -0.3, speed: 0.0018, axis: 'x' },
+    { tiltX: 0.2,  tiltY: 1.8,  speed: 0.0024, axis: 'y' },
+    { tiltX: -1.4, tiltY: -0.6, speed: -0.002, axis: 'z' },
+    { tiltX: 0.9,  tiltY: 0.8,  speed: 0.003,  axis: 'x' },
+    { tiltX: -0.4, tiltY: -1.5, speed: -0.0023, axis: 'y' }
+  ];
+
+  // Helical sweep curve — light spiraling inward or outward (different direction motif)
+  function makeHelixCurve(startR, endR, turns, tiltA, tiltB, phase) {
+    var pts = [], segs = 180;
+    for (var j = 0; j <= segs; j++) {
+      var t = j / segs;
+      var ang = phase + t * turns * Math.PI * 2;
+      var r = startR + (endR - startR) * t;
+      var ax = Math.cos(ang) * r, ay = Math.sin(ang) * r;
+      var ci = Math.cos(tiltA), si = Math.sin(tiltA);
+      var ry2 = ay * ci, rz2 = ay * si;
+      var cn = Math.cos(tiltB), sn = Math.sin(tiltB);
+      pts.push(new THREE.Vector3(ax * cn - rz2 * sn, ry2, ax * sn + rz2 * cn));
+    }
+    return new THREE.CatmullRomCurve3(pts);
+  }
+
+  for (var op = 0; op < orbitalPlanes.length; op++) {
+    var pl = orbitalPlanes[op];
+    var rGroup = new THREE.Group();
+    rGroup.rotation.x = pl.tiltX;
+    rGroup.rotation.y = pl.tiltY;
+    scene.add(rGroup);
+    ringGroups.push({ group: rGroup, speed: pl.speed, axis: pl.axis });
+
+    // 3-5 arcs per plane, at varying orbital radii (absolute scale, not horizon-relative)
+    var arcsInPlane = 3 + Math.floor(Math.random() * 3);
+    for (var ai = 0; ai < arcsInPlane; ai++) {
+      // Random color per arc — multi-directional chromatic feel
+      var pc = orbitColors[Math.floor(Math.random() * orbitColors.length)];
+
+      // Decide curve type: 75% standard arc, 25% helical sweep
+      var curveType = Math.random();
+      var curve;
+      var arcR;
+
+      if (curveType < 0.75) {
+        // Standard orbital arc
+        var rRoll = Math.random();
+        if (rRoll < 0.35)      arcR = 0.4 + Math.random() * 0.6;
+        else if (rRoll < 0.7)  arcR = 1.1 + Math.random() * 1.2;
+        else                   arcR = 2.5 + Math.random() * 2.0;
+
+        var arcStart = Math.random() * Math.PI * 2;
+        var arcLen = 0.8 + Math.random() * 2.8;
+        var tA = (Math.random() - 0.5) * 0.5;
+        var tB = (Math.random() - 0.5) * 0.5;
+        curve = makeOrbitalArc(arcR, arcStart, arcLen, tA, tB);
+      } else {
+        // Helical sweep — light spiraling
+        var inward = Math.random() < 0.5;
+        var startR = inward ? (1.5 + Math.random() * 2.0) : (0.5 + Math.random() * 0.5);
+        var endR   = inward ? (0.4 + Math.random() * 0.5) : (1.8 + Math.random() * 1.8);
+        var turns = 0.3 + Math.random() * 1.2;
+        var tA2 = (Math.random() - 0.5) * 0.5;
+        var tB2 = (Math.random() - 0.5) * 0.5;
+        var phaseH = Math.random() * Math.PI * 2;
+        curve = makeHelixCurve(startR, endR, turns, tA2, tB2, phaseH);
+        arcR = (startR + endR) * 0.5;
+      }
+
+      var cVar = 0.85 + Math.random() * 0.3;
+
+      // Each arc has its own lifecycle — random start, random period
+      var lifeEntry = {
+        haloMat: null,
+        coreMat: null,
+        startTime: Math.random() * 30,
+        period: 8 + Math.random() * 14,    // 8-22 seconds full cycle
+        fadeIn: 1.5 + Math.random() * 1.5,
+        hold: 3 + Math.random() * 6,
+        fadeOut: 1.5 + Math.random() * 2.0,
+        deadFor: 2 + Math.random() * 4
+      };
+
+      // 35% of rays are "dim" — reduce their opacity contribution to bloom
+      var dimRay = Math.random() < 0.35;
+      var haloOpacityMul = dimRay ? 0.45 : 1.0;
+      var coreOpacityMul = dimRay ? 0.55 : 1.0;
+
+      // Wide luminous halo
+      var haloMat = mkForceMat(
+        new THREE.Color(pc[0] * 0.7 * cVar, pc[1] * 0.7 * cVar, pc[2] * 0.8 * cVar),
+        (0.18 + Math.random() * 0.1) * haloOpacityMul, false
+      );
+      rGroup.add(new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 140, 0.07 + Math.random() * 0.06, 8, false),
+        haloMat
+      ));
+      // Hot bright core
+      var coreMat = mkForceMat(
+        new THREE.Color(pc[0] * cVar, pc[1] * cVar, pc[2] * cVar),
+        (0.55 + Math.random() * 0.25) * coreOpacityMul, true
+      );
+      rGroup.add(new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 140, 0.014 + Math.random() * 0.01, 6, false),
+        coreMat
+      ));
+
+      lifeEntry.haloMat = haloMat;
+      lifeEntry.coreMat = coreMat;
+      arcLives.push(lifeEntry);
+    }
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  // SYSTEM 3 ─ Black Hole
+  // ══════════════════════════════════════════════════════
+
+  var voidOrb = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 64),
+    new THREE.MeshBasicMaterial({ color: 0x000000 })
+  );
+  voidOrb.renderOrder = 10;
+  voidOrb.scale.setScalar(EVENT_HORIZON);
+  scene.add(voidOrb);
+
+  var ringVert = [
+    'varying vec3 vNormal; varying vec3 vViewPos;',
+    'void main() {',
+    '  vNormal = normalize(normalMatrix * normal);',
+    '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+    '  vViewPos = mv.xyz;',
+    '  gl_Position = projectionMatrix * mv;',
+    '}'
+  ].join('\n');
+
+  var ringFrag = [
+    'uniform float uTime;',
+    'varying vec3 vNormal; varying vec3 vViewPos;',
+    'void main() {',
+    '  vec3 vd = normalize(-vViewPos);',
+    '  float f = 1.0 - abs(dot(vd, vNormal));',
+    '  float rim = pow(f, 2.5);',
+    '  float pulse = 1.0 + 0.1 * sin(uTime * 0.3);',
+    '  // Hot accretion: white-blue inner edge, orange-red outer halo',
+    '  vec3 hot = vec3(1.0, 0.85, 0.6);',
+    '  vec3 mid = vec3(1.0, 0.4, 0.1);',
+    '  vec3 outerC = vec3(0.6, 0.15, 0.05);',
+    '  vec3 col = mix(mid, hot, pow(rim, 0.7));',
+    '  col = mix(outerC, col, pow(rim, 0.5));',
+    '  gl_FragColor = vec4(col, rim * 1.2 * pulse);',
+    '}'
+  ].join('\n');
+
+  var photonMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: ringVert, fragmentShader: ringFrag,
+    transparent: true, blending: THREE.AdditiveBlending,
+    depthWrite: false, side: THREE.FrontSide
+  });
+  var photonOrb = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), photonMat);
+  photonOrb.scale.setScalar(EVENT_HORIZON * 1.18);
+  scene.add(photonOrb);
+
+  // Outer gravitational glow — wider, dimmer, hotter
+  var haloFrag = [
+    'uniform float uTime;',
+    'varying vec3 vNormal; varying vec3 vViewPos;',
+    'void main() {',
+    '  vec3 vd = normalize(-vViewPos);',
+    '  float f = 1.0 - abs(dot(vd, vNormal));',
+    '  float rim = pow(f, 4.0);',
+    '  float pulse = 1.0 + 0.08 * sin(uTime * 0.2);',
+    '  vec3 col = mix(vec3(0.5, 0.1, 0.05), vec3(1.0, 0.5, 0.2), rim);',
+    '  gl_FragColor = vec4(col, rim * 0.55 * pulse);',
+    '}'
+  ].join('\n');
+
+  var haloMat2 = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: ringVert, fragmentShader: haloFrag,
+    transparent: true, blending: THREE.AdditiveBlending,
+    depthWrite: false, side: THREE.FrontSide
+  });
+  var haloOrb = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), haloMat2);
+  haloOrb.scale.setScalar(EVENT_HORIZON * 1.7);
+  scene.add(haloOrb);
+
+
+  // ══════════════════════════════════════════════════════
+  // SYSTEM 3.5 ─ Spacetime Grid
+  // The fabric of space. Bends with the black hole's gravity.
+  // Renders first (under everything else). Light white at ~20%.
+  // ══════════════════════════════════════════════════════
+
+  var gridGroup = new THREE.Group();
+  scene.add(gridGroup);
+
+  var gridVert = [
+    'uniform vec3 uOrbPos;',
+    'uniform float uAbsorbRadius;',
+    'uniform float uTime;',
+    'varying float vDist;',
+    'varying float vBend;',
+    'void main() {',
+    '  vec4 wp = modelMatrix * vec4(position, 1.0);',
+    '  vec3 fromOrb = wp.xyz - uOrbPos;',
+    '  float d = length(fromOrb);',
+    '  float dSafe = max(d, 0.001);',
+    '',
+    '  // Gravitational bending — same math as force lines.',
+    '  float gravWell = 1.0 / (d * d * 0.5 + 0.6);',
+    '  gravWell = min(gravWell, 1.6);',
+    '  float bendEase = smoothstep(0.0, 0.3, d) * smoothstep(5.0, 1.0, d);',
+    '  bendEase = mix(0.5, 1.0, bendEase);',
+    '',
+    '  vec3 toward = -fromOrb / dSafe;',
+    '  float pull = gravWell * 0.5 * bendEase * (1.0 + uAbsorbRadius * 4.0);',
+    '  wp.xyz += toward * pull;',
+    '',
+    '  // Subtle tangential shear so the grid "tears" not just pulls',
+    '  vec3 up = mix(vec3(0.0, 1.0, 0.0), vec3(1.0, 0.0, 0.0), step(0.9, abs(toward.y)));',
+    '  vec3 tangent = cross(toward, up);',
+    '  float shear = gravWell * 0.18 * bendEase * sin(uTime * 0.25 + d * 1.4);',
+    '  wp.xyz += tangent * shear;',
+    '',
+    '  vDist = d;',
+    '  vBend = pull;',
+    '  gl_Position = projectionMatrix * viewMatrix * wp;',
+    '}'
+  ].join('\n');
+
+  var gridFrag = [
+    'uniform float uColorErosion;',
+    'uniform float uLightErosion;',
+    'varying float vDist;',
+    'varying float vBend;',
+    'void main() {',
+    '  // Light white, ~20% baseline, slightly brighter where heavily bent',
+    '  float bendBoost = clamp(vBend * 0.5, 0.0, 0.6);',
+    '  float distFade = smoothstep(20.0, 4.0, vDist);',  // fade out at far edges
+    '  float a = (0.20 + bendBoost) * distFade;',
+    '  a *= (1.0 - uLightErosion * 0.6);',
+    '  vec3 col = vec3(1.0);',
+    '  col *= (1.0 - uLightErosion * 0.4);',
+    '  gl_FragColor = vec4(col, a);',
+    '}'
+  ].join('\n');
+
+  var gridMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uOrbPos: { value: new THREE.Vector3() },
+      uAbsorbRadius: { value: EVENT_HORIZON },
+      uTime: { value: 0 },
+      uColorErosion: { value: 0 },
+      uLightErosion: { value: 0 }
+    },
+    vertexShader: gridVert,
+    fragmentShader: gridFrag,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true
+  });
+
+  // ── Build grid geometry ──
+  // Two perpendicular planes forming an L-shape behind/below the action.
+  // Each plane is a dense lattice of horizontal + vertical lines.
+  // Lines have many segments so the gravitational bend renders smoothly.
+  function buildGridPlane(axis, offset, lineCount, lineExtent, segsPerLine) {
+    var positions = [];
+    var step = (lineExtent * 2) / lineCount;
+    // Lines along one direction
+    for (var i = 0; i <= lineCount; i++) {
+      var u = -lineExtent + i * step;
+      // segsPerLine segments per line: segsPerLine+1 vertices, connected as line segments
+      for (var s = 0; s < segsPerLine; s++) {
+        var v0 = -lineExtent + (s / segsPerLine) * (lineExtent * 2);
+        var v1 = -lineExtent + ((s + 1) / segsPerLine) * (lineExtent * 2);
+        // Each segment is a pair of vertices (LineSegments expects pairs)
+        if (axis === 'xy') {
+          positions.push(u, v0, offset, u, v1, offset); // vertical lines on XY plane
+        } else if (axis === 'xz') {
+          positions.push(u, offset, v0, u, offset, v1); // lines on XZ plane
+        }
+      }
+    }
+    // Lines along the other direction
+    for (var j = 0; j <= lineCount; j++) {
+      var u2 = -lineExtent + j * step;
+      for (var s2 = 0; s2 < segsPerLine; s2++) {
+        var w0 = -lineExtent + (s2 / segsPerLine) * (lineExtent * 2);
+        var w1 = -lineExtent + ((s2 + 1) / segsPerLine) * (lineExtent * 2);
+        if (axis === 'xy') {
+          positions.push(w0, u2, offset, w1, u2, offset); // horizontal lines on XY
+        } else if (axis === 'xz') {
+          positions.push(w0, offset, u2, w1, offset, u2);
+        }
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+    return geo;
+  }
+
+  // Grid density scales with device tier
+  var GRID_LINE_COUNT = LOW_POWER ? 28 : 44;
+  var GRID_SEGS_PER_LINE = LOW_POWER ? 28 : 40;
+  var GRID_EXTENT = 12;
+
+  // Back plane (XY plane behind the action, at z = -8)
+  var backGrid = new THREE.LineSegments(
+    buildGridPlane('xy', -8, GRID_LINE_COUNT, GRID_EXTENT, GRID_SEGS_PER_LINE),
+    gridMat
+  );
+  backGrid.renderOrder = -10;
+  gridGroup.add(backGrid);
+
+  // Floor plane (XZ plane below, at y = -6)
+  var floorGrid = new THREE.LineSegments(
+    buildGridPlane('xz', -6, Math.floor(GRID_LINE_COUNT * 0.75), GRID_EXTENT, GRID_SEGS_PER_LINE),
+    gridMat
+  );
+  floorGrid.renderOrder = -10;
+  gridGroup.add(floorGrid);
+
+
+  // ══════════════════════════════════════════════════════
+  // SYSTEM 4 ─ Distant Stars + Nebula Wisps
+  // ══════════════════════════════════════════════════════
+
+  // Background stars — distributed on a far sphere, twinkling
+  var STAR_COUNT = LOW_POWER ? (IS_TINY ? 400 : 700) : 1200;
+  var starPos = new Float32Array(STAR_COUNT * 3);
+  var starCol = new Float32Array(STAR_COUNT * 3);
+  var starSize = new Float32Array(STAR_COUNT);
+  var starPhase = new Float32Array(STAR_COUNT);
+
+  for (var si = 0; si < STAR_COUNT; si++) {
+    // Random direction on far sphere
+    var theta = Math.random() * Math.PI * 2;
+    var u = 2 * Math.random() - 1;
+    var sp = Math.sqrt(1 - u * u);
+    var dist = 14 + Math.random() * 16; // 14-30 units away
+    starPos[si * 3]     = sp * Math.cos(theta) * dist;
+    starPos[si * 3 + 1] = u * dist;
+    starPos[si * 3 + 2] = sp * Math.sin(theta) * dist;
+
+    // Mostly white with occasional color
+    var cRoll = Math.random();
+    var cR, cG, cB;
+    if (cRoll < 0.7) {
+      // White stars with slight blue/yellow tints
+      var warm = Math.random();
+      cR = 0.9 + warm * 0.1;
+      cG = 0.92 + Math.random() * 0.08;
+      cB = 0.95 + Math.random() * 0.05;
+    } else if (cRoll < 0.85) {
+      // Blue stars
+      cR = 0.4 + Math.random() * 0.2;
+      cG = 0.6 + Math.random() * 0.2;
+      cB = 1.0;
+    } else {
+      // Warm stars
+      cR = 1.0;
+      cG = 0.7 + Math.random() * 0.2;
+      cB = 0.4 + Math.random() * 0.3;
+    }
+    starCol[si * 3] = cR; starCol[si * 3 + 1] = cG; starCol[si * 3 + 2] = cB;
+    // Most stars small, occasional bright
+    starSize[si] = Math.random() < 0.92 ? 0.4 + Math.random() * 0.6 : 1.2 + Math.random() * 1.5;
+    starPhase[si] = Math.random() * Math.PI * 2;
+  }
+
+  var starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('aColor', new THREE.BufferAttribute(starCol, 3));
+  starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSize, 1));
+  starGeo.setAttribute('aPhase', new THREE.BufferAttribute(starPhase, 1));
+
+  var starAliveAttr = new Float32Array(STAR_COUNT);
+  for (var sai = 0; sai < STAR_COUNT; sai++) starAliveAttr[sai] = 1;
+  starGeo.setAttribute('aAlive', new THREE.BufferAttribute(starAliveAttr, 1));
+
+  var starMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    vertexShader: [
+      'uniform float uTime;',
+      'attribute vec3 aColor;',
+      'attribute float aSize;',
+      'attribute float aPhase;',
+      'attribute float aAlive;',
+      'varying vec3 vColor;',
+      'varying float vTwinkle;',
+      'void main() {',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  float tw = 0.5 + 0.5 * sin(uTime * 1.5 + aPhase);',
+      '  tw = tw * tw;',
+      '  vTwinkle = (0.4 + tw * 0.6) * aAlive;',
+      '  gl_PointSize = aSize * vTwinkle * (180.0 / -mv.z);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  vColor = aColor;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'varying vec3 vColor;',
+      'varying float vTwinkle;',
+      'void main() {',
+      '  float d = length(gl_PointCoord - 0.5) * 2.0;',
+      '  float core = 1.0 - smoothstep(0.0, 0.3, d);',
+      '  float halo = 1.0 - smoothstep(0.3, 1.0, d);',
+      '  float a = (core * 0.9 + halo * 0.15) * vTwinkle;',
+      '  gl_FragColor = vec4(vColor + core * 0.3, a);',
+      '}'
+    ].join('\n'),
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  var starPoints = new THREE.Points(starGeo, starMat);
+  scene.add(starPoints);
+  // Save base positions for later era animation (stars orbit / get consumed)
+  var starBasePos = new Float32Array(STAR_COUNT * 3);
+  starBasePos.set(starPos);
+
+  // ── Star light rays — visible streams from nearby stars to orb in era IV+ ──
+  var MAX_STAR_RAYS = 24;
+  var starRayPositions = new Float32Array(MAX_STAR_RAYS * 2 * 3); // 2 points per line
+  var starRayColors = new Float32Array(MAX_STAR_RAYS * 2 * 3);
+  var starRayAlphas = new Float32Array(MAX_STAR_RAYS * 2);
+  var starRayGeo = new THREE.BufferGeometry();
+  starRayGeo.setAttribute('position', new THREE.BufferAttribute(starRayPositions, 3));
+  starRayGeo.setAttribute('color', new THREE.BufferAttribute(starRayColors, 3));
+  starRayGeo.setAttribute('alpha', new THREE.BufferAttribute(starRayAlphas, 1));
+  var starRayMat = new THREE.ShaderMaterial({
+    vertexShader: [
+      'attribute float alpha;',
+      'attribute vec3 color;',
+      'varying float vAlpha;',
+      'varying vec3 vColor;',
+      'void main() {',
+      '  vAlpha = alpha;',
+      '  vColor = color;',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'varying float vAlpha;',
+      'varying vec3 vColor;',
+      'void main() { gl_FragColor = vec4(vColor, vAlpha); }'
+    ].join('\n'),
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  var starRays = new THREE.LineSegments(starRayGeo, starRayMat);
+  scene.add(starRays);
+  // Star ray state: which star is emitting, age, max age
+  var starRayState = [];
+  for (var sri = 0; sri < MAX_STAR_RAYS; sri++) {
+    starRayState.push({ active: false, starIdx: -1, age: 0, maxAge: 0 });
+  }
+
+  // Nebula wisps — soft drifting colored clouds, very distant
+  var WISP_COUNT = 5;
+  var wispMats = [];
+  var wispColors = [
+    [0.4, 0.2, 0.7],
+    [0.2, 0.3, 0.6],
+    [0.6, 0.2, 0.5],
+    [0.15, 0.4, 0.65],
+    [0.5, 0.3, 0.8]
+  ];
+  for (var wi = 0; wi < WISP_COUNT; wi++) {
+    var wTheta = Math.random() * Math.PI * 2;
+    var wU = 2 * Math.random() - 1;
+    var wSp = Math.sqrt(1 - wU * wU);
+    var wDist = 10 + Math.random() * 8;
+
+    var wColor = wispColors[wi];
+    var wMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(wColor[0], wColor[1], wColor[2]) }
+      },
+      vertexShader: [
+        'varying vec3 vNormal; varying vec3 vViewPos;',
+        'void main() {',
+        '  vNormal = normalize(normalMatrix * normal);',
+        '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+        '  vViewPos = mv.xyz;',
+        '  gl_Position = projectionMatrix * mv;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform float uTime;',
+        'uniform vec3 uColor;',
+        'varying vec3 vNormal; varying vec3 vViewPos;',
+        'void main() {',
+        '  vec3 vd = normalize(-vViewPos);',
+        '  float f = 1.0 - abs(dot(vd, vNormal));',
+        '  float rim = pow(f, 3.5);',
+        '  float pulse = 1.0 + 0.15 * sin(uTime * 0.1);',
+        '  gl_FragColor = vec4(uColor * (0.5 + rim * 0.6), rim * 0.25 * pulse);',
+        '}'
+      ].join('\n'),
+      transparent: true, blending: THREE.AdditiveBlending,
+      depthWrite: false, side: THREE.BackSide
+    });
+    wispMats.push(wMat);
+
+    var wMesh = new THREE.Mesh(new THREE.SphereGeometry(1.8 + Math.random() * 1.5, 32, 32), wMat);
+    wMesh.position.set(
+      wSp * Math.cos(wTheta) * wDist,
+      wU * wDist,
+      wSp * Math.sin(wTheta) * wDist
+    );
+    scene.add(wMesh);
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  // POST-PROCESSING
+  // ══════════════════════════════════════════════════════
+
+  var prCap = POST_TIER === 'low' ? 1 : (POST_TIER === 'mid' ? 1.5 : 2);
+  var PR = Math.min(window.devicePixelRatio, prCap);
+  var W = window.innerWidth, H = window.innerHeight;
+
+  function mkRT(s) {
+    return new THREE.WebGLRenderTarget(
+      Math.floor(W * PR * s), Math.floor(H * PR * s),
+      { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
+    );
+  }
+
+  var mainRT = mkRT(1);
+  var bloomBase = POST_TIER === 'low' ? 0.35 : 0.5;
+  var bloom1 = mkRT(bloomBase);
+  var bloom2 = mkRT(bloomBase * 0.5);
+  var bloom3 = mkRT(bloomBase * 0.25);
+  // ── Motion blur history buffers ──
+  // We render the final composite into compositeRT, then mix with historyRT
+  // (previous frame's output) and write to screen + back into history.
+  var compositeRT = mkRT(1);
+  var historyRT = mkRT(1);
+  var historySwap = mkRT(1);
+
+  var fsGeo = new THREE.PlaneGeometry(2, 2);
+  var fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  function mkPass(frag, unis) {
+    var mat = new THREE.ShaderMaterial({
+      transparent: true, depthTest: false, depthWrite: false,
+      uniforms: unis || {},
+      vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+      fragmentShader: frag
+    });
+    var sc = new THREE.Scene();
+    sc.add(new THREE.Mesh(fsGeo.clone(), mat));
+    return { scene: sc, material: mat };
+  }
+
+  // Gaussian blur pass
+  var blurFrag = [
+    'uniform sampler2D tD;',
+    'uniform vec2 res;',
+    'uniform vec2 dir;',
+    'varying vec2 vUv;',
+    'void main() {',
+    '  vec2 tx = dir / res;',
+    '  vec4 c = vec4(0.0);',
+    '  c += texture2D(tD, vUv - 4.0*tx) * 0.051;',
+    '  c += texture2D(tD, vUv - 3.0*tx) * 0.0918;',
+    '  c += texture2D(tD, vUv - 2.0*tx) * 0.1225;',
+    '  c += texture2D(tD, vUv - 1.0*tx) * 0.1531;',
+    '  c += texture2D(tD, vUv) * 0.1633;',
+    '  c += texture2D(tD, vUv + 1.0*tx) * 0.1531;',
+    '  c += texture2D(tD, vUv + 2.0*tx) * 0.1225;',
+    '  c += texture2D(tD, vUv + 3.0*tx) * 0.0918;',
+    '  c += texture2D(tD, vUv + 4.0*tx) * 0.051;',
+    '  gl_FragColor = c;',
+    '}'
+  ].join('\n');
+
+  var blurH = mkPass(blurFrag, {
+    tD: { value: null }, res: { value: new THREE.Vector2() }, dir: { value: new THREE.Vector2(1, 0) }
+  });
+  var blurV = mkPass(blurFrag, {
+    tD: { value: null }, res: { value: new THREE.Vector2() }, dir: { value: new THREE.Vector2(0, 1) }
+  });
+
+  function doBlur(src, a, b, w, h) {
+    blurH.material.uniforms.tD.value = src.texture;
+    blurH.material.uniforms.res.value.set(w, h);
+    renderer.setRenderTarget(a);
+    renderer.clear();
+    renderer.render(blurH.scene, fsCam);
+    blurV.material.uniforms.tD.value = a.texture;
+    blurV.material.uniforms.res.value.set(w, h);
+    renderer.setRenderTarget(b);
+    renderer.clear();
+    renderer.render(blurV.scene, fsCam);
+  }
+
+  // Composite pass — era-aware post processing
+  var compFrag = [
+    'uniform sampler2D tScene, tB1, tB2, tB3;',
+    'uniform float time;',
+    'uniform float uEra;',
+    'uniform float uTears;',
+    'uniform float uInversion;',
+    'uniform float uCAMul;',
+    'uniform float uVigTight;',
+    'uniform float uWhiteout;',
+    'uniform float uInvertColors;',
+    'uniform vec2 res;',
+    'varying vec2 vUv;',
+    '',
+    'float rand(vec2 co) {',
+    '  return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);',
+    '}',
+    '',
+    'float hash(float x) { return fract(sin(x * 43758.5453) * 12345.6789); }',
+    '',
+    'void main() {',
+    '  vec2 uv = vUv;',
+    '  vec2 cen = uv - 0.5;',
+    '  float dist = length(cen);',
+    '',
+    '  // ── CHROMATIC ABERRATION (ramps with eras) ──',
+    '  float ca = dist * dist * 0.028 * uCAMul;',
+    '  vec2 caO = cen * ca;',
+    '  float r = texture2D(tScene, uv + caO).r;',
+    '  float g = texture2D(tScene, uv).g;',
+    '  float b = texture2D(tScene, uv - caO * 0.7).b;',
+    '  vec3 col = vec3(r, g, b);',
+    '',
+    '  // ── BLOOM ──',
+    '  vec3 b1 = texture2D(tB1, uv).rgb;',
+    '  vec3 b2 = texture2D(tB2, uv).rgb;',
+    '  vec3 b3 = texture2D(tB3, uv).rgb;',
+    '  col += b1 * 0.28 + b2 * 0.22 + b3 * 0.18;',
+    '',
+    '  // ── RADIAL DEFOCUS — fakes lens softening at frame edges ──',
+    '  // Not real depth-of-field; bloom-mix proxy that reads as bokeh',
+    '  float defocus = smoothstep(0.1, 0.5, dist);',
+    '  vec3 blurred = b1 * 0.5 + b2 * 0.35;',
+    '  col = mix(col, col * 0.7 + blurred * 0.8, defocus * 0.55);',
+    '',
+    '  // ── INVERSION: ghostly world ──',
+    '  // World outside the center becomes translucent / drained',
+    '  if (uInversion > 0.01) {',
+    '    float lum = dot(col, vec3(0.299, 0.587, 0.114));',
+    '    float centerWeight = 1.0 - smoothstep(0.0, 0.4, dist);',
+    '    float ghostMix = uInversion * (1.0 - centerWeight) * 0.7;',
+    '    col = mix(col, vec3(lum) * 0.4, ghostMix);',
+    '  }',
+    '',
+    '  // ── SPACETIME TEARS — voronoi cell boundaries as cracks ──',
+    '  // Reality fractures along organic edges, not parallel lines.',
+    '  // Two layers: large primary cracks + finer secondary branches.',
+    '  if (uTears > 0.01) {',
+    '    // Slow-evolving epoch for crack pattern',
+    '    float epoch = floor(time * 0.18);',
+    '    float epochFrac = fract(time * 0.18);',
+    '    // Crack life over its epoch: smooth open / close',
+    '    float crackLife = sin(epochFrac * 3.14159);',
+    '',
+    '    // Domain warp to break uniformity',
+    '    vec2 warp = uv * 4.0 + epoch;',
+    '    warp.x += sin(uv.y * 7.0 + epoch * 2.7) * 0.18;',
+    '    warp.y += cos(uv.x * 6.0 + epoch * 3.1) * 0.18;',
+    '',
+    '    // Voronoi: find nearest two cell centers, distance to edge',
+    '    vec2 cell = floor(warp);',
+    '    vec2 frac = warp - cell;',
+    '    float d1 = 8.0, d2 = 8.0;',
+    '    vec2 nearest = vec2(0.0);',
+    '    for (int yi = -1; yi <= 1; yi++) {',
+    '      for (int xi = -1; xi <= 1; xi++) {',
+    '        vec2 nbr = vec2(float(xi), float(yi));',
+    '        vec2 jitterPt = vec2(hash(dot(cell + nbr, vec2(127.1, 311.7))),',
+    '                             hash(dot(cell + nbr, vec2(269.5, 183.3))));',
+    '        vec2 r = nbr + jitterPt - frac;',
+    '        float dd = dot(r, r);',
+    '        if (dd < d1) { d2 = d1; d1 = dd; nearest = nbr + jitterPt; }',
+    '        else if (dd < d2) { d2 = dd; }',
+    '      }',
+    '    }',
+    '    // Edge distance (approx) = (d2 - d1) / 2',
+    '    float edgeDist = sqrt(d2) - sqrt(d1);',
+    '',
+    '    // Mask: only some cells crack (per-epoch random selection)',
+    '    float cellSeed = hash(dot(cell, vec2(127.1, 311.7)) + epoch * 7.0);',
+    '    float crackMask = step(0.72, cellSeed);',
+    '',
+    '    // Crack width pulses with life',
+    '    float crackW = 0.018 * crackLife * uTears;',
+    '    // Add per-cell width variation for organic feel',
+    '    crackW *= 0.6 + cellSeed * 0.8;',
+    '    float crack = smoothstep(crackW, 0.0, edgeDist) * crackMask;',
+    '',
+    '    // Inside the crack: deep void',
+    '    col = mix(col, vec3(0.0), crack * uTears * 0.95);',
+    '    // Bleeding edge — desaturated cool plasma',
+    '    float edgeBand = smoothstep(crackW * 2.0, crackW, edgeDist) - crack;',
+    '    edgeBand = max(edgeBand, 0.0);',
+    '    vec3 plasmaCol = mix(vec3(0.5, 0.1, 0.2), vec3(0.2, 0.3, 0.7), cellSeed);',
+    '    col += plasmaCol * edgeBand * uTears * 1.2;',
+    '',
+    '    // ── BRANCHING — secondary finer cracks ──',
+    '    vec2 warp2 = uv * 11.0 + epoch * 1.3;',
+    '    warp2.x += sin(uv.y * 13.0) * 0.12;',
+    '    vec2 cell2 = floor(warp2);',
+    '    vec2 frac2 = warp2 - cell2;',
+    '    float d1b = 8.0, d2b = 8.0;',
+    '    for (int yi = -1; yi <= 1; yi++) {',
+    '      for (int xi = -1; xi <= 1; xi++) {',
+    '        vec2 nbr = vec2(float(xi), float(yi));',
+    '        vec2 jp = vec2(hash(dot(cell2 + nbr, vec2(127.1, 311.7)) + 1.0),',
+    '                       hash(dot(cell2 + nbr, vec2(269.5, 183.3)) + 1.0));',
+    '        vec2 r = nbr + jp - frac2;',
+    '        float dd = dot(r, r);',
+    '        if (dd < d1b) { d2b = d1b; d1b = dd; }',
+    '        else if (dd < d2b) { d2b = dd; }',
+    '      }',
+    '    }',
+    '    float edge2 = sqrt(d2b) - sqrt(d1b);',
+    '    float cellSeed2 = hash(dot(cell2, vec2(127.1, 311.7)) + epoch * 11.0);',
+    '    // Branches only appear adjacent to primary cracks',
+    '    float branchMask = step(0.82, cellSeed2) * smoothstep(0.06, 0.02, edgeDist);',
+    '    float branchCrack = smoothstep(0.006 * crackLife * uTears, 0.0, edge2) * branchMask;',
+    '    col = mix(col, vec3(0.0), branchCrack * uTears * 0.7);',
+    '  }',
+    '',
+    '  // ── VIGNETTE (tightens with eras) ──',
+    '  col *= 1.0 - dist * dist * 0.55 * uVigTight;',
+    '',
+    '  // ── GRAIN (intensifies with eras) ──',
+    '  float grainStr = 0.04 + uEra * 0.012;',
+    '  col += (rand(uv * res + time * 127.0) - 0.5) * grainStr;',
+    '',
+    '  // ── COLOR INVERSION (era VII) ──',
+    '  // The universe inverts: black becomes light, light becomes void',
+    '  if (uInvertColors > 0.01) {',
+    '    vec3 inverted = vec3(1.0) - col;',
+    '    col = mix(col, inverted, uInvertColors);',
+    '  }',
+    '',
+    '  // ── WHITEOUT (era VII apotheosis) ──',
+    '  // Total whiteout — the moment of transcendence',
+    '  col = mix(col, vec3(1.0), uWhiteout);',
+    '',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var compPass = mkPass(compFrag, {
+    tScene: { value: null },
+    tB1: { value: null },
+    tB2: { value: null },
+    tB3: { value: null },
+    time: { value: 0 },
+    uEra: { value: 0 },
+    uTears: { value: 0 },
+    uInversion: { value: 0 },
+    uCAMul: { value: 1.0 },
+    uVigTight: { value: 1.0 },
+    uWhiteout: { value: 0 },
+    uInvertColors: { value: 0 },
+    res: { value: new THREE.Vector2(W, H) }
+  });
+
+  // ══════════════════════════════════════════════════════
+  // MOTION BLUR — temporal accumulation pass
+  // Mixes current composite with previous frame's output.
+  // Cinematic, always-on at moderate strength.
+  // ══════════════════════════════════════════════════════
+  var motionBlurFrag = [
+    'uniform sampler2D tCurrent;',
+    'uniform sampler2D tHistory;',
+    'uniform float uBlend;',         // how much history bleeds in (0..0.9)
+    'uniform float uPreludeMask;',   // 0 during prelude (clean), 1 otherwise
+    'varying vec2 vUv;',
+    'void main() {',
+    '  vec3 cur = texture2D(tCurrent, vUv).rgb;',
+    '  vec3 hist = texture2D(tHistory, vUv).rgb;',
+    '  // Use max-blend on highlights so bright trails persist beautifully,',
+    '  // but linear-blend on midtones/shadows so darker regions clear quickly.',
+    '  vec3 maxBlend = max(cur, hist * 0.96);',
+    '  vec3 linBlend = mix(cur, hist, uBlend * uPreludeMask);',
+    '  // Per-pixel choose by luminance: highlights trail, shadows snap',
+    '  float lum = dot(hist, vec3(0.299, 0.587, 0.114));',
+    '  float maxWeight = smoothstep(0.15, 0.5, lum) * uPreludeMask;',
+    '  vec3 col = mix(linBlend, maxBlend, maxWeight * 0.7);',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+  var motionBlurPass = mkPass(motionBlurFrag, {
+    tCurrent: { value: null },
+    tHistory: { value: null },
+    uBlend: { value: 0.55 },         // baseline cinematic accumulation
+    uPreludeMask: { value: 0 }
+  });
+  // Simple copy pass for refreshing history
+  var copyFrag = [
+    'uniform sampler2D tSrc;',
+    'varying vec2 vUv;',
+    'void main() { gl_FragColor = texture2D(tSrc, vUv); }'
+  ].join('\n');
+  var copyPass = mkPass(copyFrag, { tSrc: { value: null } });
+
+  renderer.autoClear = false;
+
+  function renderPipe(t) {
+    // 1. Render scene to main RT
+    renderer.setRenderTarget(mainRT);
+    renderer.clear();
+    renderer.render(scene, camera);
+
+    // 2. Bloom: progressive downsample blur
+    doBlur(mainRT, bloom1, bloom2, bloom1.width, bloom1.height);
+    doBlur(bloom2, bloom3, bloom1, bloom3.width, bloom3.height);
+    doBlur(bloom1, bloom2, bloom3, bloom2.width, bloom2.height);
+
+    // 3. Composite scene + bloom into compositeRT (NOT screen)
+    renderer.setRenderTarget(compositeRT);
+    renderer.clear();
+    compPass.material.uniforms.tScene.value = mainRT.texture;
+    compPass.material.uniforms.tB1.value = bloom2.texture;
+    compPass.material.uniforms.tB2.value = bloom3.texture;
+    compPass.material.uniforms.tB3.value = bloom1.texture;
+    compPass.material.uniforms.time.value = t;
+    renderer.render(compPass.scene, fsCam);
+
+    // 4. Motion blur: mix current composite with previous frame's output to screen
+    renderer.setRenderTarget(null);
+    renderer.clear();
+    motionBlurPass.material.uniforms.tCurrent.value = compositeRT.texture;
+    motionBlurPass.material.uniforms.tHistory.value = historyRT.texture;
+    motionBlurPass.material.uniforms.uPreludeMask.value = prelude.active ? 0 : 1;
+    renderer.render(motionBlurPass.scene, fsCam);
+
+    // 5. Save current screen output to history for next frame
+    // (copy compositeRT → historySwap, then swap historySwap/historyRT references)
+    renderer.setRenderTarget(historySwap);
+    renderer.clear();
+    motionBlurPass.material.uniforms.tCurrent.value = compositeRT.texture;
+    motionBlurPass.material.uniforms.tHistory.value = historyRT.texture;
+    renderer.render(motionBlurPass.scene, fsCam);
+    // Swap
+    var tmpHist = historyRT;
+    historyRT = historySwap;
+    historySwap = tmpHist;
+  }
+
+
+  // ══════════════════════════════════════════════════════
+  // Render Loop
+  // ══════════════════════════════════════════════════════
+
+  var clock = new THREE.Clock();
+  var _camRight = new THREE.Vector3();
+  var _camUp = new THREE.Vector3();
+  var _camFwd = new THREE.Vector3();
+  var burstStarAbsorb = 0;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (paused) return;
+    var dt = Math.min(clock.getDelta(), 0.05);
+    var t = clock.elapsedTime;
+
+    updatePrelude(t);
+    updateCamera(t);
+
+    // During prelude: orb is invisible, no input affects it
+    var preludeMask = prelude.active ? 0 : 1;
+
+    // ── Key-driven orb acceleration (relative to camera) ──
+    // Arrow keys apply thrust. Friction decays velocity over time.
+    // Heavier inertia = more mass-feel as orb grows.
+    var thrust = 0.12;
+    var friction = 0.94;
+    var sizeRatio = orb.currentHorizon / EVENT_HORIZON;
+    var mass = sizeRatio; // direct proportional — bigger = much heavier
+    var accel = thrust / mass;
+
+    camera.matrixWorld.extractBasis(_camRight, _camUp, _camFwd);
+    if (keys.left)  orb.vel.addScaledVector(_camRight, -accel * dt);
+    if (keys.right) orb.vel.addScaledVector(_camRight, accel * dt);
+    if (keys.up)    orb.vel.addScaledVector(_camUp, accel * dt);
+    if (keys.down)  orb.vel.addScaledVector(_camUp, -accel * dt);
+    if (keys.fwd)   orb.vel.addScaledVector(_camFwd, accel * dt);
+    if (keys.back)  orb.vel.addScaledVector(_camFwd, -accel * dt);
+    // ── Joystick analog input — applies same thrust scaled by magnitude ──
+    if (stick.active) {
+      orb.vel.addScaledVector(_camRight, stick.x * accel * dt);
+      orb.vel.addScaledVector(_camUp, stick.y * accel * dt);
+    }
+    // ── Void drag: physically push the black hole ──
+    // Screen delta in pixels → camera-relative thrust. Stale deltas decay.
+    if (voidDrag.active && (voidDrag.deltaX !== 0 || voidDrag.deltaY !== 0)) {
+      // Decay older deltas — if no movement for >100ms, drag ceases applying thrust
+      var freshness = Math.max(0, 1 - (t - voidDrag.lastMoveTime) * 10);
+      // Convert pixel delta to thrust. ~1px → small force; larger sweep → stronger.
+      // Scale by accel so it integrates the same as other inputs.
+      var dragGain = accel * 0.06 * freshness;
+      orb.vel.addScaledVector(_camRight, voidDrag.deltaX * dragGain * dt);
+      orb.vel.addScaledVector(_camUp, -voidDrag.deltaY * dragGain * dt);  // screen Y inverted
+      // Consume delta so it doesn't double-apply
+      voidDrag.deltaX *= 0.85;
+      voidDrag.deltaY *= 0.85;
+    }
+
+    // Apply friction (heavier objects shed velocity more slowly)
+    var fricStep = Math.pow(friction, dt * 60);
+    orb.vel.multiplyScalar(fricStep);
+
+    // Cap velocity
+    var vMag = orb.vel.length();
+    var vMax = 0.08 / Math.sqrt(sizeRatio);
+    if (vMag > vMax) orb.vel.multiplyScalar(vMax / vMag);
+
+    // Integrate position
+    orb.pos.addScaledVector(orb.vel, dt * 60);
+
+    // Soft boundary — pull back if drifting too far
+    var distFromOrigin = orb.pos.length();
+    var maxDrift = 4.5;
+    if (distFromOrigin > maxDrift) {
+      var pullBack = orb.pos.clone().normalize().multiplyScalar(-(distFromOrigin - maxDrift) * 0.05);
+      orb.vel.add(pullBack);
+    }
+
+    // ══════════════════════════════════════════════════════
+    // PERSONALIZATION — silently learn the player
+    // Active during prelude and through era II. After that,
+    // the system has a profile of you.
+    // ══════════════════════════════════════════════════════
+    samplePersonalization(t, dt);
+    sampleColorResonance(colArr, pGeo.attributes.position.array, PARTICLE_COUNT);
+    // Chime: only after era I begins (so prelude stays silent musically)
+    if (!prelude.active) {
+      triggerChimeForMovement(t);
+      replayMelody(t, era.current);
+    }
+
+    // ── Push orbital memory points to particle shader ──
+    // Use the 4 most recent memory points (newest = strongest)
+    var mps = personalization.memoryPoints;
+    var memSlots = [pMat.uniforms.uMemPoint0, pMat.uniforms.uMemPoint1, pMat.uniforms.uMemPoint2, pMat.uniforms.uMemPoint3];
+    var memStr = pMat.uniforms.uMemStrengths.value;
+    for (var msi = 0; msi < 4; msi++) {
+      var slotIdx = mps.length - 1 - msi; // newest first
+      if (slotIdx >= 0) {
+        memSlots[msi].value.copy(mps[slotIdx].pos);
+        // Newer memories pull harder; fade with age
+        var age = t - mps[slotIdx].t;
+        memStr.setComponent(msi, Math.max(0, 1 - age / 120) * (1 - msi * 0.15));
+      } else {
+        memSlots[msi].value.set(999, 999, 999); // far away = no effect
+        memStr.setComponent(msi, 0);
+      }
+    }
+    // Memory becomes active when we have at least 4 points (after ~8s of movement)
+    var memActiveTarget = mps.length >= 4 ? 1 : 0;
+    pMat.uniforms.uMemoryActive.value += (memActiveTarget - pMat.uniforms.uMemoryActive.value) * dt * 0.5;
+
+    // ── Push favorite hue (once locked) ──
+    if (personalization.targetHueLocked) {
+      pMat.uniforms.uFavoriteHue.value = personalization.dominantHue;
+      // Amplify ramps up after lock — universe responds within seconds, not minutes.
+      // Higher rate so the takeover is FELT before the taking arrives.
+      pMat.uniforms.uHueAmplify.value += (1 - pMat.uniforms.uHueAmplify.value) * dt * 0.35;
+    }
+
+    // ── KATAMARI ABSORPTION ──
+    // Growth happens when the orb moves through dense particle regions.
+    // Slow, deliberate accumulation — this should be a journey.
+    var dFromOrigin = orb.pos.length();
+    var density = Math.exp(-dFromOrigin * dFromOrigin * 0.25);
+    // Movement multiplier
+    var movement = Math.min(1, orb.vel.length() * 18);
+    // Era I growth is dramatically slower — player should sit in beauty
+    var eraGrowthMul = era.current === 0 ? 0.25 : 1.0;
+    var absorbRate = density * (0.03 + movement * 0.35) * eraGrowthMul;
+    // Larger orb covers more area, but with diminishing returns
+    var areaFactor = (orb.currentHorizon / EVENT_HORIZON);
+    areaFactor = Math.pow(areaFactor, 0.5) * 0.3 + 0.7;
+    orb.absorbed += absorbRate * areaFactor * dt * preludeMask;
+
+    // Slower growth curve
+    orb.currentHorizon = EVENT_HORIZON * (1 + orb.absorbed * 0.25);
+
+    // Apply position and scale to all orb meshes
+    // Post-prelude: orb materializes over 2s — the void arrives, doesn't just appear
+    var appearScale = 1;
+    if (!prelude.active && prelude.endedAt !== undefined) {
+      var sinceEnd = t - prelude.endedAt;
+      appearScale = Math.min(1, sinceEnd / 2);
+      appearScale = appearScale * appearScale * (3 - 2 * appearScale); // smoothstep
+    } else if (prelude.active) {
+      appearScale = 0;
+    }
+    voidOrb.position.copy(orb.pos);
+    voidOrb.scale.setScalar(orb.currentHorizon * appearScale);
+    voidOrb.visible = appearScale > 0.001;
+    photonOrb.position.copy(orb.pos);
+    photonOrb.scale.setScalar(orb.currentHorizon * 1.18 * appearScale);
+    photonOrb.visible = voidOrb.visible;
+    haloOrb.position.copy(orb.pos);
+    haloOrb.scale.setScalar(orb.currentHorizon * 1.7 * appearScale);
+    haloOrb.visible = voidOrb.visible;
+
+    // ── Push uniforms ──
+    pMat.uniforms.uTime.value = t;
+    pMat.uniforms.uEventHorizon.value = orb.currentHorizon;
+    pMat.uniforms.uAbsorbRadius.value = orb.currentHorizon;
+    pMat.uniforms.uOrbPos.value.copy(orb.pos);
+    photonMat.uniforms.uTime.value = t;
+    haloMat2.uniforms.uTime.value = t;
+    starMat.uniforms.uTime.value = t;
+    for (var wmi = 0; wmi < wispMats.length; wmi++) {
+      wispMats[wmi].uniforms.uTime.value = t;
+    }
+    for (var fi = 0; fi < forceMats.length; fi++) {
+      forceMats[fi].uniforms.uTime.value = t;
+      forceMats[fi].uniforms.uOrbPos.value.copy(orb.pos);
+    }
+    // Push grid uniforms — gravity-bend the fabric of space
+    gridMat.uniforms.uTime.value = t;
+    gridMat.uniforms.uOrbPos.value.copy(orb.pos);
+    gridMat.uniforms.uAbsorbRadius.value = orb.currentHorizon;
+
+    // ══════════════════════════════════════════════════════
+    // ERA SYSTEMS
+    // ══════════════════════════════════════════════════════
+    if (!prelude.active) checkEraTransition(t);
+    updateTimeline(t);
+    var eraIdx = era.current;
+    var eraTime = t - era.enterTime;
+    setAudioForEra(eraIdx, eraTime, t);
+
+    // ── Era II+: particles drift attracted toward orb (sentience) ──
+    var sentienceTarget = eraIdx >= 1 ? Math.min(1, eraTime / 4) : 0;
+    if (eraIdx >= 2) sentienceTarget = 1;
+    pMat.uniforms.uSentience.value += (sentienceTarget - pMat.uniforms.uSentience.value) * dt * 0.5;
+
+    // ══════════════════════════════════════════════════════
+    // DIMENSIONAL EROSION
+    // Each era absorbs one dimension. Targets ramp slowly so
+    // the personal/selective taking lands first in each era.
+    // ══════════════════════════════════════════════════════
+    // Era II takes Color — global drain is GENTLE, the personal drain leads
+    var colorTarget = eraIdx >= 1 ? Math.min(0.35, eraTime / 30) : 0;
+    if (eraIdx >= 2) colorTarget = Math.min(1, 0.35 + (eraTime / 25));
+    if (eraIdx >= 4) colorTarget = 1;
+    era.erosion.color += (colorTarget - era.erosion.color) * dt * 0.1;
+    // Era III takes Light
+    var lightTarget = eraIdx >= 2 ? Math.min(0.4, eraTime / 25) : 0;
+    if (eraIdx >= 3) lightTarget = Math.min(1, 0.4 + eraTime / 20);
+    if (eraIdx >= 5) lightTarget = 1;
+    era.erosion.light += (lightTarget - era.erosion.light) * dt * 0.1;
+    // Era IV takes Frequency
+    var freqTarget = eraIdx >= 3 ? Math.min(1, eraTime / 12) : 0;
+    if (eraIdx >= 4) freqTarget = 1;
+    era.erosion.frequency += (freqTarget - era.erosion.frequency) * dt * 0.15;
+    // Era V takes Motion
+    var motionTarget = eraIdx >= 4 ? Math.min(1, eraTime / 12) : 0;
+    if (eraIdx >= 5) motionTarget = 1;
+    era.erosion.motion += (motionTarget - era.erosion.motion) * dt * 0.15;
+    // Era VI takes Time
+    var timeTarget = eraIdx >= 5 ? Math.min(1, eraTime / 12) : 0;
+    if (eraIdx >= 6) timeTarget = 1;
+    era.erosion.time += (timeTarget - era.erosion.time) * dt * 0.15;
+    // Era VII takes Meaning
+    var meaningTarget = eraIdx >= 6 ? Math.min(1, eraTime / 10) : 0;
+    era.erosion.meaning += (meaningTarget - era.erosion.meaning) * dt * 0.15;
+
+    // Push color/light to particle + force materials
+    pMat.uniforms.uColorErosion.value = era.erosion.color;
+    pMat.uniforms.uLightErosion.value = era.erosion.light;
+    for (var fmIdx = 0; fmIdx < forceMats.length; fmIdx++) {
+      forceMats[fmIdx].uniforms.uColorErosion.value = era.erosion.color;
+      forceMats[fmIdx].uniforms.uLightErosion.value = era.erosion.light;
+    }
+    // Grid erodes too — spacetime itself drains as the void takes everything
+    gridMat.uniforms.uColorErosion.value = era.erosion.color;
+    gridMat.uniforms.uLightErosion.value = era.erosion.light;
+
+    // ══════════════════════════════════════════════════════
+    // BONDING — acknowledge what the universe has learned
+    // Small ephemeral text appears when personalization locks in.
+    // The player needs to perceive that something has been recognized
+    // before the void takes it away.
+    // ══════════════════════════════════════════════════════
+    if (!era._ackedColor && personalization.targetHueLocked && eraIdx >= 1) {
+      era._ackedColor = true;
+      // ── RECOGNITION: if this is a returning visitor, the piece knows ──
+      // First ack acknowledges memory across sessions before the local color one.
+      if (previousRun && !era._ackedReturning) {
+        era._ackedReturning = true;
+        showAck('the universe remembers you from before', 4500);
+        // Then the standard color ack a beat later, so it doesn't overlap
+        delayedAck('it learns your color again', 6000, 1, 2, 4000);
+      } else {
+        showAck('it learns your color', 4000);
+      }
+    }
+    if (!era._ackedMelody && personalization.melody.length >= 5 && eraIdx >= 1) {
+      era._ackedMelody = true;
+      delayedAck('it hears your pattern', 5500, 1, 2, 4000);
+    }
+    if (!era._ackedMemory && personalization.memoryPoints.length >= 8 && eraIdx >= 1) {
+      era._ackedMemory = true;
+      delayedAck('the universe keeps where you lingered', 12000, 1, 3, 4500);
+    }
+
+    // ══════════════════════════════════════════════════════
+    // SELECTIVE TAKING — each era takes one PERSONAL thing.
+    // ══════════════════════════════════════════════════════
+
+    // ── Era III: TAKES YOUR COLOR ──
+    var targetHueDrainTarget = 0;
+    if (eraIdx >= 2 && personalization.targetHueLocked) {
+      targetHueDrainTarget = Math.min(1, eraTime / 9);
+      // Audio whisper + perceptual ack at the moment color taking begins
+      if (eraTime > 0.5 && !era._colorTakingStarted) {
+        era._colorTakingStarted = true;
+        if (audioReady && audio.chime) {
+          audio.chime.triggerAttackRelease('Eb3', '2n', undefined, 0.08);
+        }
+        showAck('your color begins to leave', 4000);
+      }
+    }
+    if (eraIdx >= 3) targetHueDrainTarget = 1;
+    pMat.uniforms.uTargetHueDrain.value +=
+      (targetHueDrainTarget - pMat.uniforms.uTargetHueDrain.value) * dt * 0.25;
+
+    // ── Era IV: TAKES YOUR MELODY ──
+    if (eraIdx >= 3 && !personalization.melodyTaken) {
+      if (eraTime > 5) {
+        personalization.melodyTaken = true;
+        personalization.melodyReplayNext = 99999;
+        // The melody plays one final time, very quiet, then never again
+        if (audioReady && audio.chime && personalization.melody.length >= 5) {
+          for (var fn = 0; fn < 5; fn++) {
+            var finalNote = personalization.melody[fn].note;
+            try {
+              audio.chime.triggerAttackRelease(finalNote, '8n', Tone.now() + 0.2 + fn * 0.85, 0.04);
+            } catch (e) {}
+          }
+        }
+        showAck('your song goes quiet', 4500);
+      }
+    }
+
+    // ── Era V: TAKES YOUR MEMORY ──
+    if (eraIdx >= 4 && !personalization.memoryTaken) {
+      if (eraTime > 4) {
+        personalization.memoryTaken = true;
+        if (audioReady && audio.chime) {
+          audio.chime.triggerAttackRelease('C3', '2n', undefined, 0.08);
+        }
+        showAck('the places you touched disappear', 4500);
+      }
+    }
+    if (personalization.memoryTaken) {
+      var ms = pMat.uniforms.uMemStrengths.value;
+      ms.set(
+        Math.max(0, ms.x - dt * 0.15),
+        Math.max(0, ms.y - dt * 0.15),
+        Math.max(0, ms.z - dt * 0.15),
+        Math.max(0, ms.w - dt * 0.15)
+      );
+      pMat.uniforms.uMemoryActive.value = Math.max(0, pMat.uniforms.uMemoryActive.value - dt * 0.4);
+    }
+
+    // ── Era VI: TAKES YOUR MOVEMENT ──
+    var movementResistance = 0;
+    if (eraIdx >= 5 && personalization.dominantOctant >= 0) {
+      movementResistance = Math.min(1, eraTime / 6);
+      if (eraTime > 0.5 && !era._movementTakingStarted) {
+        era._movementTakingStarted = true;
+        if (audioReady && audio.chime) {
+          audio.chime.triggerAttackRelease('G2', '2n', undefined, 0.1);
+        }
+        showAck('your motion grows heavy', 4500);
+      }
+    }
+    if (movementResistance > 0.01) {
+      var dOctAng = personalization.dominantOctant * Math.PI / 4;
+      var dx = Math.cos(dOctAng), dy = Math.sin(dOctAng);
+      var alignment = orb.vel.x * dx + orb.vel.y * dy;
+      if (alignment > 0) {
+        var resist = alignment * movementResistance * 0.6;
+        orb.vel.x -= dx * resist * dt * 8;
+        orb.vel.y -= dy * resist * dt * 8;
+      }
+      orb.vel.x -= dx * movementResistance * dt * 0.02;
+      orb.vel.y -= dy * movementResistance * dt * 0.02;
+    }
+
+    // ── MOTION EROSION (era V): time scale modulates erratically ──
+    // Random freezes inject pauses. Time multiplier varies wildly.
+    var timeScale = 1.0;
+    if (era.erosion.motion > 0.01) {
+      // Random brief freezes
+      if (Math.random() < dt * 3 * era.erosion.motion) {
+        timeScale = 0.05; // near-freeze
+      } else {
+        timeScale = 1.0 - era.erosion.motion * 0.3 + Math.sin(t * 4) * 0.2 * era.erosion.motion;
+      }
+    }
+    // ── TIME EROSION (era VI): time scale wildly varies ──
+    if (era.erosion.time > 0.01) {
+      var dilation = Math.sin(t * 0.3) * 2 + Math.sin(t * 1.7) * 0.5;
+      timeScale *= mix(1.0, 0.4 + dilation, era.erosion.time);
+    }
+    // Apply timeScale to particle uTime advancement
+    if (!pMat.uniforms.uVirtualTime) {
+      pMat.uniforms.uVirtualTime = { value: 0 };
+    }
+    pMat.uniforms.uTime.value = t * (1 - era.erosion.motion * 0.3 - era.erosion.time * 0.4) + Math.sin(t) * era.erosion.time * 2;
+
+    // ── Era III+: light rays' lifecycle accelerates (faster emit/die) ──
+    // Pass through arc life updates above — we modify localT multiplier below
+
+    // ── Era IV+: stars dislodge and orbit player ──
+    var starOrbitStr = eraIdx >= 3 ? Math.min(1, eraTime / 6) : 0;
+    if (eraIdx >= 4) starOrbitStr = 1;
+    // ── Era V+: stars accelerate toward orb (consumed) ──
+    var starConsumeStr = eraIdx >= 4 ? Math.min(1, eraTime / 8) : 0;
+    if (eraIdx >= 5) starConsumeStr = 1;
+
+    if (starOrbitStr > 0.01 || starConsumeStr > 0.01) {
+      var sPosAttr = starGeo.attributes.position.array;
+      var sAliveAttr = starGeo.attributes.aAlive.array;
+      var orbX = orb.pos.x, orbY = orb.pos.y, orbZ = orb.pos.z;
+      for (var sii = 0; sii < STAR_COUNT; sii++) {
+        if (sAliveAttr[sii] < 0.01) continue;
+        var bx = starBasePos[sii * 3];
+        var by = starBasePos[sii * 3 + 1];
+        var bz = starBasePos[sii * 3 + 2];
+
+        // Slow orbit around orb (era IV)
+        var orbitSpeed = 0.04 + (sii % 50) * 0.0008;
+        var phaseOff = sii * 0.31;
+        var ang = t * orbitSpeed + phaseOff;
+        // Mix base position with orbital displacement
+        var rad = Math.sqrt(bx * bx + bz * bz);
+        var rotX = Math.cos(ang) * rad;
+        var rotZ = Math.sin(ang) * rad;
+        var mixX = bx * (1 - starOrbitStr) + rotX * starOrbitStr;
+        var mixZ = bz * (1 - starOrbitStr) + rotZ * starOrbitStr;
+
+        // Era V+: pull toward orb position over time
+        if (starConsumeStr > 0.01) {
+          var dToOrb = Math.sqrt((mixX - orbX) ** 2 + (by - orbY) ** 2 + (mixZ - orbZ) ** 2);
+          if (dToOrb < orb.currentHorizon * 6) {
+            // Already close — accelerate consumption
+            var pullF = starConsumeStr * 0.02 * (1 - dToOrb / (orb.currentHorizon * 6));
+            mixX += (orbX - mixX) * pullF;
+            mixZ += (orbZ - mixZ) * pullF;
+            var byNew = by + (orbY - by) * pullF;
+            // Consume if very close
+            if (dToOrb < orb.currentHorizon * 1.3) {
+              sAliveAttr[sii] = Math.max(0, sAliveAttr[sii] - dt * 2);
+            }
+            sPosAttr[sii * 3] = mixX;
+            sPosAttr[sii * 3 + 1] = byNew;
+            sPosAttr[sii * 3 + 2] = mixZ;
+            continue;
+          }
+          // Random dimming/death (era IV)
+          if (eraIdx >= 3 && Math.random() < dt * 0.005) {
+            sAliveAttr[sii] = 0;
+          }
+        }
+
+        sPosAttr[sii * 3] = mixX;
+        sPosAttr[sii * 3 + 1] = by;
+        sPosAttr[sii * 3 + 2] = mixZ;
+      }
+      starGeo.attributes.position.needsUpdate = true;
+      starGeo.attributes.aAlive.needsUpdate = true;
+    }
+
+    // ── Star light ray emission — era IV+: stars emit light toward orb ──
+    if (eraIdx >= 3) {
+      var sPosArr = starGeo.attributes.position.array;
+      var sAliveArr = starGeo.attributes.aAlive.array;
+      var sColArr = starGeo.attributes.aColor.array;
+
+      // Spawn new rays randomly from nearby stars
+      var spawnRate = (eraIdx - 2) * 0.4;
+      if (Math.random() < dt * spawnRate) {
+        // Pick a random alive star near the orb
+        for (var attempt = 0; attempt < 20; attempt++) {
+          var ti = Math.floor(Math.random() * STAR_COUNT);
+          if (sAliveArr[ti] < 0.5) continue;
+          var sx = sPosArr[ti * 3], sy = sPosArr[ti * 3 + 1], sz = sPosArr[ti * 3 + 2];
+          var ddx = sx - orb.pos.x, ddy = sy - orb.pos.y, ddz = sz - orb.pos.z;
+          var sd = Math.sqrt(ddx*ddx + ddy*ddy + ddz*ddz);
+          if (sd > 22) continue;
+          // Find free ray slot
+          for (var rj = 0; rj < MAX_STAR_RAYS; rj++) {
+            if (!starRayState[rj].active) {
+              starRayState[rj].active = true;
+              starRayState[rj].starIdx = ti;
+              starRayState[rj].age = 0;
+              starRayState[rj].maxAge = 1.5 + Math.random() * 2.5;
+              break;
+            }
+          }
+          break;
+        }
+      }
+
+      // Update active rays
+      for (var rk = 0; rk < MAX_STAR_RAYS; rk++) {
+        var rs = starRayState[rk];
+        if (!rs.active) {
+          starRayAlphas[rk * 2] = 0;
+          starRayAlphas[rk * 2 + 1] = 0;
+          continue;
+        }
+        rs.age += dt;
+        if (rs.age >= rs.maxAge) {
+          rs.active = false;
+          starRayAlphas[rk * 2] = 0;
+          starRayAlphas[rk * 2 + 1] = 0;
+          continue;
+        }
+        var prog = rs.age / rs.maxAge;
+        // Star endpoint (moves as star moves)
+        var siIdx = rs.starIdx;
+        if (sAliveArr[siIdx] < 0.5) {
+          rs.active = false;
+          starRayAlphas[rk * 2] = 0;
+          starRayAlphas[rk * 2 + 1] = 0;
+          continue;
+        }
+        var startX = sPosArr[siIdx * 3];
+        var startY = sPosArr[siIdx * 3 + 1];
+        var startZ = sPosArr[siIdx * 3 + 2];
+        // Ray reaches toward orb — grows over its lifetime
+        var reach = Math.min(1, prog * 1.8);
+        var endX = startX + (orb.pos.x - startX) * reach;
+        var endY = startY + (orb.pos.y - startY) * reach;
+        var endZ = startZ + (orb.pos.z - startZ) * reach;
+        starRayPositions[rk * 6]     = startX;
+        starRayPositions[rk * 6 + 1] = startY;
+        starRayPositions[rk * 6 + 2] = startZ;
+        starRayPositions[rk * 6 + 3] = endX;
+        starRayPositions[rk * 6 + 4] = endY;
+        starRayPositions[rk * 6 + 5] = endZ;
+        // Colors: from star color, brighter toward orb
+        var srCol = [sColArr[siIdx * 3], sColArr[siIdx * 3 + 1], sColArr[siIdx * 3 + 2]];
+        var alphaCurve = Math.sin(prog * Math.PI);
+        starRayColors[rk * 6]     = srCol[0];
+        starRayColors[rk * 6 + 1] = srCol[1];
+        starRayColors[rk * 6 + 2] = srCol[2];
+        starRayColors[rk * 6 + 3] = srCol[0] * 1.5;
+        starRayColors[rk * 6 + 4] = srCol[1] * 1.5;
+        starRayColors[rk * 6 + 5] = srCol[2] * 1.5;
+        starRayAlphas[rk * 2]     = alphaCurve * 0.4;
+        starRayAlphas[rk * 2 + 1] = alphaCurve * 0.9;
+
+        // If ray reaches orb, absorb the star
+        if (reach >= 0.98) {
+          sAliveArr[siIdx] = 0;
+          orb.absorbed += 0.4; // mass boost from star
+          rs.active = false;
+          // Quick flash
+          burstStarAbsorb = 0.15;
+        }
+      }
+      starRayGeo.attributes.position.needsUpdate = true;
+      starRayGeo.attributes.color.needsUpdate = true;
+      starRayGeo.attributes.alpha.needsUpdate = true;
+    }
+
+    // ── Era V+: composite tears, grain, CA ramp ──
+    var tearsTarget = eraIdx >= 4 ? Math.min(1, eraTime / 5) : 0;
+    if (eraIdx >= 5) tearsTarget = Math.min(1, 0.8 + eraTime / 12);
+    compPass.material.uniforms.uTears.value +=
+      (tearsTarget - compPass.material.uniforms.uTears.value) * dt * 0.3;
+
+    // CA ramp: gentle at first, dramatic by era VI
+    var caTarget = 1.0;
+    if (eraIdx >= 1) caTarget = 1.3;
+    if (eraIdx >= 3) caTarget = 1.6;
+    if (eraIdx >= 4) caTarget = 2.0;
+    if (eraIdx >= 5) caTarget = 3.0;
+    if (eraIdx >= 6) caTarget = 4.5;
+    compPass.material.uniforms.uCAMul.value +=
+      (caTarget - compPass.material.uniforms.uCAMul.value) * dt * 0.4;
+
+    // Vignette tightens
+    var vigTarget = 1.0;
+    if (eraIdx >= 2) vigTarget = 1.2;
+    if (eraIdx >= 4) vigTarget = 1.5;
+    if (eraIdx >= 5) vigTarget = 1.8;
+    if (eraIdx >= 6) vigTarget = 2.5;
+    compPass.material.uniforms.uVigTight.value +=
+      (vigTarget - compPass.material.uniforms.uVigTight.value) * dt * 0.3;
+
+    // ── Era VI: inversion — world becomes ghostly ──
+    var invTarget = eraIdx >= 5 ? Math.min(1, eraTime / 6) : 0;
+    if (eraIdx >= 6) invTarget = 1;
+    compPass.material.uniforms.uInversion.value +=
+      (invTarget - compPass.material.uniforms.uInversion.value) * dt * 0.25;
+
+    compPass.material.uniforms.uEra.value = eraIdx;
+
+    // ── Era III+: auto-rotation reverses direction unpredictably ──
+    if (eraIdx >= 2) {
+      if (Math.random() < dt * 0.08) orbit.autoDir *= -1;
+    }
+
+    // ── Era V+: camera frame instability — random hard offsets ──
+    if (eraIdx >= 4) {
+      if (Math.random() < dt * (eraIdx >= 5 ? 0.8 : 0.4)) {
+        orbit.glitchOffsetX = (Math.random() - 0.5) * 0.3;
+        orbit.glitchOffsetY = (Math.random() - 0.5) * 0.3;
+        setTimeout(function () { orbit.glitchOffsetX = 0; orbit.glitchOffsetY = 0; }, 60 + Math.random() * 80);
+      }
+    }
+
+    // ── Era VI+: void pulses with own rhythm (independent) ──
+    if (eraIdx >= 5) {
+      var voidPulse = 1 + Math.sin(t * 0.7) * 0.06 * Math.min(1, eraTime / 4);
+      voidOrb.scale.setScalar(orb.currentHorizon * voidPulse);
+      photonOrb.scale.setScalar(orb.currentHorizon * 1.18 * voidPulse);
+      haloOrb.scale.setScalar(orb.currentHorizon * 1.7 * voidPulse);
+    }
+
+    // ── Era VII: APOTHEOSIS — the insane moment ──
+    if (eraIdx >= 6) {
+      var apothT = t - era.apothStartTime;
+
+      // Phase 1 (0-5s): camera approaches the void
+      // Phase 2 (5-6.5s): WHITEOUT — sudden hard cut
+      // Phase 3 (6.5-12s): inverted universe — void is bright, world is dark
+      // Phase 4 (12-18s): collapse back to single void filling frame, then black
+
+      if (apothT < 5) {
+        orbit.tDist = Math.max(2, 5 - apothT * 0.6);
+      } else if (apothT < 6.5) {
+        // WHITEOUT
+        if (!era.whiteoutTriggered) {
+          era.whiteoutTriggered = true;
+          audioWhiteout();
+        }
+        var wPhase = (apothT - 5) / 1.5;
+        compPass.material.uniforms.uWhiteout.value = Math.sin(wPhase * Math.PI);
+        orbit.tDist = 1.8;
+      } else if (apothT < 12) {
+        compPass.material.uniforms.uWhiteout.value = 0;
+        // Inverted universe
+        compPass.material.uniforms.uInvertColors.value = Math.min(1, (apothT - 6.5) / 1.5);
+        orbit.tDist = 2.5 + Math.sin((apothT - 6.5) * 0.3) * 0.5;
+      } else {
+        // Collapse back — void fills frame
+        var collapseT = (apothT - 12) / 6;
+        compPass.material.uniforms.uInvertColors.value = Math.max(0, 1 - collapseT * 2);
+        orbit.tDist = Math.max(0.8, 2.5 - collapseT * 2);
+        // Vignette fully tightens
+      }
+    }
+
+    // ── UI corruption — Era V+: HUD letter-spacing breathes erratically ──
+    if (eraIdx >= 4) {
+      var jitter = (Math.random() - 0.5) * 0.3 * (eraIdx - 3);
+      eraHudEl.style.letterSpacing = (0.5 + jitter) + 'em';
+      if (Math.random() < dt * 2 && eraIdx >= 5) {
+        eraHudNum.style.opacity = String(0.2 + Math.random() * 0.4);
+      }
+    }
+    // Era VI+: title font drift
+    if (eraIdx >= 5) {
+      var fontDrift = Math.sin(t * 3) * 0.1 + (Math.random() - 0.5) * 0.2;
+      titleNameEl.style.letterSpacing = (0.6 + fontDrift) + 'em';
+    }
+    // Era VII: HUD dissolution
+    if (eraIdx >= 6 && (t - era.apothStartTime) > 4) {
+      var dissolveFade = Math.max(0, 1 - (t - era.apothStartTime - 4) / 4);
+      eraHudEl.style.opacity = String(dissolveFade);
+      // Joystick also fades — controls fall away
+      if (IS_TOUCH && joystickEl) {
+        joystickEl.style.opacity = String(dissolveFade * 0.6);
+      }
+      // Timeline fades too
+      if (timelineEl) {
+        timelineEl.style.opacity = String(dissolveFade * 0.85);
+      }
+    }
+
+    // ── Arc lifecycle — each arc emits and dies independently ──
+    // Era III+ compresses the cycle (faster emit/die)
+    var lifeSpeed = 1.0;
+    if (eraIdx >= 2) lifeSpeed = 1.6;
+    if (eraIdx >= 4) lifeSpeed = 2.2;
+    for (var li = 0; li < arcLives.length; li++) {
+      var le = arcLives[li];
+      var fullCycle = le.fadeIn + le.hold + le.fadeOut + le.deadFor;
+      var localT = ((t * lifeSpeed - le.startTime) % fullCycle + fullCycle) % fullCycle;
+
+      var life;
+      if (localT < le.fadeIn) {
+        life = localT / le.fadeIn;
+        life = life * life * (3.0 - 2.0 * life); // smoothstep
+      } else if (localT < le.fadeIn + le.hold) {
+        life = 1.0;
+      } else if (localT < le.fadeIn + le.hold + le.fadeOut) {
+        var fo = (localT - le.fadeIn - le.hold) / le.fadeOut;
+        life = 1.0 - fo * fo * (3.0 - 2.0 * fo);
+      } else {
+        life = 0.0;
+      }
+
+      le.haloMat.uniforms.uLife.value = life;
+      le.coreMat.uniforms.uLife.value = life;
+    }
+
+    for (var ri = 0; ri < ringGroups.length; ri++) {
+      var rg = ringGroups[ri];
+      if (rg.axis === 'z') rg.group.rotation.z += rg.speed;
+      else if (rg.axis === 'x') rg.group.rotation.x += rg.speed;
+      else rg.group.rotation.y += rg.speed;
+    }
+    renderPipe(t);
+  }
+  animate();
+
+  window.addEventListener('resize', function () {
+    W = window.innerWidth; H = window.innerHeight;
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    renderer.setSize(W, H);
+    PR = Math.min(window.devicePixelRatio, 2);
+    mainRT.setSize(Math.floor(W * PR), Math.floor(H * PR));
+    bloom1.setSize(Math.floor(W * PR * bloomBase), Math.floor(H * PR * bloomBase));
+    bloom2.setSize(Math.floor(W * PR * bloomBase * 0.5), Math.floor(H * PR * bloomBase * 0.5));
+    bloom3.setSize(Math.floor(W * PR * bloomBase * 0.25), Math.floor(H * PR * bloomBase * 0.25));
+    compositeRT.setSize(Math.floor(W * PR), Math.floor(H * PR));
+    historyRT.setSize(Math.floor(W * PR), Math.floor(H * PR));
+    historySwap.setSize(Math.floor(W * PR), Math.floor(H * PR));
+    compPass.material.uniforms.res.value.set(W, H);
+  });
+
+  } // end initScene
+})();
+</script>
+</body>
+</html>

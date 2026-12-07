@@ -19,7 +19,7 @@ for f in sorted(os.listdir(DESIGN)):
     m = re.match(r'Case-([a-z]+)\.dc\.html$', f)
     if m:
         ROUTES['Case-' + m.group(1)] = (f'work/{m.group(1)}.html', f'/work/{m.group(1)}')
-COMPONENTS = ['Halftone', 'Ticker', 'LogoSting']
+COMPONENTS = ['Halftone', 'Ticker', 'LogoSting', 'Embed']
 ASSET_EXT = {f.split('.')[0]: f for f in os.listdir(ASSETS)}
 
 
@@ -27,6 +27,7 @@ def rewrite(text):
     text = re.sub(r'(Main|Work|Studio|Case-[a-z]+)\.dc\.html(#[\w-]+)?', lambda m: ROUTES[m.group(1)][1] + (m.group(2) or ''), text)
     text = re.sub(r'/?_blob/([0-9a-f]{32})', lambda m: '/assets/' + ASSET_EXT[m.group(1)], text)
     text = text.replace("'/_blob/'", "'/assets/'")
+    text = text.replace('https://jenseits-puce.vercel.app/play/', '/play/')
     text = re.sub(r"(['\"])([0-9a-f]{32})\1", lambda m: m.group(1) + ASSET_EXT.get(m.group(2), m.group(2)) + m.group(1), text)
     return text
 

@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-12-07T15:40:00Z"
  },
- "title": "Jenseits — Landing Page",
+ "title": "Jenseits \u2014 Landing Page",
  "launch": {
   "view": "canvas"
  },
@@ -15,7 +15,7 @@
    "y": 0,
    "w": 1440,
    "h": 8000,
-   "title": "Jenseits — Home (prototype)",
+   "title": "Jenseits \u2014 Home (prototype)",
    "expand": "fill",
    "is_interactive": true
   },
@@ -24,7 +24,7 @@
    "y": 0,
    "w": 1440,
    "h": 6050,
-   "title": "Case study — yuánfèn 缘分",
+   "title": "Case study \u2014 yu\u00e1nf\u00e8n \u7f18\u5206",
    "expand": "fill",
    "is_interactive": true
   },
@@ -33,7 +33,7 @@
    "y": 0,
    "w": 1440,
    "h": 5910,
-   "title": "Case study — Untitled (I–VIII)",
+   "title": "Case study \u2014 Untitled (I\u2013VIII)",
    "expand": "fill",
    "is_interactive": true
   },
@@ -42,7 +42,7 @@
    "y": 0,
    "w": 960,
    "h": 560,
-   "title": "Component — live halftone render",
+   "title": "Component \u2014 live halftone render",
    "is_interactive": true
   },
   "Ticker.dc.html": {
@@ -50,7 +50,7 @@
    "y": 680,
    "w": 360,
    "h": 160,
-   "title": "Component — clock / timecode / code ticker",
+   "title": "Component \u2014 clock / timecode / code ticker",
    "is_interactive": true
   },
   "LogoSting.dc.html": {
@@ -58,7 +58,7 @@
    "y": 960,
    "w": 1280,
    "h": 790,
-   "title": "Component — logo sting (full + compact nav mark)",
+   "title": "Component \u2014 logo sting (full + compact nav mark)",
    "is_interactive": true
   },
   "Case-cbs.dc.html": {
@@ -66,7 +66,7 @@
    "y": 6550,
    "w": 1440,
    "h": 8000,
-   "title": "Case study — CBS Sports",
+   "title": "Case study \u2014 CBS Sports",
    "expand": "fill",
    "is_interactive": true
   },
@@ -74,8 +74,8 @@
    "x": 3040,
    "y": 6550,
    "w": 1440,
-   "h": 7229,
-   "title": "Case study — Public .com",
+   "h": 8000,
+   "title": "Case study \u2014 Public .com",
    "expand": "fill",
    "is_interactive": true
   },
@@ -84,7 +84,7 @@
    "y": 6550,
    "w": 1440,
    "h": 6951,
-   "title": "Case study — Fubo Sports Network",
+   "title": "Case study \u2014 Fubo Sports Network",
    "expand": "fill",
    "is_interactive": true
   },
@@ -93,7 +93,7 @@
    "y": 6550,
    "w": 1440,
    "h": 8000,
-   "title": "Case study — Cash App",
+   "title": "Case study \u2014 Cash App",
    "expand": "fill",
    "is_interactive": true
   },
@@ -102,7 +102,7 @@
    "y": 6550,
    "w": 1440,
    "h": 5638,
-   "title": "Case study — Career Builder",
+   "title": "Case study \u2014 Career Builder",
    "expand": "fill",
    "is_interactive": true
   },
@@ -111,7 +111,7 @@
    "y": 6550,
    "w": 1440,
    "h": 5741,
-   "title": "Case study — MS Max",
+   "title": "Case study \u2014 MS Max",
    "expand": "fill",
    "is_interactive": true
   },
@@ -120,7 +120,7 @@
    "y": 6550,
    "w": 1440,
    "h": 7747,
-   "title": "Case study — Intuit Employer Brand",
+   "title": "Case study \u2014 Intuit Employer Brand",
    "expand": "fill",
    "is_interactive": true
   },
@@ -129,7 +129,7 @@
    "y": 6550,
    "w": 1440,
    "h": 7117,
-   "title": "Case study — PBS Space Time",
+   "title": "Case study \u2014 PBS Space Time",
    "expand": "fill",
    "is_interactive": true
   },
@@ -138,7 +138,7 @@
    "y": 6550,
    "w": 1440,
    "h": 7822,
-   "title": "Case study — Verneek AI",
+   "title": "Case study \u2014 Verneek AI",
    "expand": "fill",
    "is_interactive": true
   },
@@ -146,8 +146,8 @@
    "x": 6080,
    "y": 0,
    "w": 1440,
-   "h": 3700,
-   "title": "Jenseits — Work index",
+   "h": 3365,
+   "title": "Jenseits \u2014 Work index",
    "expand": "fill",
    "is_interactive": true
   },
@@ -155,9 +155,35 @@
    "x": 7600,
    "y": 0,
    "w": 1440,
-   "h": 5255,
-   "title": "Jenseits — Studio",
+   "h": 5163,
+   "title": "Jenseits \u2014 Studio",
    "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-yf.dc.html": {
+   "x": 15200,
+   "y": 6550,
+   "w": 1440,
+   "h": 8000,
+   "title": "Case study \u2014 Yahoo Finance",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Case-amity.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 6200,
+   "title": "Case study \u2014 Ask Me in Ten Years",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Embed.dc.html": {
+   "x": 4560,
+   "y": 1870,
+   "w": 960,
+   "h": 540,
+   "title": "Component \u2014 in-page embed (live piece, game or film)",
    "is_interactive": true
   }
  },
@@ -167,9 +193,12 @@
   "Studio.dc.html",
   "Case-yuanfen.dc.html",
   "Case-voidmatter.dc.html",
+  "Case-amity.dc.html",
   "Halftone.dc.html",
   "Ticker.dc.html",
   "LogoSting.dc.html",
+  "Embed.dc.html",
+  "Case-yf.dc.html",
   "Case-cbs.dc.html",
   "Case-public.dc.html",
   "Case-fubo.dc.html",
@@ -186,7 +215,7 @@
    "y": 6250,
    "text": "Case studies",
    "kind": "title1",
-   "maxW": 13600
+   "maxW": 15120
   },
   "site": {
    "x": 6080,

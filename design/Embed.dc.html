@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Embed — play a live piece or film in the page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.emb-go{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.emb-poster:hover .emb-go,.emb-poster:focus-visible .emb-go{transform:scale(1.06)}
+.emb-poster img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1),filter .6s}
+.emb-poster:hover img{transform:scale(1.03);filter:brightness(.8)}
+.emb-poster:focus-visible{outline:3px solid #e23a2e;outline-offset:-3px}
+.emb-bar button,.emb-bar a{font:500 13px 'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;min-height:36px;padding:0 12px;border:1px solid rgba(243,243,241,.28);border-radius:8px;background:rgba(18,18,18,.82);color:#f3f3f1;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
+.emb-bar button:hover,.emb-bar a:hover{background:#f3f3f1;color:#121212}
+@media (max-width:600px){.emb-note{display:none}.emb-title{font-size:26px!important}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" style="position:relative;width:100%;aspect-ratio:{{ ratio }};background:#000;border-radius:12px;overflow:hidden;color:#f3f3f1">
+<sc-if value="{{ off }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="emb-poster" onClick="{{ start }}" aria-label="{{ cta }}: {{ title }}" style="position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;color:inherit;cursor:pointer;text-align:left;font:inherit">
+<img src="{{ poster }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%)"></span>
+<span style="position:absolute;left:28px;right:28px;bottom:26px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px">
+<sc-if value="{{ words }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font:500 12px 'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfcfcc">{{ label }}</span>
+<span class="emb-title" style="font:300 clamp(28px,3.4vw,48px)/1 'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-0.03em">{{ title }}</span>
+<span class="emb-note" style="font:400 14px/1.4 'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#cfcfcc;max-width:520px">{{ note }}</span>
+</span></sc-if>
+<span class="emb-go" style="display:flex;align-items:stretch;background:#f3f3f1;color:#121212;border-radius:10px;overflow:hidden;font:600 16px 'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;flex-shrink:0">
+<span style="display:flex;align-items:center;padding:14px 18px">{{ cta }}</span>
+<span style="display:flex;align-items:center;padding:0 16px;background:#e23a2e;color:#f3f3f1"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z" fill="currentColor"/></svg></span>
+</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{ on }}" hint-placeholder-val="{{ false }}">
+<iframe ref="{{ setFrame }}" src="{{ src }}" title="{{ title }}" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; xr-spatial-tracking; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000"></iframe>
+<div class="emb-bar" style="position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2">
+<button type="button" onClick="{{ full }}" aria-label="Full screen">⤢ Full screen</button>
+<button type="button" onClick="{{ stop }}" aria-label="Close">✕</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"src":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"title":{"editor":"text","default":"Live piece"},"label":{"editor":"text","default":"Runs in this page"},"note":{"editor":"text","default":""},"cta":{"editor":"text","default":"Play here"},"ratio":{"editor":"text","default":"16/9"},"compact":{"editor":"boolean","default":false},"$preview":{"width":960,"height":540}}'>
+class Component extends DCLogic {
+  state = { on: false };
+  setRoot = (el) => { this.root = el; };
+  setFrame = (el) => { this.frame = el; if (el && !this.focused) { this.focused = true; setTimeout(() => { try { el.focus(); } catch (e) {} }, 300); } };
+  start = () => { this.focused = false; this.setState({ on: true }); };
+  stop = () => {
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    this.setState({ on: false });
+  };
+  full = () => {
+    const r = this.root; if (!r) return;
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (r.requestFullscreen) r.requestFullscreen().catch(() => {});
+      else if (r.webkitRequestFullscreen) r.webkitRequestFullscreen();
+    } catch (e) {}
+    if (this.frame) setTimeout(() => { try { this.frame.focus(); } catch (e) {} }, 200);
+  };
+  renderVals() {
+    const p = this.props, on = !!this.state.on;
+    return {
+      setRoot: this.setRoot, setFrame: this.setFrame, start: this.start, stop: this.stop, full: this.full,
+      on, off: !on, src: on ? (p.src || '') : '', poster: p.poster || '', title: p.title || 'Live piece',
+      words: !p.compact, label: p.label || 'Runs in this page', note: p.note || '', cta: p.cta || 'Play here', ratio: p.ratio || '16/9',
+    };
+  }
+}
+</script>
+</body>
+</html>
