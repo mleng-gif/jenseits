@@ -58,7 +58,7 @@ figure .pin{border-radius:0}
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" aria-hidden="true"></div><div style="position:sticky;top:0;z-index:80;height:0"><nav aria-label="Case study" class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px"><a href="/" aria-label="Jenseits, home" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#111111;border:1px solid rgba(255,255,255,.22);border-radius:0;overflow:hidden"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a><span class="mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px;color:#9a9a96">Case study 01 / 12 · Broadcast &amp; editorial systems</span><span style="display:flex;gap:8px"><a href="/work" class="btn back mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px"><span class="arr">←</span> All work</a><a href="/work/cbs" class="btn mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px">Next <span class="arr">→</span></a></span></nav></div>
 <header class="dk" style="position:relative;height:760px;overflow:hidden;background:#000000;color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end">
-<div style="position:absolute;inset:0"><dc-import name="Halftone" scene="work" field="/assets/8e6c2381bb06dba88924764a463f2068.jpg" poster="/assets/8e6c2381bb06dba88924764a463f2068.jpg" alt="Halftone render of a three-ticker intraday chart from the Yahoo Finance on-air package" height="760px" hint-size="100%,760px"></dc-import></div>
+<div style="position:absolute;inset:0"><dc-import name="Halftone" scene="work" field="/assets/0ba7deeb7967fb5fdb354348eaf05dd6.jpg" fieldm="/assets/94920f2b710d746f37644bcc8159262e.jpg" poster="/assets/0ba7deeb7967fb5fdb354348eaf05dd6.jpg" alt="Halftone render of the Yahoo Finance logo" height="760px" hint-size="100%,760px"></dc-import></div>
 <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 42%,rgba(0,0,0,.55) 62%,rgba(0,0,0,0) 82%),linear-gradient(to bottom,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 120px)"></div>
 <div style="position:relative;max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px;pointer-events:none">
 <span class="mono rise" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b4b4b0;animation-delay:.15s">Case study · On-air graphics · Editorial charts · 2026</span>
@@ -108,7 +108,7 @@ figure .pin{border-radius:0}
 <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 </div>
 </template>
-<script type="text/x-dc" data-for="Halftone" data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
+<script type="text/x-dc" data-for="Halftone" data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"fieldm":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
 class Component extends DCLogic {
   setCanvas = (el) => { this.canvas = el; };
   setRoot = (el) => { this.root = el; };
@@ -135,7 +135,7 @@ class Component extends DCLogic {
     this.resize();
     this.loop();
   }
-  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field) this.resize(); }
+  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field || prev.fieldm !== this.props.fieldm) this.resize(); }
   componentWillUnmount() {
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -274,7 +274,7 @@ class Component extends DCLogic {
   }
 
   loadWork() {
-    const src = this.props.field || '/assets/40cd087330a76e390cdae2fc401c3bd4.png';
+    const src = (this.props.fieldm && this.w < 2880 * this.s * 0.8) ? this.props.fieldm : (this.props.field || '/assets/40cd087330a76e390cdae2fc401c3bd4.png');
     if (this.wimg && this.wsrc === src) { this.buildWork(); return; }
     this.wsrc = src; this.wf = null;
     const img = new Image();

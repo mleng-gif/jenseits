@@ -108,7 +108,7 @@ figure .pin{border-radius:0}
 <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 </div>
 </template>
-<script type="text/x-dc" data-for="Halftone" data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
+<script type="text/x-dc" data-for="Halftone" data-props='{"scene":{"editor":"enum","options":["souls","ring","flow","work"],"default":"souls"},"height":{"editor":"text","default":"560px"},"field":{"editor":"text","default":""},"fieldm":{"editor":"text","default":""},"poster":{"editor":"text","default":""},"alt":{"editor":"text","default":""},"vx":{"editor":"float","default":null},"vy":{"editor":"float","default":null},"$preview":{"width":960,"height":560}}'>
 class Component extends DCLogic {
   setCanvas = (el) => { this.canvas = el; };
   setRoot = (el) => { this.root = el; };
@@ -135,7 +135,7 @@ class Component extends DCLogic {
     this.resize();
     this.loop();
   }
-  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field) this.resize(); }
+  componentDidUpdate(prev) { if (prev.scene !== this.props.scene || prev.field !== this.props.field || prev.fieldm !== this.props.fieldm) this.resize(); }
   componentWillUnmount() {
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -274,7 +274,7 @@ class Component extends DCLogic {
   }
 
   loadWork() {
-    const src = this.props.field || '/assets/40cd087330a76e390cdae2fc401c3bd4.png';
+    const src = (this.props.fieldm && this.w < 2880 * this.s * 0.8) ? this.props.fieldm : (this.props.field || '/assets/40cd087330a76e390cdae2fc401c3bd4.png');
     if (this.wimg && this.wsrc === src) { this.buildWork(); return; }
     this.wsrc = src; this.wf = null;
     const img = new Image();
