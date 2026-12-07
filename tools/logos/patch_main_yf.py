@@ -60,3 +60,31 @@ def patch(p):
 
 for p in sys.argv[1:]:
     patch(p)
+
+
+def patch_marquee(p):
+    """Swap the 'Seen on & made at' text crawl for the logo set (heights from the clientWall data)."""
+    s = open(p).read()
+    a = s.index('<div class="marq"'); a = s.index('>', a) + 1
+    b = s.index('</div>', a)
+    if '<img' in s[a:b]:
+        print('marquee already logos'); return
+    rows = re.findall(r"\['([^']+)', '([0-9a-f]{32}|)', (\d+)\]", s[s.index('const clientWall = ['):s.index('].map(([name, id, h])')])
+    assert len(rows) == 24, len(rows)
+    def item(n, i, h, hide):
+        ah = ' aria-hidden="true"' if hide else ''
+        if not i:
+            return f'<span{ah} style="flex-shrink:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">{n}</span>'
+        alt = '' if hide else n
+        return f'<img{ah} src="/_blob/{i}" alt="{alt}" loading="lazy" style="display:block;flex-shrink:0;height:{round(int(h) * 0.82)}px;width:auto">'
+    seq = ''.join(item(n, i, h, False) for n, i, h in rows) + ''.join(item(n, i, h, True) for n, i, h in rows)
+    s = s[:a] + '\n' + seq + '\n' + s[b:]
+    s = s.replace('<div class="marq" style="display:flex;width:max-content;gap:80px;padding-left:80px;font-size:24px;',
+                  '<div class="marq" style="animation-duration:70s;display:flex;align-items:center;width:max-content;gap:72px;padding-left:72px;font-size:24px;', 1)
+    assert 'align-items:center;width:max-content;gap:72px' in s
+    open(p, 'w').write(s)
+    print('marquee patched', p)
+
+
+for p in sys.argv[1:]:
+    patch_marquee(p)
