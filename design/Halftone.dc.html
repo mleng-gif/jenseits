@@ -7,21 +7,19 @@
 </head>
 <body>
 <x-dc>
-<!-- retro-future v1 -->
+<!-- nasa-1976 v1 -->
 <helmet>
 <style>
 body{margin:0}
 
-.stripes{display:grid;grid-template-rows:repeat(3,7px);gap:3px;padding:3px 0;background:#efe8d8}.stripes i:nth-child(1){background:#f0541e}.stripes i:nth-child(2){background:#f4a340}.stripes i:nth-child(3){background:#2f6e6c}
-header.dk>div:not([style*="absolute"]){position:relative;z-index:2}
-.orbit{position:absolute;z-index:1;right:-8%;top:-14%;width:min(64vw,880px);height:auto;opacity:.55;pointer-events:none;mix-blend-mode:screen}
-.orbit .spin{transform-origin:300px 300px;animation:orbit 90s linear infinite}.orbit .spin2{transform-origin:300px 300px;animation:orbit 40s linear infinite reverse}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.orbit .spin,.orbit .spin2{animation:none}}
-.serif{font-weight:700!important;letter-spacing:-0.015em!important}
+.serif{line-height:.98!important}h1.serif,p.serif,.serif.light{font-weight:300!important;letter-spacing:-0.045em!important}
+.mask{padding-bottom:.2em!important;margin-bottom:-.12em}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.grain{display:none!important}
+figure .pin{border-radius:0}
 </style>
 </helmet>
-<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#0e0c09">
+<div ref="{{ setRoot }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}" style="position:relative;width:100%;height:{{ height }};overflow:hidden;background:#000000">
 <img src="{{ src }}" alt="{{ alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block">
 <canvas ref="{{ setCanvas }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 </div>
@@ -71,7 +69,7 @@ class Component extends DCLogic {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     Object.assign(this, { w, h, dpr });
-    this.band = Math.max(6, Math.round(h / 105));
+    this.band = Math.max(7, Math.round(h / 92));
     this.step = 3;
     this.cols = Math.ceil(w / this.step) + 1;
     this.rows = Math.ceil(h / this.band);
@@ -249,33 +247,32 @@ class Component extends DCLogic {
     const { w, h, band, step, cols, rows, half } = this;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, ring || flow ? '#0e0c09' : '#16120d'); bg.addColorStop(1, ring || flow ? '#16120d' : '#0e0c09');
+    bg.addColorStop(0, ring || flow ? '#000000' : '#0a0a0a'); bg.addColorStop(1, ring || flow ? '#0a0a0a' : '#000000');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#f1e6cf';
+    ctx.fillStyle = '#ffffff';
+    const cell = band, nx = Math.ceil(w / cell) + 2;
+    ctx.beginPath();
     for (let b = 0; b < rows; b++) {
-      const yc = b * band + band / 2;
-      for (let i = 0; i < cols; i++) {
-        const x = i * step;
+      const yc = b * band + band / 2, off = (b % 2) * cell * 0.5;
+      for (let i = 0; i < nx; i++) {
+        const x = i * cell - off;
         let L = ring ? this.lumRing(x, yc, t) : flow ? this.lumFlow(x, yc, t) : work ? this.lumWork(x, yc, t) : this.lumSouls(x, yc, t);
         if (lens > 0.01) {
           const dx = x - mx, dy = yc - my;
           if (dy < 200 && dy > -200) L += lens * 0.5 * Math.exp(-(dx * dx + dy * dy) / 14000);
         }
-        half[i] = Math.min(1, L) * band * 0.52;
+        const r = Math.sqrt(Math.max(0, Math.min(1, L))) * cell * 0.58;
+        if (r > 0.4) { ctx.moveTo(x + r, yc); ctx.arc(x, yc, r, 0, 6.2832); }
       }
-      ctx.beginPath();
-      ctx.moveTo(0, yc - half[0]);
-      for (let i = 1; i < cols; i++) ctx.lineTo(i * step, yc - half[i]);
-      for (let i = cols - 1; i >= 0; i--) ctx.lineTo(i * step, yc + half[i]);
-      ctx.closePath(); ctx.fill();
     }
+    ctx.fill();
     // one red vertex, as in the logo: the almost-touch between the souls, or the ring's core
     if (!flow) {
       let vx, vy, vr;
       if (work && this.vtx) { vx = this.vtx.x + this.px * 18; vy = this.vtx.y + this.py * 12; vr = Math.max(4, h * 0.007) * (1 + 0.3 * Math.sin(t * 2.6)) * (1 + 0.5 * this.pull); }
       else if (ring) { vx = w / 2 + this.px * 20; vy = h / 2 + this.py * 20; vr = Math.min(w, h) * 0.018 * (1 + 0.25 * Math.sin(t * 2.2)); }
       else if (this.orbs) { const o = this.orbs; vx = (o[0].x + o[1].x) / 2 + this.px * 6; vy = (o[0].y + o[1].y) / 2 + this.py * 6; vr = o[0].r * (0.1 + 0.08 * this.pull) * (1 + 0.2 * Math.sin(t * 3)); }
-      if (vr) { ctx.fillStyle = '#f0541e'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
+      if (vr) { ctx.fillStyle = '#e23a2e'; ctx.beginPath(); ctx.arc(vx, vy, vr, 0, 7); ctx.fill(); }
     }
   }
 
