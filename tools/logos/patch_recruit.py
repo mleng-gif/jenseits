@@ -61,5 +61,12 @@ rep("url: 'https://www.michaelleng.com/' + page,", "url: page === 'ion' ? 'Work.
 rep('<a href="{{ l.url }}" target="_blank" rel="noopener" data-cursor="View" class="loop"', '<a href="{{ l.url }}" data-cursor="View" class="loop"')
 assert 'michaelleng.com' not in s
 
+# ---- Outlined type: hide the variable font's overlapping contours --------------------------
+# -webkit-text-stroke traces every contour, including where a glyph's pieces overlap (the e's bar,
+# the g's tail). Paint the stroke first, then fill with the page white on top: the fill covers the
+# inner seams and the inside half of the stroke, so 3px reads as the old 1.5px outline.
+rep('.outline{color:transparent;-webkit-text-stroke:1.5px #111111}.dk .outline{-webkit-text-stroke-color:#ffffff}',
+    '.outline{color:#ffffff;-webkit-text-stroke:3px #111111;paint-order:stroke fill}.dk .outline{color:transparent;-webkit-text-stroke:1.5px #ffffff;paint-order:normal}')
+
 open(p, 'w').write(s)
 print('ok')
