@@ -53,5 +53,13 @@ rep("kindLabel: ({ 'Broadcast': 'broadcast work', 'Interactive / WebGL': 'an int
     "kindLabel: ({ 'The work': 'the work', 'Design systems': 'design systems', 'Teaching & talks': 'teaching and talks' })[s.kind] || 'your note',")
 rep("encodeURIComponent('Project inquiry · ' + s.kind)", "encodeURIComponent('Hello · ' + s.kind)")
 
+# ---- No links to michaelleng.com (Squarespace is being retired) -----------------------------
+rep('<a href="https://www.michaelleng.com/" target="_blank" rel="noopener" class="btn reveal" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><span style="padding:16px 24px">Full motion portfolio</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">↗</span></span></a>',
+    '<a href="Work.dc.html" class="btn reveal" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><span style="padding:16px 24px">All case studies</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>')
+rep('<a href="https://www.michaelleng.com/" target="_blank" rel="noopener" class="under">michaelleng.com ↗</a>', '')
+rep("url: 'https://www.michaelleng.com/' + page,", "url: page === 'ion' ? 'Work.dc.html' : 'Case-cbs.dc.html',")
+rep('<a href="{{ l.url }}" target="_blank" rel="noopener" data-cursor="View" class="loop"', '<a href="{{ l.url }}" data-cursor="View" class="loop"')
+assert 'michaelleng.com' not in s
+
 open(p, 'w').write(s)
 print('ok')

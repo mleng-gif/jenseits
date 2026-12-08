@@ -193,7 +193,7 @@ html,body{overflow-x:clip}
 </a>
 </sc-for>
 </div>
-<a href="https://www.michaelleng.com/" target="_blank" rel="noopener" class="btn reveal" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><span style="padding:16px 24px">Full motion portfolio</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">↗</span></span></a>
+<a href="/work" class="btn reveal" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><span style="padding:16px 24px">All case studies</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
 </section>
 
 </main>
@@ -209,7 +209,7 @@ html,body{overflow-x:clip}
 <div class="sprock" aria-hidden="true"></div>
 <div style="overflow:hidden"><div class="marq" style="display:flex;width:max-content;gap:12px;animation-duration:70s">
 <sc-for list="{{ loops }}" as="l" hint-placeholder-count="26">
-<a href="{{ l.url }}" target="_blank" rel="noopener" data-cursor="View" class="loop" style="display:flex;flex-direction:column;gap:10px;width:440px;flex-shrink:0">
+<a href="{{ l.url }}" data-cursor="View" class="loop" style="display:flex;flex-direction:column;gap:10px;width:440px;flex-shrink:0">
 <div style="height:248px;overflow:hidden;background:#000"><img src="{{ l.img }}" alt="{{ l.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <span class="mono" style="display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.05em;color:#9a9a96;padding:0 2px"><span>{{ l.cap }}</span><span>{{ l.n }}</span></span>
 </a>
@@ -393,7 +393,7 @@ html,body{overflow-x:clip}
 <h2 class="serif" style="margin:0;font-size:clamp(60px,7.5vw,112px);line-height:.86;letter-spacing:-0.035em">Let&#39;s talk<br><span class="it">systems.</span></h2>
 <p style="margin:0;max-width:460px;font-size:19px;line-height:1.5;color:#cfcfcc">Questions about the work, a design system you&#39;re building, teaching or a talk: write to me. The résumé has the full record.</p>
 <a href="mailto:mleng@mleng.co" class="serif it under" style="align-self:flex-start;font-size:40px;color:#ffffff">mleng@mleng.co</a>
-<div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:#9a9a96"><a href="/resume.pdf" target="_blank" rel="noopener" class="under" style="color:#ffffff">Résumé (PDF) ↓</a><a href="https://linkedin.com/in/michaelleng/" target="_blank" rel="noopener" class="under">LinkedIn ↗</a><a href="https://vimeo.com/mleng" target="_blank" rel="noopener" class="under">Vimeo ↗</a><a href="https://www.michaelleng.com/" target="_blank" rel="noopener" class="under">michaelleng.com ↗</a><a href="https://vibe-coded-three.vercel.app/" target="_blank" rel="noopener" class="under">Vibe-coded ↗</a></div>
+<div class="mono" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:#9a9a96"><a href="/resume.pdf" target="_blank" rel="noopener" class="under" style="color:#ffffff">Résumé (PDF) ↓</a><a href="https://linkedin.com/in/michaelleng/" target="_blank" rel="noopener" class="under">LinkedIn ↗</a><a href="https://vimeo.com/mleng" target="_blank" rel="noopener" class="under">Vimeo ↗</a><a href="https://vibe-coded-three.vercel.app/" target="_blank" rel="noopener" class="under">Vibe-coded ↗</a></div>
 </div>
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{ send }}" class="reveal" style="display:flex;flex-direction:column;gap:18px;background:#111111;padding:36px;border:1px solid rgba(255,255,255,.18)">
@@ -549,7 +549,7 @@ class Component extends DCLogic {
       ['Holiday greeting · Thanksgiving', '26d422e3283954132f7092c05cbf7eff.webp', 'cbs-unique'],
       ['Thanksgiving transition', 'ca61c1f04d829f754a0c7e333f5f581a.webp', 'nfl-team-transitions'],
       ['Infor ION · brand loop', 'c4d838489acd629e22059f1c585c37a4.webp', 'ion'],
-    ].map(([cap, id, page], i) => ({ cap, img: B + id, url: 'https://www.michaelleng.com/' + page, alt: cap, n: String(i + 1).padStart(2, '0') + ' / 13' }));
+    ].map(([cap, id, page], i) => ({ cap, img: B + id, url: page === 'ion' ? '/work' : '/work/cbs', alt: cap, n: String(i + 1).padStart(2, '0') + ' / 13' }));
     const loops = loops0.concat(loops0);
     const clientWall = [
       ['CBS Sports', '14442a02216f9f37a25538fa7af3bb19.svg', 19],
