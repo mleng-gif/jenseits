@@ -68,5 +68,10 @@ assert 'michaelleng.com' not in s
 rep('.outline{color:transparent;-webkit-text-stroke:1.5px #111111}.dk .outline{-webkit-text-stroke-color:#ffffff}',
     '.outline{color:#ffffff;-webkit-text-stroke:3px #111111;paint-order:stroke fill}.dk .outline{color:transparent;-webkit-text-stroke:1.5px #ffffff;paint-order:normal}')
 
+# ---- Story part 2: Yahoo Finance joins the scattered work (first on phones) ------------------
+rep('<figure class="sc" style="position:absolute;left:3%;top:27%;margin:0;width:290px;transform:rotate(-7deg);--a:flyl;--tl:--s3;--r:contain 2% contain 22%;">',
+    '<figure class="sc" style="position:absolute;left:80%;top:65%;z-index:2;margin:0;width:230px;transform:rotate(-3deg);--a:flyr;--tl:--s3;--r:contain 34% contain 54%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/c0397161574ac987b438b2c469ce865e" alt="Yahoo Finance work" style="width:100%;height:120px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Yahoo Finance</figcaption></figure>'
+    '<figure class="sc" style="position:absolute;left:3%;top:27%;margin:0;width:290px;transform:rotate(-7deg);--a:flyl;--tl:--s3;--r:contain 2% contain 22%;">')
+
 open(p, 'w').write(s)
 print('ok')
