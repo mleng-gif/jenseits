@@ -355,8 +355,8 @@ def page(key):
     reel = wall(X['msmax'], 'The MAX media wall · Morgan Freeman sequence').replace('<figure class="reveal"', '<figure class="reveal bleed" ', 0) if r == 'WALL' else reel_band(r['items'], r['label'], r['cap'], r.get('ratio', '16/9'), r.get('url', ''), r.get('fit', 'cover'), r.get('cols', 1))
     if r == 'WALL':
         reel = f'<section class="bleed dk" style="background:#0b0b0b;color:{PAPER}"><div style="{WRAP};padding-top:40px;padding-bottom:40px">' + wall(X['msmax'], 'The MAX media wall · Morgan Freeman sequence').replace('color:#6a6a6a', 'color:#a3a3a0') + '</div></section>'
-    process = process_strip(x['process'])
-    system = system_block(key, x.get('frame'))
+    process = process_strip(x['process']) if x.get('process') else ''
+    system = '' if x.get('system') is False else system_block(key, x.get('frame'))
     credits = credits_block(x['credits'])
     index = index_strip(key)
     pn = prevnext(key)

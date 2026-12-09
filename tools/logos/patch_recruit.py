@@ -35,9 +35,9 @@ rep('Showing {{ count }} ways to work together', 'Showing {{ count }} discipline
 rep('aria-label="Filter services"', 'aria-label="Filter disciplines"')
 
 # ---- Yahoo Finance card on Home: systems framing -----------------------------------------
-rep("tag: 'ON AIR · EDITORIAL'", "tag: 'ON AIR · EDITORIAL · SOCIAL'")
+# tag stays 'ON AIR · EDITORIAL' (social narrowed out of the opening, Dec 2026)
 rep("desc: 'On-air market graphics and commercial slates for the live shows, and Monocolor, an editorial chart system with 21 diagram kinds that builds in reading order.'",
-    "desc: 'Leading the modernization of Yahoo Finance’s visual systems: the on-air data-viz system, interstitials and slates, the editorial chart system and social.'")
+    "desc: 'Leading the modernization of Yahoo Finance’s visual systems: the on-air graphics, slates and Monocolor, the editorial chart engine.'")
 rep("role: 'Senior Designer', ", "role: 'Senior Designer · design lead', ")
 # ---- Contact: studio framing, no freelance / project-inquiry language ---------------------
 rep('Have something<br>that should <span class="it">move?</span>', 'Let&#39;s talk<br><span class="it">systems.</span>')
