@@ -73,9 +73,9 @@ def yf_sysmap():
             f'<div class="g sm3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px">'
             + ''.join(f'<div style="border-top:1px solid #3a3a3a;padding-top:12px;display:flex;flex-direction:column;gap:6px"><span class="mono" style="font-size:12px;letter-spacing:.06em;color:#a3a3a0">{e(h.upper())}</span><span style="font-size:16px;line-height:1.45">{e(b)}</span></div>' for h, b in core_cols)
             + '</div></div>')
-    branches = [('01', 'Broadcast', 'Live graphics', [('Market screens', '8 rebuilt'), ('Full-screen templates + slates', '11 new'), ('Show packages', 'Who eats when'), ('Screen-share frames', 'In the Loop')]),
-                ('02', 'Editorial', 'Data visualization', [('Monocolor chart engine', '21 kinds'), ('Live chart builds', '8 beats'), ('Redraws to the headline', ''), ('One colour, five fills, a key', '')]),
-                ('03', 'Social', 'Content systems', [('The on-air type and colour', ''), ('The chart builds’ motion', ''), ('The number leads at any size', '')])]
+    branches = [('01', 'Broadcast', 'Live graphics', [('On-air data-viz system', 'Overhauled'), ('Market screens', '8 rebuilt'), ('Interstitials + slates', '11 new'), ('Show packages', 'Who eats when'), ('Screen-share frames', 'In the Loop')]),
+                ('02', 'Editorial', 'Data visualization', [('Chart + data-viz system', 'Rebuilt'), ('Monocolor chart engine', '21 kinds'), ('Live chart builds', '8 beats'), ('Redraws to the headline', '')]),
+                ('03', 'Social', 'Content systems', [('Social platform + system', 'Redesigned'), ('The on-air type and colour', ''), ('The chart builds’ motion', ''), ('The number leads at any size', '')])]
     cells = ''
     for n, name, sub, rows in branches:
         lis = ''.join(f'<li style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #d9d9d6"><span>{e(a)}</span><span style="color:#8f8f8c;white-space:nowrap">{e(b)}</span></li>' for a, b in rows)
@@ -105,12 +105,16 @@ def yf_principles():
 
 P['yf'] = dict(
     title='Yahoo', dim='Finance', cat='Design & motion systems', kicker='Case study · Design & motion systems · On-air · Editorial · Social · 2026',
-    lede='Reimagining the visual infrastructure of a financial newsroom: one design and motion system for broadcast, editorial and social, from live market graphics and show packages to Monocolor, an editorial chart system that builds in the order it’s read.',
+    lede='Leading the modernization of Yahoo Finance’s visual systems: the redesign and implementation of scalable visual infrastructure across live broadcast, financial data visualization, editorial storytelling and social content.',
     hero=dict(field=B('yf-logo-field'), fieldm=B('yf-logo-field-m'), alt='Halftone render of the Yahoo Finance logo'),
-    spec=[('Client', 'Yahoo Finance'), ('Role', 'Senior Designer'), ('Scope', 'Design & motion systems · on-air graphics · editorial charts'), ('Surfaces', 'Live shows · articles · social · streaming'), ('Year', '2026')],
+    spec=[('Client', 'Yahoo Finance'), ('Title', 'Senior Designer'), ('Role', 'Design lead · system architect · builder'), ('Scope', 'Broadcast data-viz · slates · editorial charts · social'), ('Surfaces', 'Live shows · articles · social · streaming'), ('Year', '2026')],
     blocks=lambda: [
-        section(sec_head('00 · The system', 'One system,', 'every surface', 'A financial newsroom publishes all day: live shows, articles, social and streaming. I’ve been rebuilding its visual layer as one design and motion system, so every surface draws on the same rules and the same parts.'),
-                yf_sysmap(), pad='96px 0 0'),
+        section(sec_head('My role', 'Lead, architect,', 'builder', 'My title is Senior Designer. In practice I led the charge on these design initiatives: I set the direction, designed the system and built it hands-on.'),
+                text2([('Design lead', ['Led the modernization across broadcast, editorial and social, from the first audit to what airs and publishes.'], ['On-air data-viz system, overhauled', 'Interstitials and slates, rebuilt', 'Social platform and system, redesigned', 'Editorial chart system, rebuilt']),
+                       ('System architect', ['Designed the rules, parts and motion that every surface is built from, so the next story starts from parts, not a blank frame.'], ['Six rules for every surface', 'One set of parts', 'One build order']),
+                       ('Hands-on builder', ['Built the system myself: templates, slates, show packages and the chart engine.'], ['8 market screens rebuilt', '11 templates and slates', '21 chart kinds from one engine'])]), pad='96px 0 0'),
+        section(sec_head('00 · The system', 'One system,', 'every surface', 'A financial newsroom publishes all day: live shows, articles, social and streaming. I led the rebuild of its visual layer as one design and motion system, so every surface draws on the same rules and the same parts.'),
+                yf_sysmap()),
         section(sec_head('01 · Where it started', 'Every surface,', 'its own rules', 'On air and in articles, the graphics followed different rules, and neither let the number lead.'),
                 text2([('On air', ['The market graphics treated every element as equally important, so nothing led.'], ['Logos as loud as prices', 'Rows that ran onto two lines', 'A move with nothing to measure against']),
                        ('In articles', ['Published charts drifted from the brand, chart by chart.'], ['A multi-colour palette', 'Off-palette reds and greens', 'A warm ground under every chart'])])),

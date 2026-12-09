@@ -2,7 +2,7 @@
 DISC = {'yf': 'broadcast', 'cbs': 'broadcast', 'fubo': 'broadcast', 'pbs': 'broadcast', 'public': 'brand', 'intuit': 'brand', 'verneek': 'brand',
         'cash': 'campaign', 'careerbuilder': 'campaign', 'max': 'installation', 'yuanfen': 'lab', 'voidmatter': 'lab', 'amity': 'lab'}
 DLAB = {'broadcast': 'Broadcast', 'brand': 'Brand & film', 'campaign': 'Campaign', 'installation': 'Installation', 'lab': 'Lab'}
-STAT = {'yf': 'On-air · editorial · social systems', 'cbs': 'Sports Emmy · 100M+ viewers', 'public': 'Ad system · AI launches', 'fubo': 'Full channel identity', 'cash': '98 assets · under 3 weeks',
+STAT = {'yf': 'Visual systems lead · 3 surfaces', 'cbs': 'Sports Emmy · 100M+ viewers', 'public': 'Ad system · AI launches', 'fubo': 'Full channel identity', 'cash': '98 assets · under 3 weeks',
         'careerbuilder': '6 kinetic-type assets', 'max': '10′×40′ media wall · 4K', 'intuit': '16 assets · 4 hero films', 'pbs': '700K+ subscribers',
         'verneek': 'Identity + motion', 'yuanfen': 'Live in the browser', 'voidmatter': 'Live in the browser', 'amity': '119K words · 41 chapter plates'}
 RES = 'https://www.jenseits.xyz/resume.pdf'
@@ -155,7 +155,7 @@ steps = [('01', 'Frame', 'Style frames and motion tests that settle the look bef
          ('02', 'Prototype', 'The idea moving in a browser or a comp early, so feedback lands on the real thing.'),
          ('03', 'Build', 'After Effects and Cinema 4D, or Three.js, GLSL and React, whichever the screen needs.'),
          ('04', 'Ship', 'A broadcast package your team can run, or a deployed URL with handoff notes.')]
-record = [('Yahoo Finance', 'Senior Designer', 'Design & motion systems · on-air, editorial, social'),
+record = [('Yahoo Finance', 'Senior Designer', 'Design lead · broadcast, editorial and social systems'),
           ('CBS Sports', 'Designer, Animator, Lead Designer', 'Sports Emmy 2016 · Super Bowl 50 · 100M+ viewers'),
           ('Public.com', 'Senior Brand & Motion Designer', 'Ad system · AI launches · keynote film'),
           ('Fubo TV', 'Art Director, Animator', 'Fubo Sports Network broadcast package'),

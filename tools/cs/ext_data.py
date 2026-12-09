@@ -127,9 +127,9 @@ def reel_band(*a, **k):
 
 EXT['yf'] = dict(
     reel=dict(items=[B('yf-v-moderna'), B('yf-v-concessions'), B('yf-v-segments')], label='MONOCOLOR · LIVE BUILDS', cap='Monocolor charts building in reading order · 150 frames, five seconds each', ratio='3/2', cols=3),
-    process=[('Brief', 'Bring Yahoo Finance’s on-air graphics and editorial charts into systems a newsroom can run every day, across live shows, articles and streaming.'),
+    process=[('Brief', 'Lead the modernization of Yahoo Finance’s visual systems: one scalable visual infrastructure for live broadcast, financial data visualization, editorial storytelling and social content.'),
              ('Process', 'Audit what airs and publishes, set one grammar per surface (price first on air, one colour in print), then build templates, motion specs and live-building chart engines.'),
-             ('Outcome', '8 core screens rebuilt and 11 new templates for the live shows, and 21 diagram kinds from one chart engine that builds every chart in eight beats.')],
+             ('Outcome', 'An overhauled on-air data-viz system (8 core screens, 11 new templates and slates), a rebuilt editorial chart system (21 diagram kinds from one engine) and a redesigned social system.')],
     frame=dict(img=B('yf-now-card'), ratio='818/459', alt='Refreshed on-air price card, annotated', safe=True, pins=[
         (22, 37, 'Price leads', 'The last price is the largest thing on screen, set in one heavy weight.'),
         (13, 15, 'Logo plate', 'The company mark shrinks to a small plate beside the name and ticker.'),
