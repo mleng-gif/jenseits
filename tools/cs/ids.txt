@@ -154,3 +154,8 @@ yf-v-wew-chapter c759a88b86894f1747021362800b3f82
 yf-v-wew-guidance 0147e26169c197e6a80773e6ada46247
 yf-v-wew-quote be31e3f027b143961b194459c38b8a46
 yf-v-wew-stat c1e61b34a1ac50e6fa391c2d8c629c83
+fubo-v-fsn-slate 4119f202669f34efa132bc39895eb97e
+fubo-v-movie-slate 4cca2f224d725bff9d65201c601bd309
+fubo-v-cian-transition ef220ec0028c1022598ffc0f46d696a6
+fubo-v-cian-assembly 8f720dc13fef73892bed6e282d4b5a90
+fubo-v-cian-l3rd ac8e0261d918ca349bdaedf1da9759bd

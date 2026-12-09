@@ -213,9 +213,16 @@ P['fubo'] = dict(
                 grid([dict(img=B('fubo-movie-genres'), cap='Fubo Movie Network promo · genre cards'), dict(img=B('fubo-movie-drama'), cap='Fubo Movie Network promo · Drama, Sci-Fi')], 2, '16/9')),
         section(sec_head('Identity', 'Logo', 'animations'),
                 grid([dict(img=B('fubo-logo1'), cap='Logo animation · ring'), dict(img=B('fubo-logo2'), cap='Logo animation · brackets')], 2, '10/3')),
+        section(sec_head('Interstitials', 'Slates', 'that move', 'Break slates built as a system: the rings spin up, THIS · IS · fubo types through the bracket, then the frame holds for the break. The movies channel slate wipes in and out on gold bars.'),
+                grid([dict(img=B('fubo-v-fsn-slate'), cap='Fubo Sports Network break slate · ring build into the lockup'),
+                      dict(img=B('fubo-v-movie-slate'), cap='Fubo Movies break slate · gold-bar wipe in and out')], 2, '16/9')),
         section(sec_head('Programming', 'Show', 'packages', 'Show opens and graphics across the channel’s original programming.'),
                 grid([dict(img=B('fubo-football'), cap='Football Report'), dict(img=B('fubo-movie'), cap='Double Play Movie Night'), dict(img=B('fubo-soccer'), cap='Soccer field graphic'),
                       dict(img=B('fubo-clickr'), cap='Clickr'), dict(img=B('fubo-ring'), cap='Type ring loop', fit='contain'), dict(img=B('fubo-slate'), cap='Channel slate')], 3, '16/9')),
+        section(sec_head('Show package', 'Call It', 'a Night', 'The late-night show with Julie Stewart-Binks: torn paper, a neon bracket lockup and the New York skyline, carried through the open, transitions and lower thirds.'),
+                grid([dict(img=B('fubo-v-cian-assembly'), cap='Show open · the bracket draws on, the lockup builds and the skyline rises'),
+                      dict(img=B('fubo-v-cian-transition'), cap='Transition · a paper-tear wipe through the Best of lockup'),
+                      dict(img=B('fubo-v-cian-l3rd'), cap='Lower third · the show tag with the host cutout')], 3, '16/9')),
     ])
 
 P['cash'] = dict(
