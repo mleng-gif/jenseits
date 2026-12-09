@@ -53,18 +53,70 @@ def vphones(items, cols=4):
     return f'<div class="g" style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:24px 18px">{cells}</div>'
 
 
+# ---- Yahoo Finance: system map + principles ------------------------------------------------
+CSS += "\n@media (max-width:860px){.cx{display:none!important}.sm3{grid-template-columns:minmax(0,1fr)!important}.smap{gap:20px!important}}"
+
+def _cx(up=False):
+    """Connector row: one centre stem plus a bus to the three columns (or the reverse)."""
+    stem = f'<span style="position:absolute;left:50%;{"bottom" if up else "top"}:0;height:50%;border-left:2px solid {INK}"></span>'
+    bus = f'<span style="position:absolute;left:16.66%;right:16.66%;top:50%;border-top:2px solid {INK}"></span>'
+    drops = ''.join(f'<span style="position:absolute;left:{x}%;{"top" if up else "bottom"}:0;height:50%;border-left:2px solid {INK}"></span>' for x in (16.66, 50, 83.33))
+    return f'<div class="cx" aria-hidden="true" style="position:relative;height:56px">{stem}{bus}{drops}</div>'
+
+def yf_sysmap():
+    core_cols = [('Rules', 'Type, colour and one row grammar. The number leads.'),
+                 ('Parts', 'Navy panels, bracketed labels, source lines and one chart engine.'),
+                 ('Motion', 'Eight beats, built in the order it’s read.')]
+    core = (f'<div class="reveal" style="background:{INK};color:{PAPER};padding:28px 28px 30px;display:flex;flex-direction:column;gap:22px">'
+            f'<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span class="mono" style="font-size:13px;letter-spacing:.06em;color:#a3a3a0">00 · CORE</span><span class="mono" style="font-size:13px;color:{RED}">● ONE SOURCE OF TRUTH</span></div>'
+            f'<span class="serif" style="font-size:clamp(34px,4vw,60px);line-height:.9">Central design &amp; motion system</span>'
+            f'<div class="g sm3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px">'
+            + ''.join(f'<div style="border-top:1px solid #3a3a3a;padding-top:12px;display:flex;flex-direction:column;gap:6px"><span class="mono" style="font-size:12px;letter-spacing:.06em;color:#a3a3a0">{e(h.upper())}</span><span style="font-size:16px;line-height:1.45">{e(b)}</span></div>' for h, b in core_cols)
+            + '</div></div>')
+    branches = [('01', 'Broadcast', 'Live graphics', [('Market screens', '8 rebuilt'), ('Full-screen templates + slates', '11 new'), ('Show packages', 'Who eats when'), ('Screen-share frames', 'In the Loop')]),
+                ('02', 'Editorial', 'Data visualization', [('Monocolor chart engine', '21 kinds'), ('Live chart builds', '8 beats'), ('Redraws to the headline', ''), ('One colour, five fills, a key', '')]),
+                ('03', 'Social', 'Content systems', [('The on-air type and colour', ''), ('The chart builds’ motion', ''), ('The number leads at any size', '')])]
+    cells = ''
+    for n, name, sub, rows in branches:
+        lis = ''.join(f'<li style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #d9d9d6"><span>{e(a)}</span><span style="color:#8f8f8c;white-space:nowrap">{e(b)}</span></li>' for a, b in rows)
+        cells += (f'<div class="reveal" style="border:2px solid {INK};background:#ffffff;padding:22px 22px 10px;display:flex;flex-direction:column;gap:14px">'
+                  f'<span class="mono" style="font-size:13px;letter-spacing:.06em;color:#8f8f8c">{n} · SURFACE</span>'
+                  f'<div><span class="serif" style="display:block;font-size:clamp(30px,3vw,44px);line-height:.9">{e(name)}</span><span class="mono" style="font-size:14px;color:#3a3a3a">{e(sub)}</span></div>'
+                  f'<ul class="mono" style="list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35">{lis}</ul></div>')
+    surf = f'<div class="g" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">{cells}</div>'
+    outs = [('8', 'Core market screens rebuilt'), ('11', 'New templates and slates'), ('21', 'Chart kinds from one engine'), ('10', 'Chapters in the Who eats when package')]
+    out = (f'<div class="reveal" style="border-top:6px solid {RED};background:#ffffff;outline:2px solid {INK};outline-offset:-2px;padding:24px 28px 28px;display:flex;flex-direction:column;gap:18px">'
+           f'<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span class="mono" style="font-size:13px;letter-spacing:.06em;color:#8f8f8c">04 · OUTPUT</span><span class="mono" style="font-size:13px;color:#8f8f8c">Results so far</span></div>'
+           f'<div class="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px">'
+           + ''.join(f'<div style="display:flex;flex-direction:column;gap:8px;border-top:2px solid {INK};padding-top:14px"><span class="serif" style="font-size:clamp(48px,5vw,84px);line-height:.85">{e(a)}</span><span style="font-size:15px;line-height:1.4;color:#3a3a3a">{e(b)}</span></div>' for a, b in outs)
+           + '</div></div>')
+    return f'<div class="smap" style="display:flex;flex-direction:column;gap:0">{core}{_cx()}{surf}{_cx(up=True)}{out}</div>'
+
+def yf_principles():
+    rules = [('The number leads', 'Price first, logo second; the hero number is the largest thing on screen.'),
+             ('Every move has a reference', 'A dashed previous close sits behind every move; change sits in a pill.'),
+             ('One grammar, read in one pass', 'Rows never wrap. Labels are bracketed: [ SECTION ] // DETAIL.'),
+             ('One colour, five fills, a key', 'Colour carries meaning or nothing. Measure, don’t decorate.'),
+             ('Build in the order it’s read', 'Eight beats; the last frame is the export still.'),
+             ('Show the source', 'A source line on every data module; estimates are flagged as estimates.')]
+    rows = ''.join(f'<div class="reveal" style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:20px 0;border-top:2px solid {INK}"><span class="mono" style="font-size:14px;color:{RED}">{i:02d}</span><div style="display:flex;flex-direction:column;gap:6px"><span class="serif" style="font-size:clamp(24px,2.4vw,34px);line-height:1">{e(h)}</span><span style="font-size:17px;line-height:1.5;color:#3a3a3a">{e(b)}</span></div></div>' for i, (h, b) in enumerate(rules, 1))
+    return f'<div class="g" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px">{rows}</div>'
+
+
 P['yf'] = dict(
     title='Yahoo', dim='Finance', cat='Design & motion systems', kicker='Case study · Design & motion systems · On-air · Editorial · Social · 2026',
-    lede='Design innovation for a financial newsroom: scalable design and motion systems across on-air, editorial and social. Market graphics and commercial slates for the live shows, and Monocolor, an editorial chart system that builds in the order it’s read.',
+    lede='Reimagining the visual infrastructure of a financial newsroom: one design and motion system for broadcast, editorial and social, from live market graphics and show packages to Monocolor, an editorial chart system that builds in the order it’s read.',
     hero=dict(field=B('yf-logo-field'), fieldm=B('yf-logo-field-m'), alt='Halftone render of the Yahoo Finance logo'),
     spec=[('Client', 'Yahoo Finance'), ('Role', 'Senior Designer'), ('Scope', 'Design & motion systems · on-air graphics · editorial charts'), ('Surfaces', 'Live shows · articles · social · streaming'), ('Year', '2026')],
     blocks=lambda: [
-        section(stats([('8', 'Core on-air market screens rebuilt'), ('11', 'New on-air templates and slates'), ('21', 'Diagram kinds from one chart engine'), ('8', 'Beats in every live chart build')]), pad='96px 0 0'),
-        section(sec_head('00 · The approach', 'Systems,', 'not one-offs', 'A financial newsroom publishes all day, on every surface. Instead of designing screens one at a time, I built systems with shared rules, so the next story starts from parts, not a blank frame.'),
-                text2([('On-air', ['Market graphics and commercial slates for the live shows, built on one row grammar and the producers’ sheet, so a screen can be filled live without breaking.'], ['Price first, logo second', 'A previous close behind every move', 'Slates from 30 seconds to five minutes']),
-                       ('Editorial', ['Monocolor: one chart engine and one build order, so every chart in an article reads the same way and animates in the order it’s read.'], ['21 diagram kinds, one engine', 'One colour, five fills, a key', 'Eight beats, 30 fps, export on the last frame']),
-                       ('Social', ['The same type, colour and motion rules carried into social and streaming, so the brand reads the same at every size and every length.'], ['The on-air type and colour', 'The chart builds’ motion rules', 'The number leads at any size'])])),
-        section(sec_head('01 · On-air graphics', 'Market graphics,', 'refreshed', 'The old boxes made logos as loud as prices, ran rows onto two lines and gave a move nothing to measure against. The refresh puts price first: logo plates step back, a dashed previous close anchors every move, and change sits in a pill.'),
+        section(sec_head('00 · The system', 'One system,', 'every surface', 'A financial newsroom publishes all day: live shows, articles, social and streaming. I’ve been rebuilding its visual layer as one design and motion system, so every surface draws on the same rules and the same parts.'),
+                yf_sysmap(), pad='96px 0 0'),
+        section(sec_head('01 · Where it started', 'Every surface,', 'its own rules', 'On air and in articles, the graphics followed different rules, and neither let the number lead.'),
+                text2([('On air', ['The market graphics treated every element as equally important, so nothing led.'], ['Logos as loud as prices', 'Rows that ran onto two lines', 'A move with nothing to measure against']),
+                       ('In articles', ['Published charts drifted from the brand, chart by chart.'], ['A multi-colour palette', 'Off-palette reds and greens', 'A warm ground under every chart'])])),
+        section(sec_head('02 · Principles', 'Six rules,', 'every surface', 'The rules come first; templates, slates, packages and charts are built from them.'),
+                yf_principles()),
+        section(sec_head('03 · Broadcast', 'Market graphics,', 'refreshed', 'The refresh puts price first: logo plates step back, a dashed previous close anchors every move, and change sits in a pill.'),
                 versus(dict(img=B('yf-then-card'), cap='Price card, as it airs today'), dict(img=B('yf-now-card'), cap='Price card, refreshed: price first, intraday line against the previous close'), 'THEN', 'NOW'),
                 versus(dict(img=B('yf-then-table'), cap='Quote table, four rows, as it airs today'), dict(img=B('yf-now-table'), cap='Quote table, refreshed: one row grammar, read in one pass'), 'THEN', 'NOW')),
         section(sec_head('New screens + slates', 'Every screen,', 'one system', 'Eleven new full-screen templates, from jobs reports to analyst ratings where the implied upside is the hero number, and commercial slates for the breaks (30 seconds to five minutes, with a countdown), rebuilt to follow the producers’ sheet.'),
@@ -79,7 +131,7 @@ P['yf'] = dict(
                       dict(img=B('yf-v-wew-guidance'), cap='Guidance range · the number lands, then the fiscal year runs out to launch month'),
                       dict(img=B('yf-v-wew-quote'), cap='Pull quote · the key phrase is highlighted'),
                       dict(img=B('yf-v-wew-stat'), cap='Estimate card · the figure, flagged as a third-party estimate')], 2, '16/9')),
-        section(sec_head('02 · Monocolor', 'One colour.', 'Every story.', 'Published charts mixed a multi-colour palette, off-palette reds and greens and a warm ground. The redraw works like a technical manual: one colour, five fills with a key, callouts on leaders. Measure, don’t decorate.'),
+        section(sec_head('04 · Editorial', 'Monocolor:', 'one colour, every story', 'The redraw works like a technical manual: one colour, five fills with a key, callouts on leaders. Measure, don’t decorate.'),
                 versus(dict(img=B('yf-mono-before'), cap='As published', ratio='450/562'), dict(img=B('yf-mono-after'), cap='Redrawn in the Monocolor system', ratio='842/562'), 'BEFORE', 'AFTER', cols='minmax(0,450fr) 40px minmax(0,842fr)')),
         section(sec_head('Live builds', 'Built in the order', 'it’s read', 'Every chart builds in eight beats at 30 fps (blank, frame, credit, stage, context, story, point, read): bars grow from their baseline, lines draw in time order, labels fade in place, and the last frame is the export still.'),
                 grid([dict(img=B('yf-v-netflix'), cap='Streaming · a year of Netflix closes, drawn in time order', ratio='1440/1800'),
@@ -88,6 +140,10 @@ P['yf'] = dict(
                 grid([dict(img=B('yf-v-sixmonths'), cap='The “worst six months” caught up with the best six', ratio='3/2'), dict(img=B('yf-v-heydude'), cap='HeyDude returns to growth after six declines', ratio='3/2'),
                       dict(img=B('yf-v-chips'), cap='Chipmakers fund their AI customers', ratio='16/9'), dict(img=B('yf-v-aws'), cap='AWS revenue, reported and estimated', ratio='16/9'),
                       dict(img=B('yf-v-ipos'), cap='The most valuable IPOs, as dimensioned bars', ratio='3/2', span=2)], 2, '3/2')),
+        section(sec_head('05 · How it’s built', 'Templates, an engine,', 'one build order', 'Built to be filled live and on deadline without breaking the rules.'),
+                text2([('Templates', ['On-air templates and slates are built to follow the producers’ sheet, so a screen can be filled live without breaking.'], ['One row grammar per table', 'Slates from 30 seconds to five minutes, with a countdown', 'Bracketed labels and a source line on every module']),
+                       ('Chart engine', ['Monocolor is one engine that draws 21 diagram kinds with the same fills, key and callouts.'], ['One colour, five fills, a key', 'Redraws keep the values and change the form', 'Callouts on leaders']),
+                       ('Motion', ['Every chart builds in eight named beats at 30 fps, in the order it’s read.'], ['Blank, frame, credit, stage', 'Context, story, point, read', 'The last frame is the export still'])])),
         section(statement('Measure, don’t decorate. The number leads; the logo steps back.')),
         section(band('See it', 'on air', [('Yahoo Finance', 'https://finance.yahoo.com/videos/')])),
     ])
