@@ -129,13 +129,13 @@ EXT['yf'] = dict(
     reel=dict(items=[B('yf-v-moderna'), B('yf-v-concessions'), B('yf-v-segments')], label='MONOCOLOR · LIVE BUILDS', cap='Monocolor charts building in reading order · 150 frames, five seconds each', ratio='3/2', cols=3),
     process=[('Brief', 'Lead the modernization of Yahoo Finance’s visual systems: one scalable visual infrastructure for live broadcast, financial data visualization, editorial storytelling and social content.'),
              ('Process', 'Audit what airs and publishes, set one grammar per surface (price first on air, one colour in print), then build templates, motion specs and live-building chart engines.'),
-             ('Outcome', 'An overhauled on-air data-viz system (8 core screens, 11 new templates and slates), a rebuilt editorial chart system (21 diagram kinds from one engine) and a redesigned social system.')],
-    frame=dict(img=B('yf-now-card'), ratio='818/459', alt='Refreshed on-air price card, annotated', safe=True, pins=[
+             ('Outcome', 'An overhauled on-air data-viz system, Market Frames (8 core screens, 11 new templates and slates, 12 on-air layouts each mapped to one graphics shell), a rebuilt editorial chart system (21 diagram kinds from one engine) and a redesigned social system.')],
+    frame=dict(img=B('mf-price-card'), ratio='1920/1080', alt='Refreshed on-air price card, annotated', safe=True, pins=[
         (22, 37, 'Price leads', 'The last price is the largest thing on screen, set in one heavy weight.'),
         (13, 15, 'Logo plate', 'The company mark shrinks to a small plate beside the name and ticker.'),
         (86, 43, 'Previous close', 'A dashed line gives every intraday move something to be measured against.'),
         (14, 64, 'Change pill', 'Percent change sits in a tinted pill, with the point change beside it.')]),
-    credits=[('Client', 'Yahoo Finance'), ('Michael Leng', 'Senior Designer · on-air graphics, slates, Monocolor charts')])
+    credits=[('Client', 'Yahoo Finance'), ('Michael Leng', 'Senior Designer · design lead: Market Frames, slates, Monocolor charts, social')])
 
 EXT['public'].update(
     reel=dict(items=[B('pub-v-rebates'), B('pub-v-options'), B('pub-v-rebate')], label='ACTIVE TRADING · 9×16', cap='Public.com growth ads · active trading, rebates and options', ratio='9/16', cols=3),
