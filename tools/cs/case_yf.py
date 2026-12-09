@@ -344,9 +344,9 @@ def yf_deepdive(*parts):
     inner = ''.join(parts)
     return (f'<details class="dd reveal" style="border:2px solid {INK}">'
             f'<summary style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;transition:background .3s,color .3s">'
-            f'<span style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:13px;letter-spacing:.06em;color:{RED}">OPTIONAL DEEP DIVE</span>'
-            f'<span class="serif" style="font-size:clamp(32px,3.6vw,52px);line-height:.92">Explore the system</span>'
-            f'<span class="ds" style="font-size:16px;line-height:1.45;color:#3a3a3a">The motion verbs, live chart builds, redraws and more on-air screens.</span></span>'
+            f'<span style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:13px;letter-spacing:.06em;color:{RED}">MORE WORK</span>'
+            f'<span class="serif" style="font-size:clamp(32px,3.6vw,52px);line-height:.92">More examples</span>'
+            f'<span class="ds" style="font-size:16px;line-height:1.45;color:#3a3a3a">More Monocolor redraws and on-air screens.</span></span>'
             f'<span class="pl" aria-hidden="true" style="font-size:44px;line-height:1;color:{RED}">+</span></summary>'
             f'<div style="padding:8px 28px 36px;display:flex;flex-direction:column;gap:40px">{inner}</div></details>')
 
@@ -363,12 +363,12 @@ P['yf'] = dict(
                 text2([('On air', ['The market graphics treated every element as equally important, so nothing led.'], ['Logos as loud as prices', 'Rows that ran onto two lines', 'A move with nothing to measure against']),
                        ('In articles', ['Published charts drifted from the brand, chart by chart.'], ['A multi-colour palette', 'Off-palette reds and greens', 'A warm ground under every chart'])]),
                 versus(dict(img=B('yf-then-card'), cap='Price card, before'), dict(img=B('yf-now-card'), cap='Price card, on air now: price first, the intraday line against the previous close'), 'BEFORE', 'NOW'),
-                versus(dict(img=B('yf-then-table'), cap='Quote table, before'), dict(img=B('yf-now-table'), cap='Quote table, on air now: one row grammar, read in one pass'), 'BEFORE', 'NOW'),
+                versus(dict(img=B('yf-then-table'), cap='Quote table, before'), dict(img=B('yf-now-table'), cap='Quote table, on air now: one row grammar, read in one pass'), 'BEFORE', 'NOW')),
+        section(sec_head('03 · The system', 'One system,', 'every surface', 'I designed one set of rules, parts and motion that every surface draws on, so the next story starts from parts, not a blank frame.'),
+                yf_sysmap(),
                 yf_rule('SIX RULES, EVERY SURFACE'),
                 yf_principles()),
-        section(sec_head('03 · The architecture', 'One system,', 'every surface', 'One set of rules, parts and motion that each surface draws on, so the next story starts from parts, not a blank frame.'),
-                yf_sysmap()),
-        section(sec_head('04 · The applications', 'On air:', 'screens + slates', 'The core market screens rebuilt price-first, eleven new templates, and commercial slates for the breaks rebuilt to follow the producers’ sheet.'),
+        section(sec_head('04 · The work', 'On air:', 'screens + slates', 'The core market screens rebuilt price-first, eleven new templates, and commercial slates for the breaks rebuilt to follow the producers’ sheet.'),
                 grid([dict(img=B('yf-v-slates'), cap='Commercial slates for the breaks · earnings, economic data and the look ahead building in, with the break countdown', span=2),
                       dict(img=B('yf-econ'), cap='Slate · economic data this week'), dict(img=B('yf-earnings'), cap='Slate · earnings this week')], 2, '16/9')),
         section(sec_head('Show package', 'Who eats when', 'GTA drops', 'A ten-chapter feature for the release of Grand Theft Auto VI, built from the same parts as the live shows: bracketed labels, navy panels over footage, cyan for the number and a source line on every data module.'),
@@ -377,20 +377,13 @@ P['yf'] = dict(
                       dict(img=B('yf-v-wew-chapter'), cap='Chapter card · a block wipe reveals the chapter; the 01–10 track marks progress'),
                       dict(img=B('yf-v-wew-guidance'), cap='Guidance range · the number lands, then the fiscal year runs out to launch month'),
                       dict(img=B('yf-v-wew-stat'), cap='Estimate card · the figure, flagged as a third-party estimate')], 2, '16/9')),
-        section(sec_head('Editorial', 'Monocolor:', 'one colour, every story', 'The redraw works like a technical manual: one colour, five fills with a key, callouts on leaders. Measure, don’t decorate.'),
-                versus(dict(img=B('yf-mono-before'), cap='As published', ratio='450/562'), dict(img=B('yf-mono-after'), cap='Redrawn in the Monocolor system', ratio='842/562'), 'BEFORE', 'MONOCOLOR', cols='minmax(0,450fr) 40px minmax(0,842fr)')),
-        section(sec_head('05 · The implementation', 'How a chart', 'gets made', 'Monocolor is one engine with a fixed rule at every step, from the copy that goes in to the last frame that comes out, so every chart reads and builds the same way.'),
-                yf_engine(),
-                text2([('On air', ['Templates and slates follow the producers’ sheet, so a screen can be filled live without breaking.'], ['One row grammar per table', 'Slates from 30 seconds to five minutes, with a countdown']),
-                       ('In articles', ['Every chart passes the same copy checks before it publishes.'], ['AP dates and hyphen ranges', 'Every source named; estimates marked ~'])])),
-        section(sec_head('06 · The impact', 'Live on air', 'and in print', 'All of it is in use today.'),
+        section(sec_head('Editorial', 'Monocolor:', 'one colour, every story', 'Charts drawn like a technical manual: one colour, five fills with a key, callouts on leaders. Every chart builds in reading order and lands on the finished still.'),
+                versus(dict(img=B('yf-mono-before'), cap='As published', ratio='450/562'), dict(img=B('yf-mono-after'), cap='Redrawn in the Monocolor system', ratio='842/562'), 'BEFORE', 'MONOCOLOR', cols='minmax(0,450fr) 40px minmax(0,842fr)'),
+                grid([dict(img=B('yf-v-netflix'), cap='Streaming · a year of Netflix closes, drawn in time order', ratio='1440/1800'),
+                      dict(img=B('yf-v-micron'), cap='Stocks · Micron against the Nasdaq, gap hatched', ratio='3/2', span=2)], 3, '3/2')),
+        section(sec_head('05 · The impact', 'Live on air', 'and in print', 'All of it is in use today.'),
                 yf_live()),
         section(yf_deepdive(
-            yf_rule('SEVEN VERBS, IN FRAMES · EVERY MOVE IN THE BUILD'),
-            yf_verbs(),
-            yf_rule('LIVE BUILDS · BUILT IN THE ORDER IT’S READ'),
-            grid([dict(img=B('yf-v-netflix'), cap='Streaming · a year of Netflix closes, drawn in time order', ratio='1440/1800'),
-                  dict(img=B('yf-v-micron'), cap='Stocks · Micron against the Nasdaq, gap hatched', ratio='3/2', span=2)], 3, '3/2'),
             yf_rule('REDRAWS · SAME VALUES, A FORM THAT MATCHES THE HEADLINE'),
             grid([dict(img=B('yf-v-sixmonths'), cap='The “worst six months” caught up with the best six', ratio='3/2'), dict(img=B('yf-v-heydude'), cap='HeyDude returns to growth after six declines', ratio='3/2'),
                   dict(img=B('yf-v-chips'), cap='Chipmakers fund their AI customers', ratio='16/9'), dict(img=B('yf-v-aws'), cap='AWS revenue, reported and estimated', ratio='16/9'),
