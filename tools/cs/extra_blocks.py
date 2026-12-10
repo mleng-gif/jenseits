@@ -45,6 +45,8 @@ def _wrap_pub(orig):
     if getattr(orig, '_x', False):
         return orig
     f = lambda: (lambda b: b[:2] + [
+    section(sec_head('Product spot', 'Any idea,', 'one index', 'A 30-second spot for Generated Assets: one prompt, “companies building infrastructure for space exploration,” becomes a 44-stock index, then gets backtested and narrowed with plain-language filters.'),
+            formats_row([(1, '16/9', B('pub-v-gen'), 'Generated Assets · 30-second product spot', 'f169')])),
     section(sec_head('Social spot', 'Inner', 'Monologue', 'A 30-second spot for Public’s AI-generated indexes, written as an investor’s train of thought, from the Nasdaq-100 to a company that’s already profitable, landing on “Turn any idea into an investable index with AI.”'),
             formats_row([(1778, '16/9', B('pub-v-im169'), '16:9 · Long Game Leaders', 'f169'),
                           (562, '9/16', B('pub-v-im916'), '9:16', 'f916'),
