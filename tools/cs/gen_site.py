@@ -21,6 +21,9 @@ SITE_NAV = lambda here: (
     '</nav></div>')
 
 
+LOCKED = {'yf'}  # password-gated on the live site (middleware.js)
+
+
 def doc_wrap(title, body, h, logic):
     return f'''<!doctype html>
 <html lang="en">
@@ -56,7 +59,7 @@ items = []
 for n, k in enumerate(ORDER, 1):
     role = dict(P[k]['spec']).get('Role', '')
     items.append(dict(n=f'{n:02d}', key=k, title=P[k]['title'], dim=P[k]['dim'], disc=DISC[k], dlab=DLAB[DISC[k]], cat=P[k]['cat'],
-                      role=role, stat=STAT[k], url=FILE[k], img=COVER[k], lede=P[k]['lede']))
+                      role=role, stat=STAT[k], url=FILE[k], img=COVER[k], lede=P[k]['lede'], lk='inline-flex' if k in LOCKED else 'none'))
 counts = {d: sum(1 for i in items if i['disc'] == d) for d in DLAB}
 work_body = f'''<div style="font-family:'Inter',system-ui,sans-serif;color:{INK};background:{PAPER};min-width:0;overflow:clip">
 <div class="grain" aria-hidden="true"></div>
@@ -90,7 +93,7 @@ work_body = f'''<div style="font-family:'Inter',system-ui,sans-serif;color:{INK}
 <li style="border-bottom:1px solid #cfcfcb"><a href="{{{{ r.url }}}}" class="wrow" style="display:grid;grid-template-columns:56px 200px minmax(0,1.4fr) minmax(0,1fr) 40px;gap:28px;align-items:center;padding:22px 16px">
 <span class="mono" style="font-size:13px;color:#8f8f8c">{{{{ r.n }}}}</span>
 <span style="display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#111"><img src="{{{{ r.img }}}}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
-<span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="serif" style="font-size:clamp(34px,3.6vw,52px);line-height:.95">{{{{ r.title }}}} <span class="it">{{{{ r.dim }}}}</span></span><span class="hide" style="font-size:15px;line-height:1.5;opacity:.8">{{{{ r.lede }}}}</span></span>
+<span style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="serif" style="font-size:clamp(34px,3.6vw,52px);line-height:.95">{{{{ r.title }}}} <span class="it">{{{{ r.dim }}}}</span></span><span class="mono" style="display:{{{{ r.lk }}}};align-items:center;gap:6px;padding:4px 8px;border:1px solid currentColor;font-size:11px;letter-spacing:.06em;vertical-align:middle"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="flex:none"><rect x="1" y="5" width="8" height="6" rx="1" fill="currentColor"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>PASSWORD</span></span><span class="hide" style="font-size:15px;line-height:1.5;opacity:.8">{{{{ r.lede }}}}</span></span>
 <span class="mono hide" style="display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.5"><span style="color:#ED1C24">{{{{ r.dlab }}}} · {{{{ r.cat }}}}</span><span>{{{{ r.role }}}}</span><span style="opacity:.6">{{{{ r.stat }}}}</span></span>
 <span class="go" aria-hidden="true" style="font-size:28px">→</span>
 </a></li>
@@ -102,7 +105,7 @@ work_body = f'''<div style="font-family:'Inter',system-ui,sans-serif;color:{INK}
 <sc-for list="{{{{ rows }}}}" as="r" hint-placeholder-count="11">
 <a href="{{{{ r.url }}}}" class="wcard" style="display:flex;flex-direction:column;gap:14px;min-width:0">
 <span style="position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#111"><img src="{{{{ r.img }}}}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
-<span class="mono" style="position:absolute;top:12px;left:12px;padding:5px 9px;border-radius:6px;background:#121212;color:#f3f3f1;font-size:12px">{{{{ r.n }}}} / {{{{ r.dlab }}}}</span></span>
+<span class="mono" style="position:absolute;top:12px;left:12px;padding:5px 9px;border-radius:6px;background:#121212;color:#f3f3f1;font-size:12px">{{{{ r.n }}}} / {{{{ r.dlab }}}}</span><span class="mono" style="position:absolute;top:12px;right:12px;display:{{{{ r.lk }}}};align-items:center;gap:6px;padding:5px 9px;border-radius:6px;background:#ED1C24;color:#121212;font-size:12px"><svg width="10" height="11" viewBox="0 0 10 11" aria-hidden="true" style="flex:none"><rect x="1" y="5" width="8" height="6" rx="1" fill="currentColor"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>PASSWORD</span></span>
 <span style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid {INK};padding-top:12px"><span class="serif" style="font-size:34px;line-height:1">{{{{ r.title }}}} <span class="it">{{{{ r.dim }}}}</span></span><span class="mono" style="font-size:12px;text-align:right">{{{{ r.stat }}}}</span></span>
 <span class="mono" style="font-size:12px;color:#6a6a6a">{{{{ r.role }}}}</span>
 </a>

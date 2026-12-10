@@ -101,6 +101,8 @@ if __name__ == '__main__':
         shutil.copy(os.path.join(ROOT, 'src', 'static', f), os.path.join(OUT, f))
     for name in ROUTES:
         print(page(name))
-    urls = ''.join(f'<url><loc>{SITE}{u}</loc></url>' for _, u in ROUTES.values())
+    urls = ''.join(f'<url><loc>{SITE}{u}</loc></url>' for _, u in ROUTES.values() if u != '/work/yf')  # password-gated
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /work/yf\nSitemap: {SITE}/sitemap.xml\n')
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'gen_gate.py')], check=True)

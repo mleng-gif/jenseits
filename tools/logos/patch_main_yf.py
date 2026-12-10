@@ -1,8 +1,8 @@
 """Add the Yahoo Finance case, the expanded Public.com card and new lab pieces to Main.dc.html (run after nasa.py + patch_logos.py)."""
 import re, sys
 
-YF = ("      { n: '01', tag: 'ON AIR · EDITORIAL', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, "
-      "img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'View case', url: 'Case-yf.dc.html', "
+YF = ("      { n: '01', tag: 'ON AIR · EDITORIAL · PASSWORD', title: 'Yahoo Finance', stat: '8 screens rebuilt · 21 chart kinds', span: 12, h: 480, "
+      "img: B + 'e71226b7539e88b825d0a55974b43fc8', pos: 'center', cta: 'Unlock case', url: 'Case-yf.dc.html', "
       "alt: 'Yahoo Finance logo', role: 'Senior Designer', "
       "desc: 'On-air market graphics and commercial slates for the live shows, and Monocolor, an editorial chart system with 21 diagram kinds that builds in reading order.' },\n")
 
