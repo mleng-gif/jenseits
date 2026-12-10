@@ -190,13 +190,13 @@ P['cbs'] = dict(
     ])
 
 P['public'] = dict(
-    title='Public', dim='.com', cat='Brand film', kicker='Case study · Brand film · AI keynote · 2024',
+    title='Public', dim='.com', cat='Brand film', kicker='Case study · Brand film · AI keynote · 2025',
     lede='A motion language for artificial intelligence, where clarity becomes conviction and infrastructure becomes trust: the Agentic Brokerage keynote film.',
     hero=dict(field=B('field-public'), alt='Halftone render of The Agentic Brokerage title frame'),
-    spec=[('Client', 'Public.com'), ('Role', 'Designer, Editor'), ('Format', 'Keynote brand film'), ('Year', '2024'), ('Title', 'The Agentic Brokerage')],
+    spec=[('Client', 'Public.com'), ('Role', 'Designer, Editor'), ('Format', 'Keynote brand film'), ('Year', '2025'), ('Title', 'The Agentic Brokerage')],
     blocks=lambda: [
         section(sec_head('Screening', 'The Agentic', 'Brokerage', 'Public’s keynote film introducing its agentic brokerage. It plays right here.'),
-                grid([dict(img=X['public'], cap='The Agentic Brokerage · Public.com keynote film, 2024', url='https://www.youtube.com/watch?v=p7KujM7Pbng')], 1, '16/9'), pad='96px 0 0'),
+                grid([dict(img=X['public'], cap='The Agentic Brokerage · Public.com keynote film, 2025', url='https://www.youtube.com/watch?v=p7KujM7Pbng')], 1, '16/9'), pad='96px 0 0'),
         section(sec_head('Styleframes', 'Design', 'frames', 'Styleframes for the film’s generated-asset sequences: a prompt, an AI index build, an agent recap.'),
                 grid([dict(img=B('pub-sfD'), cap='Styleframe D · the prompt'), dict(img=B('pub-sfB'), cap='Styleframe B · index generated'),
                       dict(img=B('pub-sfC'), cap='Styleframe C · Red Planet Index'), dict(img=B('pub-sfA'), cap='Styleframe A · agent recap')], 2, '16/9')),
