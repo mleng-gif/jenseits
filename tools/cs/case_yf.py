@@ -1,7 +1,7 @@
 import re as _re_m
 _re_yt = _re_m.compile(r'youtube\.com/watch\?v=([\w-]{6,})')
 # ---- Yahoo Finance case + Public.com additions (exec'd from gen_cases.py before ext_helpers) ----
-VIDS = {B(k) for k in IDS if k.startswith(('yf-v-', 'pub-v-', 'fubo-v-'))}
+VIDS = {B(k) for k in IDS if k.startswith(('yf-v-', 'pub-v-', 'fubo-v-', 'max-v-'))}
 
 
 def _tag(src, alt, fit='cover', pos='center'):

@@ -181,3 +181,7 @@ mf-layout-2x2 48a2b6cd17142ebdd3db46a24a0de222
 mf-onair-shoulder 34e68fdbd0dcc912223bc3ba4328cf28
 mf-onair-movers f5ae8de3d7422c590bea66e2eb48db8c
 mf-onair-bigchart 5dad3fd75fc57de2fdc632fc188efac8
+max-v-story 3dc33f816f8f37ee2e61e5ad80641e7c
+max-v-wall 80d7f51053e00cd6d9c661d1ca4352cf
+max-v-peers 58fa3f1739198d5ea67993d65d12dc72
+max-v-handoff f4007343661ad5fca43322f83f07ff0a

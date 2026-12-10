@@ -252,13 +252,18 @@ P['careerbuilder'] = dict(
 
 P['max'] = dict(
     title='MS', dim='Max', cat='Museum installation', kicker='Case study · Museum installation · Permanent',
-    lede='Lead animation and design for a 10′×40′ media wall at the Mississippi Arts + Entertainment Experience: motion portraits of the state’s cultural icons, rendered in 4K.',
+    lede='Lead animation and design for a 10′×40′ media wall at the Mississippi Arts + Entertainment Experience: one motion template that turns each of the state’s cultural icons into a film.',
     hero=dict(field=B('field-max'), alt='Halftone render of the media wall portrait grid'),
     spec=[('Client', 'Gallagher Design · Mississippi Arts + Entertainment Experience'), ('Role', 'Lead Animator, Designer, Compositor'), ('Format', '10′×40′ media wall · 4K'), ('Status', 'Permanent installation'), ('Press', 'Featured in DesignRush’s Best Videos')],
     blocks=lambda: [
-        section(text2([('Challenges', [], ['Designing and iterating on a 10×40 ft video wall', 'Clean, exciting visuals for a spatial audience', 'A visual language that stays consistent with the museum']),
-                       ('The work', ['Motion portraits of talented Mississippians, from Morgan Freeman to Oprah Winfrey, composed and rendered in 4K for a 40-foot wall.'], None)])),
-        section(sec_head('Renders', '4K', 'frames'), grid([dict(img=B(f'max-r{i}'), cap=f'Working comp · 4K render {i}') for i in (1, 2, 3, 4)], 2, '8/3')),
+        section(stats([('10′×40′', 'Media wall in the permanent exhibit'), ('4', 'Icon films from one template: Elvis Presley, Morgan Freeman, Oprah Winfrey, Tennessee Williams'), ('4608×1728', 'Full-frame render, delivered as left and right halves')]), pad='96px 0 0'),
+        section(sec_head('The wall', 'Every icon,', 'in context', 'Around each icon, the globe carries the people they shaped and were shaped by: a quote, an archival photo and data tags that land on the globe as the story moves.'),
+                grid([dict(img=B('max-v-story'), cap='Oprah Winfrey · Shonda Rhimes’ quote, the archival photo and the data tags cycle around the globe', span=2)], 2, '8/3')),
+        section(sec_head('The system', 'One template,', 'every icon', 'Each film runs the same beats, so a new icon drops straight into the template: the portrait is pulled from a wall of Mississippians, the wall becomes a globe, the circle of peers orbits in, and the globe hands off to the next icon.'),
+                grid([dict(img=B('max-v-wall'), cap='01 · The wall of faces scatters into particles that form the globe'),
+                      dict(img=B('max-v-peers'), cap='02 · Tennessee Williams’ circle of peers orbits in, then docks in the corner'),
+                      dict(img=B('max-v-handoff'), cap='03 · The globe dissolves and the next icon is pulled from the wall'),
+                      dict(img=B('max-r4'), cap='Same frame, any icon · Morgan Freeman with Tim Robbins, Rita Moreno and Denzel Washington')], 2, '8/3')),
     ])
 
 P['intuit'] = dict(

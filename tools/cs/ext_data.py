@@ -55,7 +55,7 @@ EXT = {
              ('Process', 'Led animation, production, rendering and delivery, composed and rendered in 4K for a 40-foot wall.'),
              ('Outcome', 'A permanent installation at the Mississippi Arts + Entertainment Experience, featured in DesignRush’s Best Videos.')],
     frame=dict(img=B('max-r1'), ratio='8/3', alt='4K working comp, annotated', pins=[
-        (48, 48, 'Particle portrait', 'The face resolves out of points, so it reads up close and from across the room.'),
+        (48, 48, 'Particle globe', 'The wall of faces scatters into points that gather into the globe, so it reads up close and from across the room.'),
         (12, 30, 'Dark field', 'A near-black ground keeps the wall from washing out the gallery.')]),
     credits=[('Client', 'Gallagher Design · Mississippi Arts + Entertainment Experience'), ('Michael Leng', 'Lead Animator, Designer, Compositor'), ('Press', 'DesignRush, Best Videos')]),
  'intuit': dict(
