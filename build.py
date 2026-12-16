@@ -84,6 +84,7 @@ def page(name):
 <style>html{{background:#f3f3f1}}body{{margin:0}}</style>
 {ARRIVE}
 <script src="/dc-lite.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div data-dc-root="{name}"><noscript><div style="padding:48px;font-family:system-ui,sans-serif">Jenseits, the studio of Michael Leng. This site needs JavaScript to run.</div></noscript></div>
