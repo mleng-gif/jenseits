@@ -19,7 +19,7 @@ for f in sorted(os.listdir(DESIGN)):
     m = re.match(r'Case-([a-z]+)\.dc\.html$', f)
     if m:
         ROUTES['Case-' + m.group(1)] = (f'work/{m.group(1)}.html', f'/work/{m.group(1)}')
-COMPONENTS = ['Halftone', 'Ticker', 'LogoSting', 'Embed']
+COMPONENTS = ['Halftone', 'Ticker', 'LogoSting', 'Embed', 'Fx']
 ASSET_EXT = {f.split('.')[0]: f for f in os.listdir(ASSETS)}
 
 
@@ -46,6 +46,10 @@ META = {
     'Work': 'Case studies from CBS Sports, Public.com, Fubo, Cash App, Intuit, PBS Space Time and more, plus live real-time pieces.',
     'Studio': 'About Jenseits LLC, the Brooklyn motion and creative-technology studio of Michael Leng.',
 }
+
+
+# Mid-transition the last page ends on black: hold this one black until Fx has drawn its cover, so nothing flashes light
+ARRIVE = '''<script>try{var j=sessionStorage.getItem('jzfx'),h=document.documentElement;if(j&&Date.now()-JSON.parse(j.slice(5)).at<8000){h.style.background='#000';addEventListener('DOMContentLoaded',function(){setTimeout(function(){h.style.background=''},0)})}}catch(e){}</script>'''
 
 
 def page(name):
@@ -78,6 +82,7 @@ def page(name):
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>html{{background:#f3f3f1}}body{{margin:0}}</style>
+{ARRIVE}
 <script src="/dc-lite.js" defer></script>
 </head>
 <body>

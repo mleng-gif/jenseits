@@ -1,297 +1,313 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-07T15:40:00Z"
- },
- "title": "Jenseits \u2014 Landing Page",
- "launch": {
-  "view": "canvas",
-  "page": "site"
- },
- "pages": [
-  {
-   "id": "site",
-   "name": "Site pages"
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Case-amity.dc.html": {
+      "expand": "fill",
+      "h": 6200,
+      "is_interactive": true,
+      "page": "personal",
+      "title": "Case study — Ask Me in Ten Years",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Case-careerbuilder.dc.html": {
+      "expand": "fill",
+      "h": 5638,
+      "is_interactive": true,
+      "page": "brand",
+      "title": "Case study — Career Builder",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Case-cash.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "brand",
+      "title": "Case study — Cash App",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Case-cbs.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "media",
+      "title": "Case study — CBS Sports",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Case-fubo.dc.html": {
+      "expand": "fill",
+      "h": 6951,
+      "is_interactive": true,
+      "page": "media",
+      "title": "Case study — Fubo Sports Network",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Case-intuit.dc.html": {
+      "expand": "fill",
+      "h": 7747,
+      "is_interactive": true,
+      "page": "brand",
+      "title": "Case study — Intuit Employer Brand",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Case-max.dc.html": {
+      "expand": "fill",
+      "h": 5741,
+      "is_interactive": true,
+      "page": "media",
+      "title": "Case study — MS Max",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Case-pbs.dc.html": {
+      "expand": "fill",
+      "h": 7117,
+      "is_interactive": true,
+      "page": "media",
+      "title": "Case study — PBS Space Time",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Case-public.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "brand",
+      "title": "Case study — Public .com",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Case-verneek.dc.html": {
+      "expand": "fill",
+      "h": 7822,
+      "is_interactive": true,
+      "page": "brand",
+      "title": "Case study — Verneek AI",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Case-voidmatter.dc.html": {
+      "expand": "fill",
+      "h": 5910,
+      "is_interactive": true,
+      "page": "personal",
+      "title": "Case study — Untitled (I–VIII)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Case-yf.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "media",
+      "title": "Case study — Yahoo Finance",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Case-yuanfen.dc.html": {
+      "expand": "fill",
+      "h": 6050,
+      "is_interactive": true,
+      "page": "personal",
+      "title": "Case study — yuánfèn 缘分",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Embed.dc.html": {
+      "h": 540,
+      "is_interactive": true,
+      "page": "components",
+      "title": "Component — in-page embed (live piece, game or film)",
+      "w": 960,
+      "x": 1040,
+      "y": 0
+    },
+    "Halftone.dc.html": {
+      "h": 560,
+      "is_interactive": true,
+      "page": "components",
+      "title": "Component — live halftone render",
+      "w": 960,
+      "x": 0,
+      "y": 0
+    },
+    "LogoSting.dc.html": {
+      "h": 790,
+      "is_interactive": true,
+      "page": "components",
+      "title": "Component — logo sting (full + compact nav mark)",
+      "w": 1280,
+      "x": 2080,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "site",
+      "title": "Jenseits — Home (prototype)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Studio.dc.html": {
+      "expand": "fill",
+      "h": 5163,
+      "is_interactive": true,
+      "page": "site",
+      "title": "Jenseits — Studio",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Ticker.dc.html": {
+      "h": 160,
+      "is_interactive": true,
+      "page": "components",
+      "title": "Component — clock / timecode / code ticker",
+      "w": 360,
+      "x": 3440,
+      "y": 0
+    },
+    "Work.dc.html": {
+      "expand": "fill",
+      "h": 3365,
+      "is_interactive": true,
+      "page": "site",
+      "title": "Jenseits — Work index",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Fx.dc.html": {
+      "h": 560,
+      "is_interactive": true,
+      "page": "components",
+      "title": "Component — halftone shader engine (transitions, nav, seams)",
+      "w": 960,
+      "x": 3880,
+      "y": 0
+    }
   },
-  {
-   "id": "personal",
-   "name": "Personal work"
+  "createdOnFiles": {
+    "at": "2026-12-07T15:40:00Z",
+    "v": 1
   },
-  {
-   "id": "media",
-   "name": "Clients \u00b7 broadcast & media"
+  "designSystems": [],
+  "launch": {
+    "page": "site",
+    "view": "canvas"
   },
-  {
-   "id": "brand",
-   "name": "Clients \u00b7 brand & product"
+  "notes": {
+    "brand": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "brand",
+      "text": "Clients · brand & product",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "components": {
+      "kind": "title1",
+      "maxW": 4840,
+      "page": "components",
+      "text": "Components",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "media": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "media",
+      "text": "Clients · broadcast & media",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "personal": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "personal",
+      "text": "Personal work",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "site": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "site",
+      "text": "Site pages",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
   },
-  {
-   "id": "components",
-   "name": "Components"
-  }
- ],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 8000,
-   "title": "Jenseits \u2014 Home (prototype)",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "site"
-  },
-  "Case-yuanfen.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 6050,
-   "title": "Case study \u2014 yu\u00e1nf\u00e8n \u7f18\u5206",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "personal"
-  },
-  "Case-voidmatter.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 5910,
-   "title": "Case study \u2014 Untitled (I\u2013VIII)",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "personal"
-  },
-  "Halftone.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 960,
-   "h": 560,
-   "title": "Component \u2014 live halftone render",
-   "is_interactive": true,
-   "page": "components"
-  },
-  "Ticker.dc.html": {
-   "x": 3440,
-   "y": 0,
-   "w": 360,
-   "h": 160,
-   "title": "Component \u2014 clock / timecode / code ticker",
-   "is_interactive": true,
-   "page": "components"
-  },
-  "LogoSting.dc.html": {
-   "x": 2080,
-   "y": 0,
-   "w": 1280,
-   "h": 790,
-   "title": "Component \u2014 logo sting (full + compact nav mark)",
-   "is_interactive": true,
-   "page": "components"
-  },
-  "Case-cbs.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 8000,
-   "title": "Case study \u2014 CBS Sports",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "media"
-  },
-  "Case-public.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 8000,
-   "title": "Case study \u2014 Public .com",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "brand"
-  },
-  "Case-fubo.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 6951,
-   "title": "Case study \u2014 Fubo Sports Network",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "media"
-  },
-  "Case-cash.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 8000,
-   "title": "Case study \u2014 Cash App",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "brand"
-  },
-  "Case-careerbuilder.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 5638,
-   "title": "Case study \u2014 Career Builder",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "brand"
-  },
-  "Case-max.dc.html": {
-   "x": 6080,
-   "y": 0,
-   "w": 1440,
-   "h": 5741,
-   "title": "Case study \u2014 MS Max",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "media"
-  },
-  "Case-intuit.dc.html": {
-   "x": 4560,
-   "y": 0,
-   "w": 1440,
-   "h": 7747,
-   "title": "Case study \u2014 Intuit Employer Brand",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "brand"
-  },
-  "Case-pbs.dc.html": {
-   "x": 4560,
-   "y": 0,
-   "w": 1440,
-   "h": 7117,
-   "title": "Case study \u2014 PBS Space Time",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "media"
-  },
-  "Case-verneek.dc.html": {
-   "x": 6080,
-   "y": 0,
-   "w": 1440,
-   "h": 7822,
-   "title": "Case study \u2014 Verneek AI",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "brand"
-  },
-  "Work.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 3365,
-   "title": "Jenseits \u2014 Work index",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "site"
-  },
-  "Studio.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 5163,
-   "title": "Jenseits \u2014 Studio",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "site"
-  },
-  "Case-yf.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 8000,
-   "title": "Case study \u2014 Yahoo Finance",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "media"
-  },
-  "Case-amity.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 6200,
-   "title": "Case study \u2014 Ask Me in Ten Years",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "personal"
-  },
-  "Embed.dc.html": {
-   "x": 1040,
-   "y": 0,
-   "w": 960,
-   "h": 540,
-   "title": "Component \u2014 in-page embed (live piece, game or film)",
-   "is_interactive": true,
-   "page": "components"
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Work.dc.html",
-  "Studio.dc.html",
-  "Case-yuanfen.dc.html",
-  "Case-voidmatter.dc.html",
-  "Case-amity.dc.html",
-  "Case-yf.dc.html",
-  "Case-cbs.dc.html",
-  "Case-fubo.dc.html",
-  "Case-pbs.dc.html",
-  "Case-max.dc.html",
-  "Case-public.dc.html",
-  "Case-cash.dc.html",
-  "Case-careerbuilder.dc.html",
-  "Case-intuit.dc.html",
-  "Case-verneek.dc.html",
-  "Halftone.dc.html",
-  "Embed.dc.html",
-  "LogoSting.dc.html",
-  "Ticker.dc.html"
- ],
- "notes": {
-  "site": {
-   "x": 0,
-   "y": -300,
-   "text": "Site pages",
-   "kind": "title1",
-   "maxW": 4480,
-   "page": "site"
-  },
-  "personal": {
-   "x": 0,
-   "y": -300,
-   "text": "Personal work",
-   "kind": "title1",
-   "maxW": 4480,
-   "page": "personal"
-  },
-  "media": {
-   "x": 0,
-   "y": -300,
-   "text": "Clients \u00b7 broadcast & media",
-   "kind": "title1",
-   "maxW": 7520,
-   "page": "media"
-  },
-  "brand": {
-   "x": 0,
-   "y": -300,
-   "text": "Clients \u00b7 brand & product",
-   "kind": "title1",
-   "maxW": 7520,
-   "page": "brand"
-  },
-  "components": {
-   "x": 0,
-   "y": -300,
-   "text": "Components",
-   "kind": "title1",
-   "maxW": 3800,
-   "page": "components"
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Work.dc.html",
+    "Studio.dc.html",
+    "Case-yuanfen.dc.html",
+    "Case-voidmatter.dc.html",
+    "Case-amity.dc.html",
+    "Case-public.dc.html",
+    "Case-cash.dc.html",
+    "Case-careerbuilder.dc.html",
+    "Case-intuit.dc.html",
+    "Case-verneek.dc.html",
+    "Halftone.dc.html",
+    "Embed.dc.html",
+    "LogoSting.dc.html",
+    "Ticker.dc.html",
+    "Fx.dc.html",
+    "Case-yf.dc.html",
+    "Case-cbs.dc.html",
+    "Case-fubo.dc.html",
+    "Case-pbs.dc.html",
+    "Case-max.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "site",
+      "name": "Site pages"
+    },
+    {
+      "id": "personal",
+      "name": "Personal work"
+    },
+    {
+      "id": "media",
+      "name": "Clients · broadcast & media"
+    },
+    {
+      "id": "brand",
+      "name": "Clients · brand & product"
+    },
+    {
+      "id": "components",
+      "name": "Components"
+    }
+  ],
+  "title": "Jenseits — Landing Page"
 }

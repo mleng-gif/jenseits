@@ -6,8 +6,9 @@ The studio site for Jenseits LLC: motion, broadcast and creative technology by M
 
 The pages were designed as a Claude Design canvas. `design/` holds those source files: one `.dc.html` per page and component, plus `canvas.json`. `build.py` turns them into a plain static site in `public/`:
 
-- Each page's template and the components it uses (`Halftone`, `Ticker`, `LogoSting`) are inlined into one HTML file.
+- Each page's template and the components it uses (`Halftone`, `Ticker`, `LogoSting`, `Embed`, `Fx`) are inlined into one HTML file.
 - `src/dc-lite.js` is a small runtime (no dependencies) that renders the templates in the browser. It handles `{{ holes }}`, `<sc-for>`, `<sc-if>`, `<dc-import>`, events, refs and component lifecycles.
+- `Fx` is the halftone shader engine: the glass transition into case studies, the quick cut between other pages, the nav indicator, button floods and section seams. One WebGL context, with a 2D canvas fallback; off under reduced motion.
 - Asset URLs and page links are rewritten to the site's own paths: `/assets/…`, `/work/<case>`, `/studio`.
 
 There is no build step on Vercel. `public/` is committed and served as-is.

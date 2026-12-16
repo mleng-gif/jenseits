@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>html{background:#f3f3f1}body{margin:0}</style>
+<script>try{var j=sessionStorage.getItem('jzfx'),h=document.documentElement;if(j&&Date.now()-JSON.parse(j.slice(5)).at<8000){h.style.background='#000';addEventListener('DOMContentLoaded',function(){setTimeout(function(){h.style.background=''},0)})}}catch(e){}</script>
 <script src="/dc-lite.js" defer></script>
 </head>
 <body>
@@ -61,11 +62,22 @@ body{margin:0;background:#ffffff}a{color:inherit;text-decoration:none}::selectio
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .grain{display:none!important}
 figure .pin{border-radius:0}
+/* halftone shader hooks: active only when Fx has started (html.fxon) */
+.fxc{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-fxfill]{position:relative;isolation:isolate}[data-fxfill]>.fxc{z-index:-1}
+.fxon [data-fxfill="inv"]{transition:color .25s}.fxon [data-fxfill="inv"]:hover,.fxon [data-fxink]:hover{color:#111111!important}
+.nl{position:relative;isolation:isolate}.nl>.fxc{z-index:0}.fxon .nl a{position:relative;z-index:1;background:transparent!important;color:#ffffff!important;mix-blend-mode:difference}
+.mnav .panel{isolation:isolate}.mnav .panel>.fxc{z-index:-1}.fxon .mnav .panel{background:transparent;box-shadow:none}.fxon .mnav[open] .panel a{animation:rise .5s .12s cubic-bezier(.2,.7,.1,1) both}
+[data-fxtint] .fxc{display:none;z-index:1;mix-blend-mode:color;background:#8e8c81}[data-fxtint] .fxc[data-live]{background:none}
+@media (hover:hover){.fxon [data-fxtint] .fxc{display:block}}
+.seam{position:relative;height:0;z-index:3;pointer-events:none}.seam canvas{position:absolute;left:0;bottom:0;width:100%;height:280px;display:block}.seam.flow{height:200px}.seam.flow canvas{height:100%}
+@media (max-width:700px){.seam canvas{height:180px}.seam.flow{height:130px}}
+@media print{.seam{display:none}}
 </style>
 </helmet>
 <div style="font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#111111;background:#ffffff;min-width:0;overflow:clip">
 <div class="grain" aria-hidden="true"></div>
-<div class="prog" aria-hidden="true"></div><div style="position:sticky;top:0;z-index:80;height:0"><nav aria-label="Case study" class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px"><a href="/" aria-label="Jenseits, home" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#111111;border:1px solid rgba(255,255,255,.22);border-radius:0;overflow:hidden"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a><span class="mono chipc" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px;color:#9a9a96">Case study 03 / 13 · Motion &amp; brand</span><span style="display:flex;gap:8px"><a href="/work" class="btn back mono allw" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px"><span class="arr">←</span> All work</a><a href="/work/fubo" class="btn mono" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px">Next <span class="arr">→</span></a></span></nav></div>
+<div class="prog" aria-hidden="true"></div><div style="position:sticky;top:0;z-index:80;height:0"><nav aria-label="Case study" class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px"><a href="/" aria-label="Jenseits, home" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#111111;border:1px solid rgba(255,255,255,.22);border-radius:0;overflow:hidden"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a><span class="mono chipc" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px;color:#9a9a96">Case study 03 / 13 · Motion &amp; brand</span><span style="display:flex;gap:8px"><a href="/work" class="btn back mono allw" data-fxfill="inv" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas><span class="arr">←</span> All work</a><a href="/work/fubo" class="btn mono" data-fxfill="inv" style="display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;box-sizing:border-box;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:0;font-size:14px"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas>Next <span class="arr">→</span></a></span></nav></div>
 <header class="dk" style="position:relative;height:760px;overflow:hidden;background:#000000;color:#ffffff;display:flex;flex-direction:column;justify-content:flex-end">
 <div style="position:absolute;inset:0"><dc-import name="Halftone" scene="work" field="/assets/4b4977dda6ea16454ae02017059d4336.jpg" poster="/assets/4b4977dda6ea16454ae02017059d4336.jpg" alt="Halftone render of The Agentic Brokerage title frame" height="760px" hint-size="100%,760px"></dc-import></div>
 <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 42%,rgba(0,0,0,.55) 62%,rgba(0,0,0,0) 82%),linear-gradient(to bottom,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 120px)"></div>
@@ -92,6 +104,7 @@ figure .pin{border-radius:0}
 </div>
 </footer>
 </main>
+<dc-import name="Fx" mode="page" hint-size="0px,0px"></dc-import>
 </div>
 </template>
 <script type="text/x-dc" data-for="Case-public" data-props='{"$preview":{"width":1440,"height":6400}}'>
@@ -831,6 +844,651 @@ class Component extends DCLogic {
       on, off: !on, src: on ? (p.src || '') : '', poster: p.poster || '', title: p.title || 'Live piece',
       words: !p.compact, label: p.label || 'Runs in this page', note: p.note || '', cta: p.cta || 'Play here', ratio: p.ratio || '16/9',
     };
+  }
+}
+</script>
+<template data-dc="Fx">
+<!-- nasa-1976 v1 -->
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif">
+<div ref="{{ setWrap }}" aria-hidden="true" style="position:fixed;inset:0;z-index:200;pointer-events:none;display:none">
+<canvas ref="{{ setOver }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<span ref="{{ setCap }}" style="position:absolute;left:32px;bottom:32px;display:flex;align-items:center;gap:10px;opacity:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffffff">{{ caption }}</span>
+</div>
+<sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}">
+<div style="width:960px;height:560px;box-sizing:border-box;background:#ffffff;color:#111111;display:flex;flex-direction:column">
+<div style="padding:32px 32px 0;display:flex;justify-content:space-between;align-items:center;gap:24px">
+<div class="nl" style="position:relative;isolation:isolate;display:flex;background:#111111;font-size:15px;font-weight:500;color:#ffffff;overflow:hidden">
+<canvas data-fx="bar" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<button type="button" data-fxon="1" style="position:relative;z-index:1;mix-blend-mode:difference;border:0;background:none;font:inherit;color:#ffffff;padding:16px 22px;cursor:pointer">Home</button><button type="button" style="position:relative;z-index:1;mix-blend-mode:difference;border:0;background:none;font:inherit;color:#ffffff;padding:16px 22px;cursor:pointer">Work</button><button type="button" style="position:relative;z-index:1;mix-blend-mode:difference;border:0;background:none;font:inherit;color:#ffffff;padding:16px 22px;cursor:pointer">Studio</button><button type="button" style="position:relative;z-index:1;mix-blend-mode:difference;border:0;background:none;font:inherit;color:#ffffff;padding:16px 22px;cursor:pointer">Lab</button>
+</div>
+<button type="button" data-fxfill="red" data-from="right" onClick="{{ runDemo }}" style="position:relative;isolation:isolate;overflow:hidden;border:0;padding:0;display:flex;align-items:stretch;background:#ffffff;box-shadow:inset 0 0 0 1px #111111;color:#111111;font:500 17px 'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;cursor:pointer"><canvas data-fx="fill" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas><span style="padding:16px 24px">Run the page transition</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#111111">→</span></button>
+</div>
+<div style="flex-grow:1;display:flex;align-items:center;padding:0 32px"><p style="margin:0;font-size:56px;line-height:1;font-weight:300;letter-spacing:-0.045em">One lattice, <span style="color:#74726a">one red vertex.</span></p></div>
+<canvas data-fx="seam" data-ink="#000000" aria-hidden="true" style="display:block;width:100%;height:220px"></canvas>
+<div style="height:56px;background:#000000;color:#cfcfcc;display:flex;align-items:center;padding:0 32px;font-size:13px">Glass transition, nav indicator, button flood and section seam, on one lattice.</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc" data-for="Fx" data-props='{"mode":{"editor":null,"default":"demo"},"$preview":{"width":960,"height":560}}'>
+class Component extends DCLogic {
+  state = { caption: '' };
+  setWrap = (el) => { this.wrap = el; };
+  setOver = (el) => { this.over = el; };
+  setCap = (el) => { this.cap = el; };
+
+  // Pages that get the halftone cut. Anything else (PDF, mail, outside links) behaves as normal.
+  PAGES = {
+    '/': 'Home', '/work': 'Work index', '/studio': 'Studio',
+    '/work/yf': 'Yahoo Finance', '/work/cbs': 'CBS Sports', '/work/public': 'Public.com', '/work/fubo': 'Fubo Sports Network',
+    '/work/cash': 'Cash App', '/work/careerbuilder': 'Career Builder', '/work/max': 'MS Max', '/work/intuit': 'Intuit',
+    '/work/pbs': 'PBS Space Time', '/work/verneek': 'Verneek', '/work/yuanfen': 'yuánfèn 缘分', '/work/voidmatter': 'Untitled (I–VIII)', '/work/amity': 'Ask Me in Ten Years',
+  };
+
+  // The whole page laid out at once, as on the canvas: draw stills, don't animate. Play resizes the same frame, so ask each time.
+  isTall() { return window.innerHeight > 1600; }
+
+  componentDidMount() {
+    const mq = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
+    this.t0 = performance.now();
+    this.calm = mq('(prefers-reduced-motion: reduce)');
+    this.floods = new Map(); this.seams = []; this.mx = this.my = -9999; this.lens = 0;
+    this.offs = [];
+    const on = (t, ev, fn, opt) => { t.addEventListener(ev, fn, opt); this.offs.push(() => t.removeEventListener(ev, fn, opt)); };
+
+    this.seams = Array.from(document.querySelectorAll('canvas[data-fx="seam"]')).map((cv) => ({ cv, ink: this.hex(cv.getAttribute('data-ink') || '#000000'), flip: cv.hasAttribute('data-flip') ? 1 : 0 }));
+    this.drawSeams(true);
+    on(window, 'resize', () => { this.drawSeams(true); this.aimBar(true); if (!this.calm) { this.arrive(); this.wake(); } });
+    if (this.calm) return;
+
+    document.documentElement.classList.add('fxon');
+    const barCv = document.querySelector('.nl canvas[data-fx="bar"]');
+    if (barCv) {
+      this.bar = { cv: barCv, host: barCv.parentElement, x0: 0, x1: 0, tx0: 0, tx1: 0, hot: null };
+      on(this.bar.host, 'pointerover', (e) => { const a = e.target.closest('a,button'); if (a) { this.bar.hot = a; this.aimBar(); } });
+      on(this.bar.host, 'pointerleave', () => { this.bar.hot = null; this.aimBar(); });
+      on(this.bar.host, 'focusin', (e) => { const a = e.target.closest('a,button'); if (a && a.matches(':focus-visible')) { this.bar.hot = a; this.aimBar(); } });
+      on(this.bar.host, 'focusout', () => { this.bar.hot = null; this.aimBar(); });
+      this.aimBar(true);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.dead) this.aimBar(true); });
+    }
+    on(window, 'scroll', () => { this.spy(); this.wake(); }, { passive: true });
+    on(document, 'pointermove', (e) => { this.mx = e.clientX; this.my = e.clientY; }, { passive: true });
+    on(document, 'pointerover', (e) => this.hover(e, true));
+    on(document, 'pointerout', (e) => this.hover(e, false));
+    on(document, 'toggle', (e) => this.menu(e), true);
+    on(window, 'click', (e) => this.click(e), true);
+    on(window, 'pageshow', (e) => { if (e.persisted && this.phase) this.reveal(this.last); });
+    this.arrive();
+    this.wake();
+  }
+  componentWillUnmount() {
+    this.dead = true; cancelAnimationFrame(this.raf); clearTimeout(this.safe);
+    (this.offs || []).forEach((f) => f());
+    if (this.gl) { const x = this.gl.getExtension('WEBGL_lose_context'); this.gl = null; if (x) x.loseContext(); }
+  }
+
+  /* ---------------- the lattice, in GLSL ----------------
+     Same geometry as the hero render: rows one cell apart, odd rows offset by half.
+     The field is pasted inline per program, no branches, no helper functions: safe on Windows/ANGLE. */
+  VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  frag(field, post) {
+    return `precision highp float;
+uniform vec2 uRes;uniform float uPx;uniform float uCell;uniform float uT;
+uniform vec4 uA;uniform vec4 uB;uniform vec3 uInk;uniform vec3 uV;
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uPx;
+  vec2 S=uRes/uPx;
+  float cov=0.;
+  float j0=floor(p.y/uCell);
+  for(int a=-1;a<=1;a++){
+    float j=j0+float(a);
+    float off=mod(j,2.)*.5;
+    float i0=floor(p.x/uCell+off);
+    for(int b=0;b<=1;b++){
+      vec2 q=vec2((i0+float(b)-off)*uCell,(j+.5)*uCell);
+      float k=0.;
+      ${field}
+      float r=uCell*.74*sqrt(clamp(k,0.,1.));
+      vec2 e=p-q;
+      cov=max(cov,clamp((r-sqrt(dot(e,e)))*uPx+.5,0.,1.)*min(r*2.,1.));
+    }
+  }
+  ${post}
+  vec2 z=p-uV.xy;
+  float v=clamp((uV.z-sqrt(dot(z,z)))*uPx+.5,0.,1.)*min(uV.z,1.);
+  float al=max(cov,v);
+  gl_FragColor=vec4(mix(uInk,vec3(.886,.227,.18),v)*al,al);
+}`;
+  }
+  SRC = {
+    // a front travelling out from a point (or across, when uB.z is +-1); uB.w = 1 makes the ink shrink away instead of arrive
+    flood: [`
+      vec2 g=q-uA.xy;
+      float d=mix(sqrt(dot(g,g))/uA.z,.5+uB.z*(q.x/S.x-.5),abs(uB.z));
+      d+=uB.y*sin(q.x*.011+uT*1.3)*sin(q.y*.014-uT*1.1);
+      k=clamp((uA.w*(1.+uB.x+2.*uB.y)-d-uB.y)/uB.x,0.,1.);
+      k=k*k*(3.-2.*k);
+      k=mix(k,1.-k,uB.w);`, ''],
+    // a solid bar whose moving ends break into dots
+    bar: [`
+      k=clamp(min(q.x-uA.x,uA.y-q.x)/(2.*uA.z)+.5,0.,1.);`, `
+  float core=clamp((min(p.x-uA.x-uA.z,uA.y-uA.z-p.x))*uPx+.5,0.,1.);
+  float clip=clamp((min(p.x-uA.x+uA.z*1.5,uA.y+uA.z*1.5-p.x))*uPx+.5,0.,1.);
+  cov=max(cov,core)*clip;`],
+    // a tonal ramp between two sections; uA.x bends it with scroll, the cursor swells it like the hero
+    seam: [`
+      float u=clamp(q.y/(S.y-uCell),0.,1.);
+      u=mix(u,1.-u,uB.x);
+      u=clamp(u+.22*u*(1.-u)*sin(q.x*.0065+uT*.5)*sin(q.x*.0023-uT*.31+1.7),.0001,1.);
+      vec2 m=q-uA.yz;
+      k=pow(u,uA.x)+uA.w*.5*exp(-dot(m,m)/14000.)*smoothstep(.02,.3,u);
+      k*=step(.004,k);`, ''],
+  };
+
+  /* ---------------- the glass, in GLSL ----------------
+     A mass at uA.xy with a ring of glass around it: uA.z = inner radius, uA.w = thickness.
+     uB = (0 falling in / 1 coming out, frame-drag swirl, strength of the pull, 0 solid bead .. 1 open ring).
+     Page pixels are fetched from where gravity says they came from; past the lens's reach the canvas is clear and the live page shows. */
+  GLASS = `precision highp float;
+uniform vec2 uRes;uniform float uPx;uniform float uCell;uniform vec4 uA;uniform vec4 uB;uniform vec3 uV;uniform float uShade;uniform sampler2D uTex;
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uPx;
+  vec2 S=uRes/uPx;
+  vec2 c=uA.xy;
+  vec2 q=p-c;
+  float d=max(sqrt(dot(q,q)),.001);
+  vec2 n=q/d;
+  float ri=uA.z;
+  float W=uA.w;
+  float ro=ri+W;
+  float u=clamp((d-ri)/W,0.,1.);
+  float t=-uB.w+u*(1.+uB.w);
+  float ring=max(clamp((d-ri)*uPx+.5,0.,1.),1.-step(.5,ri))*clamp((ro-d)*uPx+.5,0.,1.);
+  float x=mix(d-ro,ri-d,uB.x);
+  float reach=1.1*W+.2*ro*(1.-uB.x);
+  float f=clamp(1.-x/reach,0.,1.)*step(0.,x);
+  f=f*f;
+  float pull=uB.z*f*W*(1.-2.*uB.x);
+  float bend=-.6*W*t/sqrt(1.13-t*t);
+  float dd=d+pull*(1.-ring)+bend*ring;
+  float ang=uB.y*mix(f,1.,ring);
+  float ca=cos(ang);
+  float sa=sin(ang);
+  vec2 m=vec2(n.x*ca-n.y*sa,n.x*sa+n.y*ca);
+  float ds=(ring*.06*t*t+.016*f*(1.-ring))*W;
+  vec3 col=vec3(texture2D(uTex,(c+m*(dd-ds))/S).r,texture2D(uTex,(c+m*dd)/S).g,texture2D(uTex,(c+m*(dd+ds))/S).b);
+  float t4=t*t*t*t;
+  float hi=dot(n*t,vec2(-.55,-.835));
+  float sp=pow(max(hi,0.),7.)*.8+pow(max(-hi,0.),9.)*.5+.3*t4*t4*t4;
+  col=mix(col,col*(.9-.5*t4)+vec3(sp+.03),ring);
+  float a2=uB.y*.7;
+  float c2=cos(a2);
+  float s2=sin(a2);
+  vec2 P=vec2(q.x*c2-q.y*s2,q.x*s2+q.y*c2);
+  float cov=0.;
+  float j0=floor(P.y/uCell);
+  for(int a=-1;a<=1;a++){
+    float j=j0+float(a);
+    float off=mod(j,2.)*.5;
+    float i0=floor(P.x/uCell+off);
+    for(int b=0;b<=1;b++){
+      vec2 g=vec2((i0+float(b)-off)*uCell,(j+.5)*uCell);
+      float dg=sqrt(dot(g,g));
+      float k=mix(uShade*(1.-smoothstep(ri-.1*W,ri+.32*W,dg)),smoothstep(ro-.36*W,ro+.1*W,dg),uB.x);
+      float r=uCell*.74*sqrt(clamp(k,0.,1.));
+      vec2 e=P-g;
+      cov=max(cov,clamp((r-sqrt(dot(e,e)))*uPx+.5,0.,1.)*min(r*2.,1.));
+    }
+  }
+  col*=1.-cov;
+  float al=max(max(ring,cov),smoothstep(.3,2.,abs(pull)));
+  vec2 z=p-uV.xy;
+  float v=clamp((uV.z-sqrt(dot(z,z)))*uPx+.5,0.,1.)*min(uV.z,1.);
+  col=mix(col,vec3(.886,.227,.18),v);
+  al=max(al,v);
+  gl_FragColor=vec4(clamp(col,0.,1.)*al,al);
+}`;
+
+  initGL() {
+    if (this.gl !== undefined) return this.gl;
+    this.gl = null;
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
+      if (!gl) return null;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader'); return s; };
+      const progs = {};
+      for (const name in this.SRC) {
+        const p = gl.createProgram();
+        gl.attachShader(p, sh(gl.VERTEX_SHADER, this.VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, this.frag(this.SRC[name][0], this.SRC[name][1])));
+        gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+        const u = {}; ['uRes', 'uPx', 'uCell', 'uT', 'uA', 'uB', 'uInk', 'uV'].forEach((n) => { u[n] = gl.getUniformLocation(p, n); });
+        progs[name] = { p, u };
+      }
+      try {   // the glass is its own program: if a driver refuses it, the rest stays on the GPU and the glass runs in software
+        const p = gl.createProgram();
+        gl.attachShader(p, sh(gl.VERTEX_SHADER, this.VERT)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, this.GLASS));
+        gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+        const u = {}; ['uRes', 'uPx', 'uCell', 'uA', 'uB', 'uV', 'uShade', 'uTex'].forEach((n) => { u[n] = gl.getUniformLocation(p, n); });
+        this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+        [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+        progs.glass = { p, u };
+      } catch (err) { console.warn('Fx glass, software path:', err.message); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      c.addEventListener('webglcontextlost', () => { this.gl = null; });
+      this.glc = c; this.progs = progs; this.gl = gl;
+    } catch (err) { this.gl = null; }   // no WebGL: the same field is drawn on the 2D canvas below
+    return this.gl;
+  }
+
+  // Draw one field into one on-page canvas. Every canvas shares a single WebGL context.
+  paint(cv, kind, o) {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    const px = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * px), H = Math.round(h * px);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext('2d'), t = (performance.now() - this.t0) / 1000;
+    const a = o.a, b = o.b || [0, 0, 0, 0], v = o.v || [0, 0, 0], ink = o.ink, cell = o.cell;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+    const gl = this.initGL();
+    if (gl) {
+      const c = this.glc;
+      if (c.width < W || c.height < H) { c.width = Math.max(c.width, W); c.height = Math.max(c.height, H); }
+      const { p, u } = this.progs[kind];
+      gl.viewport(0, 0, W, H); gl.useProgram(p); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uPx, px); gl.uniform1f(u.uCell, cell); gl.uniform1f(u.uT, t);
+      gl.uniform4f(u.uA, a[0], a[1], a[2], a[3]); gl.uniform4f(u.uB, b[0], b[1], b[2], b[3]);
+      gl.uniform3f(u.uInk, ink[0] / 255, ink[1] / 255, ink[2] / 255); gl.uniform3f(u.uV, v[0], v[1], v[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H);
+      return;
+    }
+    // 2D twin of the shader
+    const cl = (x) => Math.min(1, Math.max(0, x)), F = {
+      flood: (x, y) => {
+        let d = b[2] ? 0.5 + b[2] * (x / w - 0.5) : Math.hypot(x - a[0], y - a[1]) / a[2];
+        d += b[1] * Math.sin(x * 0.011 + t * 1.3) * Math.sin(y * 0.014 - t * 1.1);
+        let k = cl((a[3] * (1 + b[0] + 2 * b[1]) - d - b[1]) / b[0]); k = k * k * (3 - 2 * k);
+        return b[3] ? 1 - k : k;
+      },
+      bar: (x) => cl(Math.min(x - a[0], a[1] - x) / (2 * a[2]) + 0.5),
+      seam: (x, y) => {
+        let q = cl(y / (h - cell)); if (b[0]) q = 1 - q;
+        q = Math.min(1, Math.max(0.0001, q + 0.22 * q * (1 - q) * Math.sin(x * 0.0065 + t * 0.5) * Math.sin(x * 0.0023 - t * 0.31 + 1.7)));
+        const s = cl((q - 0.02) / 0.28), dx = x - a[1], dy = y - a[2];
+        const k = Math.pow(q, a[0]) + a[3] * 0.5 * Math.exp(-(dx * dx + dy * dy) / 14000) * s * s * (3 - 2 * s);
+        return k < 0.004 ? 0 : k;
+      },
+    }[kind];
+    ctx.setTransform(px, 0, 0, px, 0, 0);
+    ctx.fillStyle = 'rgb(' + ink.join(',') + ')';
+    if (kind === 'bar') { ctx.save(); ctx.beginPath(); ctx.rect(a[0] - a[2] * 1.5, 0, a[1] - a[0] + a[2] * 3, h); ctx.clip(); ctx.fillRect(a[0] + a[2], 0, Math.max(0, a[1] - a[0] - 2 * a[2]), h); }
+    ctx.beginPath();
+    for (let j = -1; j <= Math.ceil(h / cell); j++) {
+      const y = (j + 0.5) * cell, off = (j & 1) * 0.5;
+      for (let i = 0, n = Math.ceil(w / cell) + 1; i <= n; i++) {
+        const x = (i - off) * cell, r = cell * 0.74 * Math.sqrt(cl(F(x, y)));
+        if (r > 0.3) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+      }
+    }
+    ctx.fill();
+    if (kind === 'bar') ctx.restore();
+    if (v[2] > 0) { ctx.fillStyle = '#e23a2e'; ctx.beginPath(); ctx.arc(v[0], v[1], v[2], 0, 7); ctx.fill(); }
+  }
+
+  /* ---------------- what the glass looks through ----------------
+     A quick drawing of whatever is on screen: grounds, rules, gradients, pictures, live canvases and type.
+     It is only ever seen bent, inside the lens, so it aims for right place and right tone, not for print. */
+  snap() {
+    const w = window.innerWidth, h = window.innerHeight, s = (window.devicePixelRatio || 1) > 1 ? 1.5 : 1;
+    const c = this.shot || (this.shot = document.createElement('canvas'));
+    c.width = Math.round(w * s); c.height = Math.round(h * s);
+    const base = c.getContext('2d', { willReadFrequently: true }), later = [];
+    base.setTransform(s, 0, 0, s, 0, 0); base.fillStyle = '#ffffff'; base.fillRect(0, 0, w, h);
+    const clear = (v) => !v || v === 'transparent' || /^rgba\(.*, 0\)$/.test(v);
+    const split = (v) => { const out = []; let d = 0, b = ''; for (const ch of v) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && !d) { out.push(b.trim()); b = ''; } else b += ch; } out.push(b.trim()); return out; };
+    const word = document.createRange();
+    let g = base;
+    const walk = (el, al, deferred) => {
+      if (el === this.wrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'TEMPLATE') return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      const zi = parseInt(cs.zIndex, 10);
+      if (!deferred && zi >= 20 && cs.position !== 'static') { later.push([zi, el, al]); return; }
+      al *= parseFloat(cs.opacity); if (al < 0.02) return;
+      const r = el.getBoundingClientRect(), own = cs.display !== 'contents';
+      if (own && r.height > 0 && (r.bottom < -40 || r.top > h + 40 || r.right < -40 || r.left > w + 40)) return;
+      if (g === base && al < 0.98 && el.querySelector('img,canvas')) {
+        const lay = this.lay || (this.lay = document.createElement('canvas')); lay.width = c.width; lay.height = c.height;
+        g = lay.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0); draw(el, cs, r, own, 1); g = base;
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = al; g.drawImage(lay, 0, 0); g.restore(); return;
+      }
+      draw(el, cs, r, own, al);
+    };
+    const draw = (el, cs, r, own, al) => {
+      g.save(); g.globalAlpha = al;
+      if (own && r.width && r.height) {
+        if (cs.mixBlendMode === 'difference') g.globalCompositeOperation = 'difference';
+        const round = parseFloat(cs.borderTopLeftRadius) || 0, pc = /%/.test(cs.borderTopLeftRadius);
+        g.beginPath();
+        if (round && g.roundRect) g.roundRect(r.left, r.top, r.width, r.height, pc ? Math.min(r.width, r.height) / 2 : Math.min(round, r.width / 2, r.height / 2)); else g.rect(r.left, r.top, r.width, r.height);
+        if (!clear(cs.backgroundColor)) { g.fillStyle = cs.backgroundColor; g.fill(); }
+        if (cs.backgroundImage.indexOf('linear-gradient') >= 0 && cs.webkitBackgroundClip !== 'text') {
+          split(cs.backgroundImage).reverse().forEach((bi) => {
+            const a = split(bi.slice(bi.indexOf('(') + 1, -1)), up = /to top|^0deg/.test(a[0]); if (/to |deg/.test(a[0])) a.shift();
+            const gr = g.createLinearGradient(0, up ? r.bottom : r.top, 0, up ? r.top : r.bottom);
+            try { a.forEach((st, i) => { const m = st.match(/^(.*\)|#\w+)\s*([\d.]+)?(px|%)?/); const at = m[2] == null ? i / Math.max(1, a.length - 1) : m[3] === 'px' ? m[2] / r.height : m[2] / 100; gr.addColorStop(Math.min(1, Math.max(0, at)), m[1]); }); g.fillStyle = gr; g.fill(); } catch (err) { /* an exotic gradient: leave the ground */ }
+          });
+        }
+        [['Top', r.left, r.top, r.width, 0], ['Bottom', r.left, r.bottom, r.width, 0], ['Left', r.left, r.top, 0, r.height], ['Right', r.right, r.top, 0, r.height]].forEach(([k, x, y, bw, bh]) => {
+          const t = parseFloat(cs['border' + k + 'Width']); if (!t || cs['border' + k + 'Style'] === 'none' || clear(cs['border' + k + 'Color'])) return;
+          g.fillStyle = cs['border' + k + 'Color']; g.fillRect(k === 'Right' ? x - t : x, k === 'Bottom' ? y - t : y, bw || t, bh || t);
+        });
+        if (/hidden|clip/.test(cs.overflowX)) g.clip();
+        const tag = el.tagName;
+        if ((tag === 'IMG' && el.complete && el.naturalWidth) || (tag === 'CANVAS' && el.width && !el.closest('[data-fxtint]')) || (tag === 'VIDEO' && el.videoWidth)) {
+          try {
+            if (tag === 'CANVAS' || cs.objectFit !== 'cover') g.drawImage(el, r.left, r.top, r.width, r.height);
+            else {
+              const iw = el.naturalWidth || el.videoWidth, ih = el.naturalHeight || el.videoHeight, k = Math.max(r.width / iw, r.height / ih), pos = cs.objectPosition.split(' ').map((v) => (/%/.test(v) ? parseFloat(v) / 100 : 0.5));
+              const sw = r.width / k, sh = r.height / k; g.drawImage(el, (iw - sw) * pos[0], (ih - sh) * (pos[1] == null ? 0.5 : pos[1]), sw, sh, r.left, r.top, r.width, r.height);
+            }
+          } catch (err) { /* not decodable yet */ }
+        }
+      }
+      for (let n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1) { walk(n, al, false); continue; }
+        if (n.nodeType !== 3 || !n.data.trim() || clear(cs.color)) continue;
+        g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; g.fillStyle = cs.color; g.textBaseline = 'alphabetic';
+        if ('letterSpacing' in g) g.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+        const fm = g.measureText('x'), asc = fm.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.95, des = fm.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.25;
+        const re = /\S+/g; let mt;
+        while ((mt = re.exec(n.data))) {
+          word.setStart(n, mt.index); word.setEnd(n, mt.index + mt[0].length);
+          const b = word.getBoundingClientRect(); if (!b.width || b.bottom < 0 || b.top > h) continue;
+          g.fillText(cs.textTransform === 'uppercase' ? mt[0].toUpperCase() : mt[0], b.left, b.top + (b.height - asc - des) / 2 + asc);
+        }
+      }
+      g.restore();
+    };
+    walk(document.body, 1, false);
+    later.sort((a, b) => a[0] - b[0]).forEach(([, el, al]) => walk(el, al, true));
+    this.soft = null;
+    const gl = this.initGL();
+    if (gl && this.progs.glass) {
+      gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
+    } else {
+      const k = Math.max(2, Math.sqrt(w * h / 140000)), sw = Math.ceil(w / k), sh = Math.ceil(h / k), o = document.createElement('canvas'); o.width = sw; o.height = sh;
+      const og = o.getContext('2d', { willReadFrequently: true }); og.drawImage(c, 0, 0, sw, sh);
+      this.soft = { k, sw, sh, src: og.getImageData(0, 0, sw, sh).data, out: og.createImageData(sw, sh), o, og };
+    }
+  }
+
+  glass(cv, a, b, v, cell) {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const px = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.round(w * px), H = Math.round(h * px);   // moving glass doesn't need full retina
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+    const gl = this.initGL();
+    if (gl && this.progs.glass && !this.soft) {
+      const c = this.glc; if (c.width < W || c.height < H) { c.width = Math.max(c.width, W); c.height = Math.max(c.height, H); }
+      const { p, u } = this.progs.glass;
+      gl.viewport(0, 0, W, H); gl.useProgram(p); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.uniform1i(u.uTex, 0);
+      gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uPx, px); gl.uniform1f(u.uCell, cell);
+      gl.uniform4f(u.uA, a[0], a[1], a[2], a[3]); gl.uniform4f(u.uB, b[0], b[1], b[2], b[3]); gl.uniform3f(u.uV, v[0], v[1], v[2]); gl.uniform1f(u.uShade, b[4]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      ctx.drawImage(c, 0, c.height - H, W, H, 0, 0, W, H);
+      return;
+    }
+    // software twin: same lens at a coarser grain, dots drawn sharp on top
+    const cl = (x) => Math.min(1, Math.max(0, x)), ss = (p, q, x) => { const t = cl((x - p) / (q - p)); return t * t * (3 - 2 * t); };
+    const [cx, cy, ri, T] = a, ro = ri + T, reach = 1.1 * T + 0.2 * ro * (1 - b[0]), side = 1 - 2 * b[0], S = this.soft;
+    if (S) {
+      const { k, sw, sh, src, out } = S, D = out.data;
+      const at = (x, y, ch) => src[(Math.min(sh - 1, Math.max(0, y / k | 0)) * sw + Math.min(sw - 1, Math.max(0, x / k | 0))) * 4 + ch];
+      for (let j = 0, i = 0; j < sh; j++) for (let l = 0; l < sw; l++, i += 4) {
+        const qx = (l + 0.5) * k - cx, qy = (j + 0.5) * k - cy, d = Math.max(Math.sqrt(qx * qx + qy * qy), 0.001);
+        const ring = (ri < 0.5 ? 1 : cl((d - ri) / k + 0.5)) * cl((ro - d) / k + 0.5), x = b[0] ? ri - d : d - ro;
+        let f = x >= 0 ? cl(1 - x / reach) : 0; f *= f;
+        const pull = b[2] * f * T * side, al = Math.max(ring, ss(0.3, 2, Math.abs(pull)));
+        D[i + 3] = al * 255; if (!al) continue;
+        const nx = qx / d, ny = qy / d, t = -b[3] + cl((d - ri) / T) * (1 + b[3]);
+        const dd = d + pull * (1 - ring) - 0.6 * T * t / Math.sqrt(1.13 - t * t) * ring, g = b[1] * (f + (1 - f) * ring), ca = Math.cos(g), sa = Math.sin(g), mx = nx * ca - ny * sa, my = nx * sa + ny * ca;
+        const ds = (ring * 0.06 * t * t + 0.016 * f * (1 - ring)) * T, hi = (nx * -0.55 + ny * -0.835) * t;
+        const sp = (Math.pow(Math.max(hi, 0), 7) * 0.8 + Math.pow(Math.max(-hi, 0), 9) * 0.5 + 0.3 * Math.pow(t, 12) + 0.03) * 255 * ring, dk = 1 - (0.1 + 0.5 * t * t * t * t) * ring;
+        D[i] = at(cx + mx * (dd - ds), cy + my * (dd - ds), 0) * dk + sp; D[i + 1] = at(cx + mx * dd, cy + my * dd, 1) * dk + sp; D[i + 2] = at(cx + mx * (dd + ds), cy + my * (dd + ds), 2) * dk + sp;
+      }
+      S.og.putImageData(out, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(S.o, 0, 0, S.sw * k * px, S.sh * k * px);
+    }
+    ctx.setTransform(px, 0, 0, px, 0, 0); ctx.fillStyle = '#000000';
+    const solid = b[0] ? ro + 0.1 * T : ri - 0.1 * T;
+    ctx.beginPath(); if (b[0]) { ctx.rect(0, 0, w, h); ctx.moveTo(cx + solid, cy); ctx.arc(cx, cy, solid, 0, 6.2832, true); } else if (solid > 0 && b[4] === 1) ctx.arc(cx, cy, solid, 0, 6.2832); ctx.fill('evenodd');
+    const g2 = -b[1] * 0.7, c2 = Math.cos(g2), s2 = Math.sin(g2), far = b[0] ? solid : ri + 0.32 * T, N = Math.ceil(far / cell) + 1, near = b[0] ? ro - 0.36 * T : b[4] === 1 ? solid : 0;
+    ctx.beginPath();
+    if (b[0] || b[4] > 0) for (let j = -N; j <= N; j++) for (let i = -N; i <= N; i++) {
+      const gx = (i - (j & 1) * 0.5) * cell, gy = (j + 0.5) * cell, dg = Math.sqrt(gx * gx + gy * gy); if (dg < near - cell || dg > far + cell) continue;
+      const x = cx + gx * c2 - gy * s2, y = cy + gx * s2 + gy * c2; if (x < -cell || y < -cell || x > w + cell || y > h + cell) continue;
+      const r = cell * 0.74 * Math.sqrt(b[0] ? ss(ro - 0.36 * T, ro + 0.1 * T, dg)   : b[4] * (1 - ss(ri - 0.1 * T, ri + 0.32 * T, dg)));
+      if (r > 0.3) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); }
+    }
+    ctx.fill();
+    if (v[2] > 0) { ctx.fillStyle = '#e23a2e'; ctx.beginPath(); ctx.arc(v[0], v[1], v[2], 0, 7); ctx.fill(); }
+  }
+
+  hex(s) { const n = parseInt(s.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+
+  /* ---------------- section seams ---------------- */
+  drawSeams(force) {
+    let live = false;
+    const vh = window.innerHeight;
+    for (const s of this.seams) {
+      const r = s.cv.getBoundingClientRect();
+      const seen = r.bottom > -40 && r.top < vh + 40;
+      if (!seen && !force) continue;
+      live = live || seen;
+      const still = this.calm || this.isTall();
+      const g = still ? 0.5 : Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const k = s.flip ? g : 1 - g;
+      this.paint(s.cv, 'seam', { a: [0.5 + 2.3 * k * k, this.mx - r.left, this.my - r.top, still ? 0 : 1], b: [s.flip, 0, 0, 0], ink: s.ink, cell: window.innerWidth < 700 ? 9 : 11 });
+    }
+    return live && !this.calm && !this.isTall();
+  }
+
+  /* ---------------- nav indicator ---------------- */
+  aimBar(snap) {
+    const b = this.bar; if (!b) return;
+    const el = b.hot || b.act || b.host.querySelector('[data-fxon]');
+    const R = b.host.getBoundingClientRect();
+    if (!el || !R.width) return;
+    const r = el.getBoundingClientRect(), c = b.cv.getBoundingClientRect();
+    b.tx0 = Math.round(r.left - c.left); b.tx1 = Math.round(r.right - c.left);
+    if (snap) { b.x0 = b.tx0; b.x1 = b.tx1; this.drawBar(0.01); } else { b.moving = true; this.wake(); }
+  }
+  drawBar(f) { const b = this.bar; this.paint(b.cv, 'bar', { a: [b.x0, b.x1, f, 0], ink: [255, 255, 255], cell: 5 }); }
+  stepBar(dt) {
+    const b = this.bar; if (!b || !b.moving) return false;
+    const right = b.tx0 + b.tx1 > b.x0 + b.x1, fast = 1 - Math.exp(-dt * 17), slow = 1 - Math.exp(-dt * 8.5);
+    b.x0 += (b.tx0 - b.x0) * (right ? slow : fast); b.x1 += (b.tx1 - b.x1) * (right ? fast : slow);
+    const gap = Math.abs(b.tx0 - b.x0) + Math.abs(b.tx1 - b.x1);
+    if (gap < 0.4) { b.x0 = b.tx0; b.x1 = b.tx1; b.moving = false; this.drawBar(0.01); return false; }
+    this.drawBar(Math.max(0.01, Math.min(26, gap * 0.32)));
+    return true;
+  }
+  // On the home page the indicator follows the section being read
+  spy() {
+    const b = this.bar; if (!b || this.isTall()) return;
+    let act = null;
+    b.host.querySelectorAll('a[href^="#"]').forEach((a) => {
+      const s = document.getElementById(a.getAttribute('href').slice(1));
+      if (s && s.getBoundingClientRect().top < window.innerHeight * 0.45) act = a;
+    });
+    if (act && act !== b.act) {
+      if (b.act) b.act.removeAttribute('aria-current');
+      act.setAttribute('aria-current', 'true'); b.act = act;
+      if (!b.hot) this.aimBar();
+    }
+  }
+
+  /* ---------------- floods: buttons, colour reveals, menu ---------------- */
+  flood(cv, to, o) {
+    let f = this.floods.get(cv);
+    if (!f) { f = { p: o.start || 0 }; this.floods.set(cv, f); }
+    const keep = f.p > 0 && f.p < 1 && f.R ? { x: f.x, y: f.y, R: f.R } : null;   // turned round mid-way: same front, no jump
+    Object.assign(f, o, keep, { to });
+    cv.setAttribute('data-live', '');
+    this.wake();
+  }
+  hover(e, enter) {
+    if (e.pointerType === 'touch') return;
+    const el = e.target.closest ? e.target.closest('[data-fxfill],[data-fxtint]') : null;
+    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    const cv = el.querySelector('canvas[data-fx]'); if (!cv) return;
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const tint = el.hasAttribute('data-fxtint'), right = el.getAttribute('data-from') === 'right';
+    const x = right ? r.width : Math.min(r.width, Math.max(0, e.clientX - r.left)), y = right ? r.height / 2 : Math.min(r.height, Math.max(0, e.clientY - r.top));
+    const R = Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y));
+    const base = { x, y, R, ink: tint ? [142, 140, 129] : el.getAttribute('data-fxfill') === 'inv' ? [255, 255, 255] : [226, 58, 46], cell: tint ? (r.width > 320 ? 11 : 6) : 6, dur: tint ? 0.75 : 0.42, shrink: tint ? 1 : 0 };
+    this.flood(cv, enter ? 1 : 0, base);
+  }
+  menu(e) {
+    const d = e.target; if (!d.matches || !d.matches('details.mnav') || !d.open) return;
+    const cv = d.querySelector('.panel canvas[data-fx]'); if (!cv) return;
+    const r = cv.getBoundingClientRect();
+    this.floods.delete(cv);
+    this.flood(cv, 1, { x: r.width, y: 0, R: Math.hypot(r.width, r.height), ink: [17, 17, 17], cell: 10, dur: 0.5, shrink: 0 });
+  }
+  stepFloods(dt) {
+    let live = false;
+    this.floods.forEach((f, cv) => {
+      if (!cv.isConnected) { this.floods.delete(cv); return; }
+      const s = Math.sign(f.to - f.p); if (!s && f.done) return;
+      f.p = s > 0 ? Math.min(f.to, f.p + dt / f.dur) : Math.max(f.to, f.p - dt / f.dur);
+      const e = 1 - Math.pow(1 - f.p, 2);
+      this.paint(cv, 'flood', { a: [f.x, f.y, f.R, e], b: [0.5, 0.04, 0, f.shrink], ink: f.ink, cell: f.cell });
+      f.done = f.p === f.to; live = live || !f.done;
+    });
+    return live;
+  }
+
+  /* ---------------- page transition ---------------- */
+  arrive() {
+    if (this.isTall()) return;
+    this.spy();
+    const h = this.phase ? null : this.takeHandoff();
+    if (h) this.reveal(h);
+  }
+  click(e) {
+    if (this.pass || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || (a.target && a.target !== '_self') || window.innerHeight > 1600) return;
+    const href = a.getAttribute('href'), page = href.split('#')[0];
+    const name = this.PAGES[page]; if (!name) return;   // jumps within a page are left alone
+    // the glass is saved for opening a case study; every other move gets the quick halftone cut
+    const inCase = !!document.querySelector('nav[aria-label="Case study"]'), intoCase = !/^(Home|Work index|Studio)$/.test(name);
+    const glass = intoCase && !inCase;
+    if (this.phase === 'cover') { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const r = a.getBoundingClientRect(), key = !e.clientX && !e.clientY;
+    const x = key ? r.left + r.width / 2 : e.clientX, y = key ? r.top + r.height / 2 : e.clientY;
+    const dir = a.classList.contains('back') ? 1 : /^\s*next\b/i.test(a.textContent) ? -1 : 0;
+    const h = { x: x / window.innerWidth, y: y / window.innerHeight, dir, name: glass ? name : '', glass };
+    const go = () => { this.pass = true; try { a.click(); } finally { this.pass = false; } };
+    this.setState({ caption: h.name });
+    this.cover(h, () => {
+      this.leaveHandoff(h); go();
+      clearTimeout(this.safe);
+      this.safe = setTimeout(() => { if (!this.dead) { this.takeHandoff(); this.reveal(h); } }, 2600);   // never leave the visitor in the dark
+    });
+  }
+  cover(h, then) { if (h.glass) this.look(); this.last = h; this.phase = 'cover'; this.tp = 0; this.then = then; this.wrap.style.display = 'block'; this.wake(); }
+  reveal(h) {
+    if (h.glass) this.look(); this.last = h; this.phase = 'reveal'; this.tp = 0; this.then = null; clearTimeout(this.safe);
+    if (h.name !== this.state.caption) this.setState({ caption: h.name || '' });
+    this.wrap.style.display = 'block'; this.stepCut(0); this.wake();
+  }
+  stepCut(dt) {
+    if (!this.phase) return false;
+    const h = this.last, w = window.innerWidth, H = window.innerHeight, x = h.x * w, y = h.y * H, t = (performance.now() - this.t0) / 1000;
+    const R = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, H - y), Math.hypot(w - x, H - y));
+    const out = this.phase === 'reveal', cell = w < 700 ? 11 : 14, small = Math.min(w, H), spin = h.dir > 0 ? -1 : 1;
+    if (!h.glass) {
+      this.tp = Math.min(1, this.tp + dt / (out ? 0.3 : 0.22));
+      const q = this.tp, e = out ? q * q * (3 - 2 * q) : 1 - Math.pow(1 - q, 1.7);
+      this.paint(this.over, 'flood', { a: [x, y, R, e], b: [0.42, 0.04, h.dir || 0, out ? 1 : 0], ink: [0, 0, 0], v: [x, y, out ? 8 * Math.pow(1 - q, 2) : 5 + 3 * q], cell });
+      this.cap.style.opacity = '0';
+      if (q >= 1 && out) { this.phase = ''; this.wrap.style.display = 'none'; return false; }
+      if (q >= 1 && this.then) { const f = this.then; this.then = null; f(); }
+      return true;
+    }
+    const was = this.tp; this.tp = Math.min(1, was + dt / (out ? 0.72 : 0.56));
+    const p = this.tp, sm = (q) => { const c = Math.min(1, Math.max(0, q)); return c * c * (3 - 2 * c); };
+    // the page arriving is still animating in, so look again once on the way out
+    if (out && was < 0.3 && p >= 0.3) this.look();
+    const beat = 1 + 0.12 * Math.sin(t * 7), full = small * 0.25;
+    let A, B, vr;
+    if (!out) {
+      const q = Math.min(1, p / 0.32), pop = 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2);   // a bead of glass swells under the cursor
+      const m = Math.max(0, (p - 0.2) / 0.8), bead = Math.max(1, small * 0.1 * pop), T = bead + (full - bead) * sm(m * 1.15);
+      const ri = (R + T) * Math.pow(m, 2.3);                                                            // then goes critical: slow, slow, gone
+      A = [x, y, ri, T]; B = [0, spin * (0.06 * q + 0.55 * m * m), 0.1 + 0.24 * sm(m * 1.3), Math.min(1, ri / (T * 0.22)), sm((ri / T - 0.85) / 1.2)];
+      vr = (5 + 9 * sm(p * 1.5)) * beat;
+    } else {
+      const e = sm(Math.pow(p, 0.85)), ro = Math.max(1, (R + full) * e), T = Math.min(full, Math.max(1, ro));
+      const ri = Math.max(0, ro - T);
+      A = [x, y, ri, T]; B = [1, -spin * 0.4 * Math.pow(1 - p, 2), 0.22, Math.min(1, ri / (T * 0.22)), 1];
+      vr = 14 * beat * Math.pow(1 - Math.min(1, p / 0.55), 0.8);
+    }
+    this.glass(this.over, A, B, [x, y, Math.max(0, vr)], cell);
+    this.cap.style.opacity = h.name ? (out ? Math.max(0, 1 - p * 5) : Math.min(1, Math.max(0, p * 9 - 8))).toFixed(2) : '0';
+    if (p >= 1 && out) { this.phase = ''; this.wrap.style.display = 'none'; return false; }
+    if (p >= 1 && this.then) { const f = this.then; this.then = null; f(); }
+    return true;
+  }
+  look() { try { this.snap(); } catch (err) { this.soft = this.soft || null; } }
+  // The next page picks the cut up where this one left it: same point, same direction
+  leaveHandoff(h) {
+    const s = 'jzfx:' + JSON.stringify(Object.assign({ at: Date.now() }, h));
+    try { sessionStorage.setItem('jzfx', s); return; } catch (err) { /* private frame: fall through */ }
+    document.documentElement.setAttribute('data-jzfx', s);
+    if (!window.name || window.name.indexOf('jzfx:') === 0) window.name = s;
+  }
+  takeHandoff() {
+    let s = '';
+    try { s = sessionStorage.getItem('jzfx') || ''; sessionStorage.removeItem('jzfx'); } catch (err) { /* ditto */ }
+    if (!s) s = document.documentElement.getAttribute('data-jzfx') || '';
+    document.documentElement.removeAttribute('data-jzfx');
+    if (window.name.indexOf('jzfx:') === 0) { s = s || window.name; window.name = ''; }
+    try { const h = JSON.parse(s.slice(5)); return Date.now() - h.at < 8000 ? h : null; } catch (err) { return null; }
+  }
+  runDemo = () => { const h = { x: 0.86, y: 0.1, dir: 0, name: 'Next page', glass: true }; if (this.phase || this.calm) return; this.setState({ caption: h.name }); this.cover(h, () => setTimeout(() => this.reveal(h), 350)); };
+
+  // One loop for everything; it sleeps when nothing is moving
+  wake() {
+    if (this.running || this.dead || this.calm) return;
+    this.running = true; this.prev = 0;
+    const tick = (now) => {
+      if (this.dead) return;
+      const gap = this.prev ? (now - this.prev) / 1000 : 0.016, dt = Math.min(0.05, gap); this.prev = now;
+      const cut = this.stepCut(Math.min(0.09, gap)), bar = this.stepBar(dt), fl = this.stepFloods(dt), sm = this.drawSeams(false);
+      if (cut || bar || fl || sm) this.raf = requestAnimationFrame(tick); else this.running = false;
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  renderVals() {
+    return { setWrap: this.setWrap, setOver: this.setOver, setCap: this.setCap, caption: this.state.caption, demo: this.props.mode !== 'page', runDemo: this.runDemo };
   }
 }
 </script>

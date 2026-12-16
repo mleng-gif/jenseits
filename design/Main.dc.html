@@ -72,6 +72,19 @@ html,body{overflow-x:clip}
 .p3 p.serif:first-of-type{order:-1}
 .p3 .sc{animation:none!important}
 }
+/* halftone shader hooks: active only when Fx has started (html.fxon) */
+.fxc{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-fxfill]{position:relative;isolation:isolate}[data-fxfill]>.fxc{z-index:-1}
+.fxon [data-fxfill="inv"]{transition:color .25s}.fxon [data-fxfill="inv"]:hover,.fxon [data-fxink]:hover{color:#111111!important}
+.nl{position:relative;isolation:isolate}.nl>.fxc{z-index:0}.fxon .nl a{position:relative;z-index:1;background:transparent!important;color:#ffffff!important;mix-blend-mode:difference}
+.mnav .panel{isolation:isolate}.mnav .panel>.fxc{z-index:-1}.fxon .mnav .panel{background:transparent;box-shadow:none}.fxon .mnav[open] .panel a{animation:rise .5s .12s cubic-bezier(.2,.7,.1,1) both}
+[data-fxtint] .fxc{display:none;z-index:1;mix-blend-mode:color;background:#8e8c81}[data-fxtint] .fxc[data-live]{background:none}
+@media (hover:hover){.fxon [data-fxtint] .fxc{display:block}}
+.seam{position:relative;height:0;z-index:3;pointer-events:none}.seam canvas{position:absolute;left:0;bottom:0;width:100%;height:280px;display:block}.seam.flow{height:200px}.seam.flow canvas{height:100%}
+@media (max-width:700px){.seam canvas{height:180px}.seam.flow{height:130px}}
+@media print{.seam{display:none}}
+.still .seam:not(.flow) canvas{height:72px}
+@media (hover:hover){.fxon .duo img,.fxon .tile:hover .duo img{filter:contrast(1.06);mix-blend-mode:normal}}
 </style>
 </helmet>
 <div ref="{{ setRoot }}" class="{{ rootCls }}" onPointerMove="{{ onMove }}" onPointerOver="{{ onOver }}" style="font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#111111;background:#ffffff;min-width:0;position:relative">
@@ -87,13 +100,13 @@ html,body{overflow-x:clip}
 <div style="position:sticky;top:0;z-index:80;height:0">
 <nav aria-label="Primary" class="rise" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;color:#ffffff">
 <a href="#top" aria-label="Jenseits, back to top" style="display:flex;align-items:center;height:52px;padding:0 6px;box-sizing:border-box;background:#111111;border:1px solid #111111"><dc-import name="LogoSting" compact="{{ true }}" ground="black" cw="{{ 176 }}" ch="{{ 50 }}" hint-size="176px,50px"></dc-import></a>
-<div class="nl" style="display:flex;flex-wrap:wrap;gap:2px;padding:4px;background:#111111;border:1px solid #111111;font-size:15px;font-weight:500">
-<a href="#top" style="padding:12px 18px;background:#ffffff;color:#1f1f1f">Home</a><a href="#work" style="padding:12px 18px">Work</a><a href="Studio.dc.html" style="padding:12px 18px">Studio</a><a href="#lab" style="padding:12px 18px">Lab</a><a href="https://www.jenseits.xyz/resume.pdf" target="_blank" rel="noopener" style="padding:12px 18px">Résumé</a><a href="#contact" style="padding:12px 18px">Contact</a>
+<div class="nl" style="display:flex;flex-wrap:wrap;gap:2px;padding:4px;background:#111111;border:1px solid #111111;font-size:15px;font-weight:500"><canvas data-fx="bar" class="fxc" aria-hidden="true" style="inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)"></canvas>
+<a href="#top" data-fxon="1" style="padding:12px 18px;background:#ffffff;color:#1f1f1f">Home</a><a href="#work" style="padding:12px 18px">Work</a><a href="Studio.dc.html" style="padding:12px 18px">Studio</a><a href="#lab" style="padding:12px 18px">Lab</a><a href="https://www.jenseits.xyz/resume.pdf" target="_blank" rel="noopener" style="padding:12px 18px">Résumé</a><a href="#contact" style="padding:12px 18px">Contact</a>
 </div>
 <div style="display:flex;align-items:stretch;gap:8px">
 <span class="mono clk" style="display:flex;align-items:center;gap:8px;padding:0 14px;height:52px;box-sizing:border-box;background:#111111;border:1px solid #111111;font-size:13px"><span class="rec" style="width:7px;height:7px;border-radius:50%;background:#e23a2e"></span>BKLYN <dc-import name="Ticker" mode="clock" hint-size="64px,18px"></dc-import></span>
-<a href="#contact" class="btn ctab" style="display:flex;align-items:stretch;background:#ffffff;color:#1f1f1f;font-size:15px;font-weight:500"><span style="display:flex;align-items:center;padding:0 18px">Get in touch</span><span style="display:flex;align-items:center;padding:0 16px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
-<details class="mnav"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</summary><div class="panel"><a href="#top" onClick="{{ closeMenu }}">Home</a><a href="#work" onClick="{{ closeMenu }}">Work</a><a href="Studio.dc.html" onClick="{{ closeMenu }}">Studio</a><a href="#lab" onClick="{{ closeMenu }}">Lab</a><a href="https://www.jenseits.xyz/resume.pdf" target="_blank" rel="noopener" onClick="{{ closeMenu }}">Résumé (PDF)</a><a href="#contact" class="cta" onClick="{{ closeMenu }}"><span>Get in touch</span><span style="color:#e23a2e">→</span></a></div></details>
+<a href="#contact" class="btn ctab" data-fxfill="red" data-from="right" style="display:flex;align-items:stretch;background:#ffffff;color:#1f1f1f;font-size:15px;font-weight:500"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas><span style="display:flex;align-items:center;padding:0 18px">Get in touch</span><span style="display:flex;align-items:center;padding:0 16px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
+<details class="mnav"><summary aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menu</summary><div class="panel"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas><a href="#top" onClick="{{ closeMenu }}">Home</a><a href="#work" onClick="{{ closeMenu }}">Work</a><a href="Studio.dc.html" onClick="{{ closeMenu }}">Studio</a><a href="#lab" onClick="{{ closeMenu }}">Lab</a><a href="https://www.jenseits.xyz/resume.pdf" target="_blank" rel="noopener" onClick="{{ closeMenu }}">Résumé (PDF)</a><a href="#contact" class="cta" onClick="{{ closeMenu }}"><span>Get in touch</span><span style="color:#e23a2e">→</span></a></div></details>
 </div>
 </nav>
 </div>
@@ -114,7 +127,7 @@ html,body{overflow-x:clip}
 <div class="rise" style="flex:0 1 440px;display:flex;flex-direction:column;gap:24px;animation-delay:.8s">
 <p style="margin:0;font-size:18px;line-height:1.55;color:#cfcfcc">Jenseits is the Brooklyn studio of Michael Leng, a design-systems lead for motion, data-viz and on-air graphics. More than a decade of broadcast, brand and editorial systems, carried all the way through to working code.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto">
-<a href="#work" class="btn" style="display:flex;align-items:stretch;background:#ffffff;color:#111111;font-size:17px;font-weight:600"><span style="padding:16px 22px">See the work</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#111111"><span class="arr">→</span></span></a>
+<a href="#work" class="btn" data-fxfill="red" data-from="right" style="display:flex;align-items:stretch;background:#ffffff;color:#111111;font-size:17px;font-weight:600"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas><span style="padding:16px 22px">See the work</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#111111"><span class="arr">→</span></span></a>
 <a href="#reel" class="btn" style="display:flex;align-items:center;gap:10px;padding:16px 22px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.4);font-size:17px;font-weight:600"><span class="rec" style="width:8px;height:8px;border-radius:50%;background:#e23a2e"></span>Watch it live</a>
 </div>
 </div>
@@ -136,11 +149,13 @@ html,body{overflow-x:clip}
 <p class="serif" style="position:relative;margin:28px 0 0;font-size:clamp(48px,6.4vw,104px);line-height:.95"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 40.0% contain 48.0%;">I</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 46.0% contain 54.0%;">design</span> <span style="position:relative;display:inline-block"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s1;--r:contain 52% contain 60%;">systems.</span>
 <svg aria-hidden="true" viewBox="0 0 300 40" preserveAspectRatio="none" style="position:absolute;left:-4%;bottom:-.22em;width:108%;height:.42em;overflow:visible"><path class="sc" pathLength="1" d="M4 26 C 60 8, 120 34, 180 18 S 270 10, 296 22" fill="none" stroke="#e23a2e" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:1;--a:draw;--tl:--s1;--r:contain 60% contain 78%;"/></svg></span></p>
 </div></div></section>
+<div class="seam" aria-hidden="true"><canvas data-fx="seam" data-ink="#000000"></canvas></div>
 <section class="scn dk p3" aria-label="Story, part 2" style="position:relative;height:1700px;background:#000000;color:#ffffff;view-timeline-name:--s3"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:24px;border-radius:16px;background:#000000;overflow:hidden">
 <figure class="sc" style="position:absolute;left:80%;top:65%;z-index:2;margin:0;width:230px;transform:rotate(-3deg);--a:flyr;--tl:--s3;--r:contain 34% contain 54%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/e71226b7539e88b825d0a55974b43fc8" alt="Yahoo Finance work" style="width:100%;height:120px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Yahoo Finance</figcaption></figure><figure class="sc" style="position:absolute;left:3%;top:27%;margin:0;width:290px;transform:rotate(-7deg);--a:flyl;--tl:--s3;--r:contain 2% contain 22%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/55345fc537341cca2774a9983edc0a56" alt="CBS Sports work" style="width:100%;height:163px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">CBS Sports</figcaption></figure><figure class="sc" style="position:absolute;left:24%;top:38%;margin:0;width:250px;transform:rotate(-4deg);--a:flyl;--tl:--s3;--r:contain 6% contain 26%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/16c14d189ce74bee52ac724a63c68955" alt="Intuit work" style="width:100%;height:141px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Intuit</figcaption></figure><figure class="sc" style="position:absolute;left:41%;top:25%;margin:0;width:300px;transform:rotate(5deg);--a:flyr;--tl:--s3;--r:contain 10% contain 30%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/2fa0e3b93450d60aa3f99d2fec65d895" alt="Public.com work" style="width:100%;height:169px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Public.com</figcaption></figure><figure class="sc" style="position:absolute;left:64%;top:26%;margin:0;width:160px;transform:rotate(8deg);--a:flyr;--tl:--s3;--r:contain 14% contain 34%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/5a612713720d79e6750c3a19058fa698" alt="Verneek work" style="width:100%;height:160px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Verneek</figcaption></figure><figure class="sc" style="position:absolute;left:81%;top:27%;margin:0;width:140px;transform:rotate(-5deg);--a:flyb;--tl:--s3;--r:contain 18% contain 38%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/0ee4ac4fa8f8730c8e4f184edf87d409" alt="Cash App work" style="width:100%;height:249px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Cash App</figcaption></figure><figure class="sc" style="position:absolute;left:6%;top:55%;margin:0;width:270px;transform:rotate(5deg);--a:flyl;--tl:--s3;--r:contain 22% contain 42%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/bcaf43d523cd27c3a29baf83ecfed49f" alt="Fubo work" style="width:100%;height:152px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">Fubo</figcaption></figure><figure class="sc" style="position:absolute;left:31%;top:58%;margin:0;width:250px;transform:rotate(4deg);--a:flyb;--tl:--s3;--r:contain 26% contain 46%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/32fbecde4905719fca06698d843b0c2e" alt="PBS Space Time work" style="width:100%;height:130px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">PBS Space Time</figcaption></figure><figure class="sc" style="position:absolute;left:53%;top:56%;margin:0;width:360px;transform:rotate(-3deg);--a:flyr;--tl:--s3;--r:contain 30% contain 50%;"><div style="padding:8px;background:#ffffff;border-radius:0;box-shadow:0 24px 50px rgba(0,0,0,.45)"><img src="/_blob/201bb90036659809261f6bac89806c2a" alt="The MAX work" style="width:100%;height:135px;object-fit:cover;display:block;border-radius:3px"></div><figcaption class="mono" style="margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a96">The MAX</figcaption></figure>
 <p class="serif" style="position:absolute;top:7%;left:0;right:0;margin:0 auto;max-width:900px;padding:0 24px;text-align:center;font-size:clamp(30px,3.4vw,54px);line-height:1;pointer-events:none"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 2.0% contain 10.0%;">A</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 4.5% contain 12.5%;">decade</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 7.1% contain 15.1%;">of</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 9.6% contain 17.6%;">work,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 12.2% contain 20.2%;">scattered</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 14.7% contain 22.7%;">across</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 17.3% contain 25.3%;">reels,</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 19.8% contain 27.8%;">drives</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 22.4% contain 30.4%;">and</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 24.9% contain 32.9%;">old</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 27.5% contain 35.5%;">links.</span></p>
 <p class="serif" style="position:absolute;bottom:6%;left:0;right:0;margin:0 auto;max-width:900px;padding:0 24px;text-align:center;font-size:clamp(36px,4.4vw,72px);line-height:.95;pointer-events:none"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 62.0% contain 70.0%;">So</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 65.7% contain 73.7%;">I</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 69.3% contain 77.3%;">gathered</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 73.0% contain 81.0%;">it</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 76.7% contain 84.7%;">in</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 80.3% contain 88.3%;">one</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s3;--r:contain 84.0% contain 92.0%;">place.</span></p>
 </div><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a96">02 — The work</span></div></section>
+<div class="seam" aria-hidden="true"><canvas data-fx="seam" data-ink="#ffffff"></canvas></div>
 <section class="scn" aria-label="Story, part 3" style="position:relative;height:1700px;background:#ffffff;color:#111111;view-timeline-name:--s5"><div class="stg" style="position:sticky;top:0;height:860px;overflow:hidden;display:flex;align-items:center;justify-content:center"><span class="mono" style="position:absolute;top:120px;left:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#66655f">03 — The record</span>
 <div style="max-width:1280px;width:100%;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
 <p class="serif" style="margin:0;font-size:clamp(44px,5vw,80px);line-height:.92"><span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 2.0% contain 10.0%;">Numbers</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 5.3% contain 13.3%;">that</span> <span class="sc" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 8.7% contain 16.7%;">held</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 12.0% contain 20.0%;">up</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 15.3% contain 23.3%;">on</span> <span class="sc it" style="display:inline-block;--a:blurin;--tl:--s5;--r:contain 18.7% contain 26.7%;">air.</span></p>
@@ -166,12 +181,12 @@ html,body{overflow-x:clip}
 <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" class="mono" style="font-size:13px;min-height:44px;padding:0 16px;border-radius:0;cursor:pointer;border:1px solid #111111;background:{{ t.bg }};color:{{ t.fg }};transition:background .3s,color .3s">{{ t.label }} <span style="opacity:.55">{{ t.n }}</span></button>
 </sc-for>
 </div>
-<a href="Work.dc.html" class="btn mono" style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;padding:0 16px;border-radius:0;background:#111111;color:#ffffff">Full work index <span class="arr">→</span></a>
+<a href="Work.dc.html" class="btn mono" data-fxfill="inv" style="display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;padding:0 16px;border-radius:0;background:#111111;color:#ffffff"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas>Full work index <span class="arr">→</span></a>
 </div>
 <div class="wkgrid" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 24px">
 <sc-for list="{{ clients }}" as="c" hint-placeholder-count="10">
-<a href="{{ c.url }}" data-cursor="{{ c.cta }}" class="tile wk reveal" style="grid-column:span {{ c.span }};min-width:0;display:flex;flex-direction:column;gap:16px;opacity:{{ c.op }};filter:{{ c.fl }};transition:opacity .45s,filter .45s">
-<div class="duo" style="height:{{ c.h }}px"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" style="object-position:{{ c.pos }}">
+<a href="{{ c.url }}" data-cursor="{{ c.cta }}" class="tile wk reveal" data-fxtint="1" style="grid-column:span {{ c.span }};min-width:0;display:flex;flex-direction:column;gap:16px;opacity:{{ c.op }};filter:{{ c.fl }};transition:opacity .45s,filter .45s">
+<div class="duo" style="height:{{ c.h }}px"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" style="object-position:{{ c.pos }}"><canvas data-fx="tint" class="fxc" aria-hidden="true"></canvas>
 <span class="mono" style="position:absolute;top:16px;left:16px;z-index:2;padding:6px 10px;background:#1f1f1f;color:#ffffff;font-size:12px;letter-spacing:.06em">{{ c.n }} / {{ c.tag }}</span></div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #111111;padding-top:14px">
 <h3 class="serif" style="margin:0;font-size:40px;line-height:1">{{ c.title }}</h3><span class="mono" style="font-size:12px;text-align:right">{{ c.stat }}</span></div>
@@ -180,12 +195,13 @@ html,body{overflow-x:clip}
 </a>
 </sc-for>
 </div>
-<a href="Work.dc.html" class="btn reveal" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><span style="padding:16px 24px">All case studies</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
+<a href="Work.dc.html" class="btn reveal" data-fxfill="red" data-fxink="1" data-from="right" style="align-self:center;display:flex;align-items:stretch;background:#111111;color:#ffffff;font-size:17px;font-weight:500"><canvas data-fx="fill" class="fxc" aria-hidden="true"></canvas><span style="padding:16px 24px">All case studies</span><span style="display:flex;align-items:center;padding:0 18px;background:#e23a2e;color:#1f1f1f"><span class="arr">→</span></span></a>
 </section>
 
 </main>
 
 <!-- ARCHIVE FILMSTRIP -->
+<div class="seam flow" aria-hidden="true"><canvas data-fx="seam" data-ink="#000000"></canvas></div>
 <section aria-label="Archive loops" class="dk" style="background:#000000;color:#ffffff;padding:96px 0 88px;display:flex;flex-direction:column;gap:40px;overflow:hidden">
 <div class="reveal" style="max-width:1280px;width:100%;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
 <div style="display:flex;flex-direction:column;gap:18px"><span class="mono" style="align-self:flex-start;background:#e23a2e;color:#1f1f1f;padding:8px 14px;font-size:14px">* From the archive</span>
@@ -206,9 +222,10 @@ html,body{overflow-x:clip}
 </div>
 </section>
 
+<div class="seam flow" aria-hidden="true"><canvas data-fx="seam" data-ink="#000000" data-flip="1"></canvas></div>
 <main style="max-width:1280px;margin:0 auto;padding:0 32px">
 <!-- LAB -->
-<section id="lab" style="padding:140px 0 40px;display:flex;flex-direction:column;gap:56px">
+<section id="lab" style="padding:48px 0 40px;display:flex;flex-direction:column;gap:56px">
 <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
 <div style="display:flex;flex-direction:column;gap:18px">
 <span class="mono" style="align-self:flex-start;background:#f0efec;padding:8px 14px;font-size:14px">* The lab · 2025–2026</span>
@@ -373,6 +390,7 @@ html,body{overflow-x:clip}
 </section>
 
 <!-- CONTACT + WORDMARK FOOTER -->
+<div class="seam flow" aria-hidden="true"><canvas data-fx="seam" data-ink="#000000"></canvas></div>
 <footer id="contact" class="dk" style="background:#000000;color:#ffffff;padding:128px 32px 48px;overflow:hidden">
 <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:64px;align-items:start">
 <div class="reveal" style="display:flex;flex-direction:column;gap:28px">
@@ -417,6 +435,7 @@ html,body{overflow-x:clip}
 <span>© 2026 Jenseits LLC · Brooklyn, NY</span><span>jenseits — German, “beyond”</span><span>Parsons BFA, Communication Design</span><a href="#top" class="under" style="color:#ffffff">Back to top ↑</a>
 </div>
 </footer>
+<dc-import name="Fx" mode="page" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
@@ -441,7 +460,8 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
-    if (window.innerHeight > 1600) this.setState({ still: true });
+    this.fitStill = () => { const still = window.innerHeight > 1600; if (still !== this.state.still) this.setState({ still }); };
+    this.fitStill(); window.addEventListener('resize', this.fitStill);
     this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     // cursor follower
     this.cx = this.cy = this.ptx = this.pty = -100;
@@ -455,7 +475,7 @@ class Component extends DCLogic {
     this.craf = requestAnimationFrame(follow);
   }
   componentWillUnmount() {
-    this.dead = true; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.craf);
+    this.dead = true; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.craf); window.removeEventListener('resize', this.fitStill);
     if (this.io) this.io.disconnect();
   }
 
