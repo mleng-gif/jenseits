@@ -33,7 +33,7 @@ CARD = f'''
 <p style="margin:0;font-size:17px;line-height:1.55;max-width:760px">My first AI-animated short: a raccoon, a lava lamp and a photographer who is never in her own photos. Written, boarded and cast in a full storybook before a single shot was generated.</p>
 </a>
 '''
-LABROW = (f"      ['14', 'In the Picture', 'My first AI-animated short, from storybook to finished film.', 'Animated short · 1:15', '2026', 'Case-picture.dc.html', '{A['cover'].split('.')[0]}'],\n")
+LABROW = (f"      ['14', 'In the Picture', 'My first AI-animated short, from storybook to finished film.', 'Animated short · 1:15', '2026', 'Case-picture.dc.html', '{A['cover'].split('.')[0]}', 'Film'],\n")
 
 
 def main(s):
