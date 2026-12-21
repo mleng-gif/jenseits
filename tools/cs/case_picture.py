@@ -59,6 +59,13 @@ def fig(key, cap, ratio):
             f'<figcaption class="mono" style="font-size:12px;line-height:1.4;color:#66655f">{e(cap)}</figcaption></figure>')
 
 
+def loop(key, poster, cap):  # a GIF-style clip: silent, autoplaying, looping
+    return ('<figure class="reveal" style="margin:0;display:flex;flex-direction:column;gap:10px;min-width:0">'
+            f'<div class="media" style="aspect-ratio:16/9;background:#111"><video src="{B(key)}" poster="{B(poster)}" autoplay muted loop playsinline preload="metadata" '
+            f'aria-label="{e(cap)}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></video></div>'
+            f'<figcaption class="mono" style="font-size:12px;line-height:1.4;color:#66655f">{e(cap)}</figcaption></figure>')
+
+
 def grid(n, items, gap='28px 20px'):
     return f'<div class="g" style="display:grid;grid-template-columns:repeat({n},minmax(0,1fr));gap:{gap}">' + ''.join(items) + '</div>'
 
@@ -124,10 +131,10 @@ boards = (SEC + head2('* 02 · Storyboards', 'Twenty panels,', 'timed to the sec
                       'Five pages of boards, each panel with a timecode and a single line of action. They set the pace of the cut and gave every generation a target frame.')
           + grid(4, [fig('b_' + k, c, '836/470') for k, c in BOARDS], '24px 16px') + '</section>')
 
-PAIRS = [('polish', 'f_18', 'Polish'), ('surf', 'f_35.5', 'The paper surfer'), ('copies', 'f_47', 'More where that came from'), ('keeper', 'f_67', 'The keeper')]
+PAIRS = [('polish', 'f_18', 'Polish'), ('surf', 'f_35.5', 'The paper surfer'), ('copies', 'f_47', 'More where that came from'), ('keeper', 'f_67', 'The keeper')]  # (board, poster still, title); clips are l_<board>
 b2f = (SEC + head2('* 03 · Board to frame', 'From the page', 'to the screen',
                    'The boards are drawn; the film is rendered. Holding the composition, the eyeline and the joke of each panel is what keeps a generated shot on story.')
-       + ''.join(grid(2, [fig('b_' + b, f'Board · {t}', '836/470'), fig(f, f'Film · {t}', '16/9')], '0 16px') for b, f, t in PAIRS)
+       + ''.join(grid(2, [fig('b_' + b, f'Board · {t}', '836/470'), loop('l_' + b, f, f'Film · {t}')], '0 16px') for b, f, t in PAIRS)
        + '</section>').replace('gap:0 16px">', 'gap:0 16px;margin-bottom:12px">')
 
 CAST = [('mira', 'Mira · the photographer', 'Her eyes move first. Let her fingers loosen around the camera before the smile reaches her mouth.'),
