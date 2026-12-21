@@ -87,7 +87,7 @@ header = f'''<header class="dk" style="position:relative;height:760px;overflow:h
 <div style="position:absolute;inset:0"><dc-import name="Halftone" scene="work" field="{B('cover')}" poster="{B('cover')}" alt="Halftone render of the key art: Mira framed inside the lava lamp, her friends crowded around her" height="760px" hint-size="100%,760px"></dc-import></div>
 <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 42%,rgba(0,0,0,.55) 62%,rgba(0,0,0,0) 82%),linear-gradient(to bottom,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 120px)"></div>
 <div style="position:relative;max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px;pointer-events:none">
-<span class="mono rise" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b4b4b0;animation-delay:.15s">Lab · Animated short · 2026</span>
+<span class="mono rise" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#b4b4b0;animation-delay:.15s">Case study · Lab · Animated short · 2026</span>
 <h1 class="serif" style="margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6);font-size:clamp(64px,9vw,148px);line-height:.86;letter-spacing:-0.01em"><span class="mask"><span style="animation-delay:0.30s">In</span></span> <span class="mask"><span style="animation-delay:0.40s">the</span></span> <span class="mask"><span class="it" style="animation-delay:0.50s">Picture</span></span></h1>
 <p class="rise" style="margin:0;max-width:620px;font-size:19px;line-height:1.5;color:#cfcfcc;animation-delay:.6s">{e(LEDE)}</p>
 </div>
@@ -186,7 +186,7 @@ PIC = dict(href='Case-picture.dc.html', img=B('cover'), label='14 · Lab · Anim
 pic_current = (AMITY_IX.replace('Case-amity.dc.html', PIC['href']).replace('/_blob/7cef7d8671244c3730901f87f18f271a', PIC['img'])
                .replace('13 · Lab · Novel &amp; world', PIC['label']).replace('Ask Me in Ten Years', PIC['title']))
 amity_plain = ix_plain('Case-amity.dc.html', '/_blob/7cef7d8671244c3730901f87f18f271a', '13 · Lab · Novel &amp; world', 'Ask Me in Ten Years')
-index = INDEX.replace(AMITY_IX, amity_plain)  # Lab piece: not part of the case-study sequence
+index = INDEX.replace(AMITY_IX, amity_plain + pic_current)
 
 footer = FOOTER
 footer = footer.replace('href="Case-voidmatter.dc.html" class="pn btn back"', 'href="Case-amity.dc.html" class="pn btn back"', 1)
@@ -194,9 +194,8 @@ footer = footer.replace('/_blob/5b9ab4450d0c32f66c5e2b4612691ca4', '/_blob/7cef7
 footer = footer.replace('Previous case · 12 · Lab · Real-time', 'Previous case · 13 · Lab · Novel &amp; world').replace('</span> Untitled (I–VIII)</span>', '</span> Ask Me in Ten Years</span>')
 
 top = (head.replace('Ask Me in Ten Years case study', 'In the Picture case study')
-       .replace('Case study 13 / 13 · Lab · Novel &amp; world', 'Lab · Animated short')
-       .replace('<a href="Work.dc.html" class="btn back mono allw"', '<a href="Main.dc.html#lab" class="btn back mono allw"', 1)
-       .replace('<span class="arr">←</span> All work</a>', '<span class="arr">←</span> The lab</a>', 1))
+       .replace('Case study 13 / 13 · Lab · Novel &amp; world', 'Case study 14 / 14 · Lab · Animated short')
+)
 body = (main_open + '\n' + dl + '\n' + film + '\n' + made + '\n' + boards + b2f + cast + sound + ink + quote + nexttime + '\n'
         + credits + '\n' + index + '\n' + footer + '\n</main>')
 out = top + header + body + tail.replace('"height":6200', '"height":7600')
