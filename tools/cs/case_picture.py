@@ -96,56 +96,56 @@ header = f'''<header class="dk" style="position:relative;height:760px;overflow:h
 
 # ---------- main ----------
 facts = [('Role', 'Writer · director · designer'), ('Format', 'Animated short · no dialogue'), ('Runtime', '1:15 · 1080p'),
-         ('Pre-production', 'Outline · 20 boards · 6 turnarounds'), ('Year', '2026')]
+         ('Pre-production', 'Hand sketches · 20 boards · 6 turnarounds'), ('Tools', 'Kling 4.5 · Seedance · GPT Image 2.6 · GPT Astra')]
 DT = '<div style="padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:8px;min-width:0"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#66655f">{}</dt><dd style="margin:0;font-size:17px;line-height:1.4">{}</dd></div>'
 dl = ('<dl class="reveal g" style="margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px dashed #111111">'
       + ''.join(DT.format(e(a), e(b)) for a, b in facts) + '</dl>')
 
 film = f'''<section class="bleed dk" style="background:#000000;color:#ffffff;margin-top:0"><div style="max-width:1376px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 32px;padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap:18px"><div class="mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a3a3a0"><span style="display:flex;align-items:center;gap:8px"><span class="rec" style="width:8px;height:8px;border-radius:50%;background:#e23a2e"></span>Film · IN THE PICTURE · 1:15</span><span>Sound on</span></div><div class="reveal"><div style="max-width:1180px;margin:0 auto"><div style="aspect-ratio:16/9;border-radius:0;overflow:hidden;background:#000"><video src="{B('film')}" poster="{B('title')}" controls playsinline preload="none" aria-label="In the Picture, full film, 1 minute 15 seconds, no dialogue" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"></video></div></div></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><span class="mono" style="font-size:12px;color:#a3a3a0">The full film · a print shop in Brooklyn, one group portrait and the one face missing from it</span></div></div></section>'''
 
-how = (SEC.replace('112px', '96px') + head2('* How it came together', 'Story first,', 'shots last') + grid(3, [
-    card('01', 'Idea', 'A photographer who gets everyone into the picture except herself. Her friends need a mirror; all they have is a lava lamp with a silver cap.'),
-    card('02', 'Storybook', 'Before generating anything: a four-act outline, twenty boards timed to the second, turnarounds for all six characters, performance notes and a plan for the sound.'),
-    card('03', 'Film', 'Every shot generated against the boards and the turnarounds, then cut to the timing the storybook set: 75 seconds, no dialogue.', dark=True, mark='●'),
-], '16px') + '</section>')
+# How it was made: the storybook as a system, then the tools that answered to it
+made = (SEC.replace('112px', '96px') + head2('* 01 · How it was made', 'Rules on paper,', 'then every shot',
+                                              'I ran it like a design system: lock the characters, the beats and the timing first, then make every generated shot answer to them.')
+        + grid(4, [card('01', 'Sketch', 'Every character started as a hand sketch, then became a portrait and a six-view turnaround with a performance note.'),
+                   card('02', 'Board', 'A four-act outline and twenty boards, each with a timecode and one line of action, plus a plan for the sound.'),
+                   card('03', 'Generate', 'Shots animated in Kling 4.5 and Seedance against the boards and turnarounds. The linocut sunburst sequence in GPT Image 2.6. GPT Astra alongside.'),
+                   card('04', 'Cut', 'Edited to the timing the storybook set: 75 seconds, no dialogue, with the sound carrying the structure.', dark=True, mark='●')], '16px')
+        + '</section>')
 
-STAT = '<div class="reveal" style="display:flex;flex-direction:column;gap:12px;padding:28px 24px 28px 0;border-top:2px solid #111111"><span class="serif" style="font-size:clamp(44px,4.6vw,72px);line-height:.85">{}</span><span style="font-size:15px;line-height:1.45;color:#3a3a3a">{}</span></div>'
-stats = (SEC.replace('112px', '96px') + '<div class="g" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px">'
-         + ''.join(STAT.format(e(a), e(b)) for a, b in [('20', 'Storyboard panels, each timed to the second'), ('6', 'Characters, each with a turnaround and performance notes'),
-                                                        ('4', 'Acts in a 90-second outline, cut to 75'), ('0', 'Lines of dialogue')]) + '</div></section>')
-
-story = (SEC + head2('* 01 · The story', 'One face', 'short',
-                     'A raccoon wants the photographer in the group picture. All he needs is a mirror. What he has is a lava lamp.')
-         + grid(4, [card('00:00', 'A ruined portrait', 'Mira gets everyone else in the picture. Pip’s tail gets in the way. He catches a falling print, sees a glint on the lamp and has an idea.'),
-                    card('00:22', 'The studio tilts', 'A tail makes a fine polishing cloth. While the friends try to aim the new mirror, gravity slips and Poppy pokes a bubble loose.'),
-                    card('00:41', 'A runaway print', 'Pip surfs the photo to Inez’s workbench. One stamp becomes a parade of copies. Vera sneezes them through a tunnel of film.'),
-                    card('01:08', 'Room for everyone', 'Pip reaches through the chaos. Mira lowers the camera just far enough to see her own smile. Inez adds one final face in ink.', dark=True, mark='●')], '16px')
-         + '</section>')
-
-BOARDS = [('street', '01 · Puddle height'), ('hold', '02 · Everybody hold it'), ('missing', '03 · The missing face'), ('glint', '04 · A glint'),
-          ('polish', '05 · Polish'), ('left', '06 · A little to the left'), ('wrong', '07 · Wrong angle'), ('wax', '08 · Loose wax'),
-          ('bubble', '09 · Through the bubble'), ('thread', '10 · Pull the thread'), ('surf', '11 · The paper surfer'), ('dryland', '12 · Dry land'),
-          ('copies', '13 · More where that came from'), ('negative', '14 · The negative'), ('splat', '15 · Splat'), ('invite', '16 · An invitation'),
-          ('lookup', '17 · Look up'), ('keeper', '18 · The keeper'), ('inez', '19 · One more'), ('signed', '20 · Signed')]
+STRIP = ['street', 'hold', 'missing', 'wrong', 'bubble', 'negative', 'invite', 'signed']
+BNAME = dict([('street', '01 · Puddle height'), ('hold', '02 · Everybody hold it'), ('missing', '03 · The missing face'), ('wrong', '07 · Wrong angle'),
+              ('bubble', '09 · Through the bubble'), ('negative', '14 · The negative'), ('invite', '16 · An invitation'), ('signed', '20 · Signed')])
+strip_items = ''.join(fig('b_' + k, BNAME[k], '836/470').replace('<figure class="reveal" style="margin:0;', '<figure class="reveal" style="margin:0;flex:0 0 min(440px,80vw);scroll-snap-align:start;') for k in STRIP)
 boards = (SEC + head2('* 02 · Storyboards', 'Twenty panels,', 'timed to the second',
-                      'Five pages of boards, each panel with a timecode and a single line of action. They set the pace of the cut and gave every generation a target frame.')
-          + grid(4, [fig('b_' + k, c, '836/470') for k, c in BOARDS], '24px 16px') + '</section>')
+                      'Five pages of boards, each panel with a timecode and a single line of action. Eight of them here; four more sit beside their shots below.')
+          + '<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 16px;scrollbar-width:thin">' + strip_items + '</div>'
+          + '<span class="mono" style="font-size:12px;color:#66655f">Scroll sideways · 8 of 20 panels</span></section>')
 
 PAIRS = [('polish', 'f_18', 'Polish'), ('surf', 'f_35.5', 'The paper surfer'), ('copies', 'f_47', 'More where that came from'), ('keeper', 'f_67', 'The keeper')]  # (board, poster still, title); clips are l_<board>
 b2f = (SEC + head2('* 03 · Board to frame', 'From the page', 'to the screen',
-                   'The boards are drawn; the film is rendered. Holding the composition, the eyeline and the joke of each panel is what keeps a generated shot on story.')
+                   'The drawn board on the left, the shot it became on the right.')
        + ''.join(grid(2, [fig('b_' + b, f'Board · {t}', '836/470'), loop('l_' + b, f, f'Film · {t}')], '0 16px') for b, f, t in PAIRS)
        + '</section>').replace('gap:0 16px">', 'gap:0 16px;margin-bottom:12px">')
 
-CAST = [('mira', 'Mira · the photographer', 'Her eyes move first. Let her fingers loosen around the camera before the smile reaches her mouth.'),
-        ('pip', 'Pip · the raccoon', 'His feet stop before his tail does. When he finally holds still, one open paw is all he needs.'),
-        ('luma', 'Luma · the living lamp', 'Lead with the heels. Let the wax keep moving after the glass has stopped.'),
-        ('poppy', 'Poppy · the optimist', 'Lead with her nose when she leans in. Let the ends of her bob swing past her cheeks as she stops.'),
-        ('vera', 'Vera · the skeptic', 'Hold the jaw still and let one pupil follow the paw. Save her first real smile for the last portrait.'),
-        ('inez', 'Inez · the printmaker', 'Play the stamp like a percussion instrument. The tiny printed version of Inez gets the wink.')]
+CAST = [('mira', 'Mira', 'the photographer', 'Her eyes move first. Let her fingers loosen around the camera before the smile reaches her mouth.'),
+        ('pip', 'Pip', 'the raccoon', 'His feet stop before his tail does. When he finally holds still, one open paw is all he needs.'),
+        ('luma', 'Luma', 'the living lamp', 'Lead with the heels. Let the wax keep moving after the glass has stopped.'),
+        ('poppy', 'Poppy', 'the optimist', 'Lead with her nose when she leans in. Let the ends of her bob swing past her cheeks as she stops.'),
+        ('vera', 'Vera', 'the skeptic', 'Hold the jaw still and let one pupil follow the paw. Save her first real smile for the last portrait.'),
+        ('inez', 'Inez', 'the printmaker', 'Play the stamp like a percussion instrument. The tiny printed version of Inez gets the wink.')]
+
+
+def castfig(k, name, role, note):
+    return ('<figure class="reveal" style="margin:0;display:flex;flex-direction:column;gap:12px;min-width:0">'
+            f'<div class="media" style="aspect-ratio:1536/1024;background:#111"><img src="{B("t_" + k)}" alt="{e(name)}, {e(role)}: six-view turnaround" loading="lazy" '
+            'style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>'
+            f'<figcaption style="display:flex;flex-direction:column;gap:6px"><span class="serif" style="font-size:28px;line-height:1">{e(name)} <span class="it">{e(role)}</span></span>'
+            f'<span style="font-size:17px;line-height:1.5;color:#3a3a3a">{e(note)}</span></figcaption></figure>')
+
+
 cast = (SEC + head2('* 04 · The cast', 'Six turnarounds,', 'one direction each',
-                    'Every character got a portrait, a six-view turnaround and a performance note written like animation direction, so each shot had a reference to hold and a beat to play.')
-        + grid(3, [fig('t_' + k, f'{n} — {note}', '1536/1024') for k, n, note in CAST]) + '</section>')
+                    'Each character went from a hand sketch to a portrait, a six-view turnaround and a performance note written like animation direction.')
+        + grid(3, [castfig(*c) for c in CAST], '40px 20px') + '</section>')
 
 sound = (SEC + head2('* 05 · The sound of the shop', 'Scored by', 'the props', 'With no dialogue, the sound carries the structure. It was planned in the storybook, beat by beat.')
          + grid(3, [card('01', 'Shutter', 'A camera shutter starts the rhythm in the opening portrait.'),
@@ -154,14 +154,23 @@ sound = (SEC + head2('* 05 · The sound of the shop', 'Scored by', 'the props', 
          + '</section>')
 
 ink = (SEC + head2('* 06 · The ink sequence', 'A print shop', 'turns to linocut',
-                   'When one stamp becomes a parade of copies, the film leaves 3D for a woodcut look, so the chaos is drawn in the shop’s own medium.')
+                   'When one stamp becomes a parade of copies, the film leaves 3D for a woodcut sunburst made in GPT Image 2.6, so the chaos is drawn in the shop’s own medium.')
        + grid(1, [fig('f_47', 'Film · the ink raccoons march across Vera', '16/9')]) + '</section>')
 
 quote = SEC + '<p class="serif reveal" style="margin:0;max-width:1100px;font-size:clamp(34px,4vw,58px);line-height:1.02;font-weight:500">The one face she never gets to see in her photos is her own.</p></section>'
 
+nexttime = (SEC + head2('* 07 · Next time', 'What I’d do', 'differently',
+                        'A first film shows you where the system leaks. Three things I’m carrying into the next one.')
+            + grid(3, [card('01', 'Lock the characters', 'The turnarounds were right, but faces drift from shot to shot. Next time every generation carries its character references, not just the hero shots.'),
+                       card('02', 'Land the motive early', 'Mira’s sadness can read as a ruined photo instead of never being in one. One shot of a wall of portraits without her would set it up.'),
+                       card('03', 'Give the ending room', 'The wax ride runs long and the last beats come fast. Seconds belong where the feeling is: Mira looking up, Vera’s first smile.', dark=True, mark='●')], '16px')
+            + '</section>')
+
 CR = '<div class="reveal" style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid #d9d8d3"><dt class="mono" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#66655f;padding-top:3px">{}</dt><dd style="margin:0;font-size:18px;line-height:1.45">{}</dd></div>'
 credits = (SEC + head2('* Credits', 'Who', 'made it') + '<dl style="margin:0;border-bottom:1px solid #d9d8d3">'
-           + CR.format('Michael Leng', 'Story · storyboards · character design · direction') + CR.format('Format', 'AI-animated short, 2026') + '</dl></section>')
+           + CR.format('Michael Leng', 'Story · character sketches · storyboards · direction')
+           + CR.format('Tools', 'Kling 4.5 · Seedance · GPT Image 2.6 · GPT Astra')
+           + CR.format('Format', 'AI-animated short, 2026') + '</dl></section>')
 
 # ---------- index + footer: this page is 14 / 14 ----------
 VOID_IX = re.search(r'<a href="Case-voidmatter\.dc\.html" class="ix".*?</a>', INDEX, re.S).group(0)
@@ -188,7 +197,7 @@ top = (head.replace('Ask Me in Ten Years case study', 'In the Picture case study
        .replace('Case study 13 / 13 · Lab · Novel &amp; world', 'Lab · Animated short')
        .replace('<a href="Work.dc.html" class="btn back mono allw"', '<a href="Main.dc.html#lab" class="btn back mono allw"', 1)
        .replace('<span class="arr">←</span> All work</a>', '<span class="arr">←</span> The lab</a>', 1))
-body = (main_open + '\n' + dl + '\n' + film + '\n' + how + '\n' + stats + story + boards + b2f + cast + sound + ink + quote + '\n'
+body = (main_open + '\n' + dl + '\n' + film + '\n' + made + '\n' + boards + b2f + cast + sound + ink + quote + nexttime + '\n'
         + credits + '\n' + index + '\n' + footer + '\n</main>')
 out = top + header + body + tail.replace('"height":6200', '"height":7600')
 open(os.path.join(ROOT, 'design/Case-picture.dc.html'), 'w').write(out)
