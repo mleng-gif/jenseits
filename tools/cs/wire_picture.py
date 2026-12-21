@@ -24,7 +24,7 @@ def rw(name, fn):
 CARD = f'''
 <a href="Case-picture.dc.html" data-cursor="Watch" class="lift reveal" style="display:flex;flex-direction:column;gap:20px;margin-top:24px">
 <div class="g" style="display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch">
-<div style="position:relative;overflow:hidden;aspect-ratio:16/9;background:#111"><img src="{B('f_67')}" alt="The final portrait: Mira laughing in the lamp's reflection with her friends" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:relative;overflow:hidden;aspect-ratio:16/9;background:#111"><img src="{B('title')}" alt="Title card: In the Picture, over a rainy Brooklyn shop window" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
 <span class="mono" style="position:absolute;top:20px;left:20px;padding:6px 10px;background:#1f1f1f;color:#ffffff;font-size:12px;letter-spacing:.06em">14 / ANIMATED SHORT · 2026</span></div>
 <div style="position:relative;overflow:hidden;background:#111"><img src="{B('b_keeper')}" alt="Storyboard: the keeper, the friends squeezed into one frame" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="position:relative;overflow:hidden;background:#111"><img src="{B('f_47')}" alt="The linocut sequence: ink raccoons march across Vera" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
