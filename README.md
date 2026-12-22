@@ -19,7 +19,7 @@ There is no build step on Vercel. `public/` is committed and served as-is.
 | --- | --- |
 | `/` | Home |
 | `/work` | Work index (filter by discipline, list or grid) |
-| `/work/<case>` | Case studies: `yf`, `cbs`, `public`, `fubo`, `cash`, `careerbuilder`, `max`, `intuit`, `pbs`, `verneek`, `yuanfen`, `voidmatter`, `amity`, `picture` |
+| `/work/<case>` | Case studies: `yf`, `cbs`, `public`, `fubo`, `cash`, `careerbuilder`, `max`, `intuit`, `pbs`, `verneek`, `yuanfen`, `voidmatter`, `amity`, `picture`, `mlengco` |
 | `/studio` | Studio |
 
 ## Editing

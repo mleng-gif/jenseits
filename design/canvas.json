@@ -206,6 +206,26 @@
       "w": 960,
       "x": 3880,
       "y": 0
+    },
+    "Case-picture.dc.html": {
+      "expand": "fill",
+      "h": 7600,
+      "is_interactive": true,
+      "page": "personal",
+      "title": "Case study — In the Picture",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Case-mlengco.dc.html": {
+      "expand": "fill",
+      "h": 7400,
+      "is_interactive": true,
+      "page": "personal",
+      "title": "Case study — michael_leng_portfolio.aep",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -247,7 +267,7 @@
     },
     "personal": {
       "kind": "title1",
-      "maxW": 4480,
+      "maxW": 7520,
       "page": "personal",
       "text": "Personal work",
       "w": 240,
@@ -271,6 +291,8 @@
     "Case-yuanfen.dc.html",
     "Case-voidmatter.dc.html",
     "Case-amity.dc.html",
+    "Case-picture.dc.html",
+    "Case-mlengco.dc.html",
     "Case-public.dc.html",
     "Case-cash.dc.html",
     "Case-careerbuilder.dc.html",
